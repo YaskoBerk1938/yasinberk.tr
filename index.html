@@ -61,6 +61,27 @@ article h3 a{text-decoration:none}
 .dugme{display:inline-block;margin:10px 10px 0 0;background:var(--yesil);color:#0c2417;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;transition:background .2s}
 .dugme:hover{background:#8df3bd}
 
+/* örnekler */
+#ornekler{background:var(--gece);outline:0}
+.baslik{min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;gap:26px;padding:calc(var(--ust) + 24px) var(--pay) clamp(40px,8vh,90px)}
+.baslik h2{font-size:clamp(46px,10.6vw,190px);font-weight:900;line-height:.86;letter-spacing:-.04em;max-width:9em}
+.baslik p{font-size:clamp(18px,1.7vw,23px);line-height:1.45;max-width:46ch}
+.baslik .gez a:hover{background:var(--ak);color:var(--gece)}
+.ornek{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 clamp(32px,6vw,110px);padding:0 var(--pay);background:var(--zemin);color:var(--yazi)}
+.ekran{position:sticky;top:var(--ust);height:calc(100dvh - var(--ust));display:grid;place-items:center;align-self:start}
+.ekran div{width:min(100%,calc(100dvh - var(--ust) - 56px));aspect-ratio:1}
+.ekran svg{overflow:hidden;border-radius:4.5%}
+.ekran text{font-family:Rubik,"Segoe UI",sans-serif;font-weight:500}
+.ekran text[font-weight="700"]{font-weight:700}
+.ekran text.ad{font-family:Anybody,Rubik,sans-serif;font-weight:800;letter-spacing:-.02em}
+.adimlar{padding:calc(var(--ust) + 14vh) 0 22vh}
+.adimlar h2{font-size:clamp(32px,4.2vw,68px);font-weight:900;line-height:.92}
+.adim{min-height:74vh;display:flex;flex-direction:column;justify-content:center;opacity:.32;transition:opacity .4s}
+.adim.simdi{opacity:1}
+.adim h3{font-size:clamp(28px,3.1vw,50px);line-height:1}
+.adim p{font-size:19px;line-height:1.55;max-width:42ch;margin-top:16px}
+.ornek .dugme,.ornek .dugme:hover{background:var(--yazi);color:var(--zemin)}
+
 /* hakkımda */
 #hakkimda{background:var(--mor)}
 .ben{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,110px);align-items:end;min-height:calc(100dvh - var(--ust) - 88px)}
@@ -73,11 +94,11 @@ dt{color:var(--lila)}dd{font-weight:500}
 .js body{overflow:hidden;height:100dvh}
 .js .ust{position:fixed;inset:0 0 auto}
 .js .ust::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(#130d20e6 30%,#130d2000)}
-.js [data-g="hakkimda"] .ust::before,.js [data-g="detay"] .ust::before{display:none}
+.js [data-g="hakkimda"] .ust::before,.js :is([data-g="detay"],[data-g="ornekler"]) .ust::before{display:none}
 .js .gor{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;visibility:hidden}
 .js #projeler,.js #hakkimda{padding-top:calc(var(--ust) + 16px)}
-.js [data-g="projeler"] #projeler,.js [data-g="hakkimda"] #hakkimda,.js [data-g="detay"] #detay,.js [data-g="duvar"] #duvar{visibility:visible}
-html:not(.js) :is(#duvar,#detay,.ipucu,#saat,#dil){display:none}
+.js [data-g="projeler"] #projeler,.js [data-g="hakkimda"] #hakkimda,.js [data-g="detay"] #detay,.js [data-g="ornekler"] #ornekler,.js [data-g="duvar"] #duvar{visibility:visible}
+html:not(.js) :is(#duvar,#detay,#ornekler,nav a[href="#ornekler"],.ipucu,#saat,#dil){display:none}
 
 #duvar{overflow:hidden!important;perspective:1100px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #duvar.tut{cursor:grabbing}
@@ -122,8 +143,8 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
 .gez{display:flex;flex-wrap:wrap;gap:10px}
 .gez a{border:2px solid currentColor;border-radius:999px;padding:10px 20px;text-decoration:none;font-weight:500;transition:background .2s,color .2s}
 .gez a:hover{background:var(--yazi,var(--ak));color:var(--zemin,var(--gece))}
-.ust{transition:color .4s}
-.js [data-g="detay"] .ust{color:var(--yazi,var(--ak));background:var(--zemin)}
+.ust{transition:color .4s,background .4s}
+.js :is([data-g="detay"],[data-g="ornekler"]) .ust{color:var(--yazi,var(--ak));background:var(--zemin)}
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:var(--yay)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 
@@ -161,14 +182,20 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
 @keyframes titre{0%,12%,24%,40%{opacity:.1}6%,18%,30%,100%{opacity:1}}
 @keyframes bak{0%,100%{transform:none}20%,38%{transform:translateX(-40px)}58%,76%{transform:translateX(40px)}}
 @keyframes sallan{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}68%{transform:rotate(5deg)}86%{transform:rotate(-2deg)}}
+@keyframes tara{from{transform:none;opacity:1}90%{opacity:1}to{transform:translateY(290px);opacity:0}}
+@keyframes kayar{from{transform:translateX(-62px) rotate(-9deg)}}
 @keyframes firla{0%{transform:none}20%{transform:translateX(-18px)}55%{transform:translateX(260px);opacity:1}56%{transform:translateX(-260px);opacity:0}57%{opacity:1}100%{transform:none}}
 
 @media(max-width:820px){
   .ben,.ic{grid-template-columns:minmax(0,1fr)}.ic{align-content:start}
   .buyuk{height:auto;width:min(100%,46dvh);}.yan{gap:30px}
+  .ornek{display:block}.ekran{z-index:1;height:auto;padding:4px 0 18px;margin:0 calc(var(--pay)*-1);background:var(--zemin)}
+  .ekran div{width:min(calc(100% - 2*var(--pay)),48dvh)}
+  .adimlar{padding:0 0 12vh}.adimlar h2{padding-top:10px}.adim{min-height:62dvh}.adim p{font-size:17px}
   .js #projeler article{display:block;padding:16px 0}.js #projeler h3 a{padding:4px 0}.js #projeler .tek{max-width:none;text-align:left}
 }
-@media(max-width:560px){.logo b{display:none}.ust{gap:14px;font-size:15px}nav{gap:14px}#saat{display:none}dl div{grid-template-columns:98px minmax(0,1fr)}.ipucu span+span{display:none}}
+@media(max-width:560px){.logo b{display:none}.ust{gap:10px;font-size:14px}nav{gap:11px}#dil{padding:3px 2px 3px 6px}#saat{display:none}dl div{grid-template-columns:98px minmax(0,1fr)}.ipucu span+span{display:none}}
+@media(max-width:350px){.ust{font-size:12.5px;gap:7px}nav{gap:7px}.logo svg{width:22px}.adimlar h2{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -183,6 +210,7 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
   <nav aria-label="Sayfa bölümleri">
     <a href="#duvar">Duvar</a>
     <a href="#projeler">Projeler</a>
+    <a href="#ornekler">Örnekler</a>
     <a href="#hakkimda">Hakkımda</a>
   </nav>
   <span id="saat" title="Türkiye saati"></span>
@@ -242,6 +270,12 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
     <div class="metin"><p>Projelerimi yapay zekâ modellerine bağlamak için kullandığım araç. Bunu ben yazmadım, bilgisayarımda çalıştırıyorum.</p></div>
     <p class="tek">Yapay zekâ bağlantısı</p>
   </article>
+</section>
+
+<section id="ornekler" class="gor" aria-label="Örnekler" tabindex="-1">
+  <div class="baslik"><h2>Botlar nasıl çalışıyor?</h2>
+    <p>Aşağı kaydır, ekrandaki bot adım adım çalışsın. Ekranlar gerçek araçlara göre, uydurma verilerle çizildi.</p>
+    <div class="gez" id="secim"></div></div>
 </section>
 
 <section id="hakkimda" class="gor" aria-label="Hakkımda">
@@ -362,7 +396,135 @@ const SOZLUK={
 "Bir postere tıkla":["Click a poster", "Noklikšķini uz plakāta"],
 "Türkiye saati":["Time in Turkey", "Laiks Turcijā"],
 "kelime":["word", "vārds"],
-"altyazı":["caption", "titri"]};
+"altyazı":["caption", "titri"],
+// örnekler
+"Örnekler":["Demos", "Piemēri"],
+"Botlar nasıl çalışıyor?":["How do the bots work?", "Kā darbojas boti?"],
+"Aşağı kaydır, ekrandaki bot adım adım çalışsın. Ekranlar gerçek araçlara göre, uydurma verilerle çizildi.":["Scroll down and watch the bot work step by step. The screens are drawn from the real tools, with made-up data.", "Ritini uz leju un skaties, kā bots strādā soli pa solim. Ekrāni zīmēti pēc īstajiem rīkiem, bet dati ir izdomāti."],
+"Nasıl çalışıyor?":["How does it work?", "Kā tas darbojas?"],
+"Projeye git":["Go to the project", "Uz projektu"],
+"Tipini seç":["Pick your type", "Izvēlies savu tipu"],
+"Karakter editöründe saçtan stile kadar özellikleri ve hangisinin ne kadar önemli olduğunu seçersin. Eşik yükseldikçe bot daha seçici olur.":["In the character editor you pick traits from hair to style and how much each one matters. The higher the threshold, the pickier the bot.", "Tēla redaktorā izvēlies īpašības no matiem līdz stilam un to, cik svarīga ir katra. Jo augstāks slieksnis, jo izvēlīgāks bots."],
+"Profile bakar":["It looks at the profile", "Apskata profilu"],
+"Bot Chrome'da profili açar, fotoğrafları tek tek gezer ve bioyu okur. Yaşı, mesafesi ya da dili filtreye uymayanı geçer.":["The bot opens the profile in Chrome, goes through the photos one by one and reads the bio. It skips anyone whose age, distance or language does not match the filters.", "Bots atver profilu pārlūkā Chrome, pa vienai apskata fotogrāfijas un izlasa aprakstu. Ja vecums, attālums vai valoda neatbilst filtriem, profilu izlaiž."],
+"Puan verir":["It gives a score", "Piešķir punktus"],
+"Fotoğrafları bilgisayarında çalışan bir model değerlendirir ve tipine ne kadar uyduğunu 0 ile 100 arasında puanlar.":["A model running on your computer rates the photos and scores how well they match your type, from 0 to 100.", "Modelis, kas darbojas tavā datorā, novērtē fotogrāfijas un no 0 līdz 100 nosaka, cik labi tās atbilst tavam tipam."],
+"Karar verir":["It decides", "Pieņem lēmumu"],
+"Puan eşiği geçerse sağa, geçmezse sola kaydırır. Saatlik sınıra gelince ya da çalışma saati bitince durur.":["If the score passes the threshold it swipes right, otherwise left. It stops at the hourly limit or when its working hours end.", "Ja punkti pārsniedz slieksni, pavelk pa labi, ja ne, pa kreisi. Apstājas, kad sasniegts stundas limits vai beidzas darba laiks."],
+"Tip Ayarlayıcı":["Type Editor", "Tipa redaktors"],
+"Botu başlat":["Start bot", "Palaist botu"],
+"Saç rengi":["Hair color", "Matu krāsa"],
+"Kahverengi":["Brown", "Brūna"],
+"Saç uzunluğu":["Hair length", "Matu garums"],
+"Uzun":["Long", "Gari"],
+"Vücut":["Body", "Augums"],
+"Ortalama":["Average", "Vidējs"],
+"Stil":["Style", "Stils"],
+"Doğal":["Natural", "Dabisks"],
+"Eşik":["Threshold", "Slieksnis"],
+"Canlı izle":["Live view", "Tiešraide"],
+"3 km uzakta":["3 km away", "3 km attālumā"],
+"Foto 1 / 3":["Photo 1 / 3", "Foto 1 / 3"],
+"Foto 2 / 3":["Photo 2 / 3", "Foto 2 / 3"],
+"Bio okunuyor":["Reading bio", "Lasa aprakstu"],
+"Yaş uygun":["Age matches", "Vecums der"],
+"Mesafe uygun":["Distance matches", "Attālums der"],
+"Filtreye uymayan profiller puanlanmadan geçilir":["Profiles outside the filters are skipped", "Neatbilstošus profilus izlaiž"],
+"Tip puanı":["Type score", "Tipa punkti"],
+"Saç":["Hair", "Mati"],
+"Eşik 80, puan 86: geçti":["Threshold 80, score 86: passed", "Slieksnis 80, punkti 86: der"],
+"Bu saat":["This hour", "Šostund"],
+"Kapanış":["Stops at", "Beidz"],
+"Bağlantıyı yapıştır":["Paste the link", "Ielīmē saiti"],
+"Kick ya da Twitch klibinin bağlantısını eklerim, bot videoyu indirir. Takip ettiğim yayıncıların yeni kliplerini kendisi de arar.":["I add a link to a Kick or Twitch clip and the bot downloads the video. It also looks for new clips from the streamers I follow.", "Pievienoju saiti uz Kick vai Twitch klipu, un bots lejupielādē video. Tas arī pats meklē jaunus klipus no straumētājiem, kuriem sekoju."],
+"Kamerayı bulur, konuşmayı yazar":["It finds the camera and writes down the speech", "Atrod kameru un pieraksta runu"],
+"Görüntüde yayıncının kamerasını bulur. Konuşmayı da her kelimenin saniyesiyle birlikte yazıya döker.":["It finds the streamer's camera in the picture. It also transcribes the speech, with the timing of every word.", "Attēlā atrod straumētāja kameru. Runu pārraksta tekstā kopā ar katra vārda laiku."],
+"Dikey videoyu kurgular":["It edits the vertical video", "Samontē vertikālo video"],
+"Kamerayı üste, oyunu alta yerleştirir. Altyazı konuşmayla birlikte kelime kelime ilerler.":["The camera goes on top and the game below. The captions follow the speech word by word.", "Kameru novieto augšā, spēli apakšā. Titri seko runai vārdu pa vārdam."],
+"Başlığı hazırlar":["It prepares the title", "Sagatavo virsrakstu"],
+"İlk saniyelerde görünen kancayı ve başlığı yapay zekâ yazar. Video panelde hazır bekler, yayınlamadan önce değiştirebilirim.":["AI writes the title and the hook shown in the first seconds. The video waits in the panel, and I can change it before publishing.", "Virsrakstu un pirmajās sekundēs redzamo ievadu uzraksta mākslīgais intelekts. Video gaida panelī, un pirms publicēšanas varu to mainīt."],
+"Klip İşi":["Clip maker", "Klipu veidotājs"],
+"Klip ekle":["Add a clip", "Pievienot klipu"],
+"Ekle":["Add", "Pielikt"],
+"Kamera":["Camera", "Kamera"],
+"bu":["how", "kā"],
+"nasıl":["did", "tas"],
+"oldu":["that", "vispār"],
+"ya":["happen", "notika"],
+"oldu ya":["that happen", "notika"],
+"Yatay":["Horizontal", "Horizontāli"],
+"Dikey":["Vertical", "Vertikāli"],
+"Bu nasıl oldu?":["How was that?", "Kā tas notika?"],
+"Hazır":["Ready", "Gatavs"],
+"Kanca":["Hook", "Ievads"],
+"Başlık":["Title", "Virsraksts"],
+"Son saniyede oldu":["In the last second", "Pēdējā sekundē"],
+"Yükle":["Upload", "Augšupielādēt"],
+"Yeniden kurgula":["Edit again", "Montēt vēlreiz"],
+"Konuyu yaz":["Write the topic", "Uzraksti tēmu"],
+"Bir soru ya da konu yazarım. Otomatik modda sistem konuyu kendi listesinden seçer.":["I write a question or a topic. In automatic mode the system picks one from its own list.", "Uzrakstu jautājumu vai tēmu. Automātiskajā režīmā sistēma to izvēlas no sava saraksta."],
+"Metni yazar, sahneyi bulur":["It writes the script and finds scenes", "Uzraksta tekstu un atrod ainas"],
+"Anlatım metnini yapay zekâ hazırlar. Sistem her cümleye uyan sahneyi bulup yanına koyar.":["AI prepares the narration. The system finds a scene that fits each sentence and places it alongside.", "Stāstījumu sagatavo mākslīgais intelekts. Sistēma katram teikumam atrod piemērotu ainu."],
+"Seslendirip birleştirir":["It adds the voice and puts it together", "Ierunā un saliek kopā"],
+"Metin seslendirilir, sahneler sese göre dizilir ve kelime kelime ilerleyen altyazı eklenir.":["The script is voiced, the scenes are lined up with the audio and word-by-word captions are added.", "Tekstu ierunā, ainas sakārto pēc skaņas un pievieno titrus pa vienam vārdam."],
+"Puanlar ve yayınlar":["It scores and publishes", "Novērtē un publicē"],
+"Biten videoya yapay zekâ 10 üzerinden puan verir. Otomatik üretim açıksa eşiği geçenler yayınlanır. Roblox kanalım da aynı sistemle çalışır.":["AI scores the finished video out of 10. With automatic production on, the ones that pass the threshold are published. My Roblox channel runs on the same system.", "Gatavo video mākslīgais intelekts novērtē 10 punktu skalā. Ja ieslēgta automātiskā ražošana, tie, kas pārsniedz slieksni, tiek publicēti. Arī mans Roblox kanāls darbojas ar šo sistēmu."],
+"Video Üret":["Make a video", "Izveidot video"],
+"Konu / soru":["Topic / question", "Tēma / jautājums"],
+"Kötü karakter neden haklıydı?":["Why was the villain right?", "Kāpēc ļaundarim bija taisnība?"],
+"Ses":["Voice", "Balss"],
+"Anlatıcı":["Narrator", "Stāstnieks"],
+"Müzik":["Music", "Mūzika"],
+"Otomatik":["Automatic", "Automātiski"],
+"Ton":["Tone", "Tonis"],
+"Gizemli":["Mysterious", "Noslēpumains"],
+"Hız":["Speed", "Ātrums"],
+"Üret":["Create", "Izveidot"],
+"haklıydı":["right", "taisnība"],
+"Sahneler":["Scenes", "Ainas"],
+"Altyazı":["Captions", "Titri"],
+"Otomasyon":["Automation", "Automatizācija"],
+"Video puanı":["Video score", "Video punkti"],
+"10 üzerinden":["out of 10", "no 10"],
+"Paylaşım eşiği":["Publish threshold", "Publicēšanas slieksnis"],
+"Tasarımı hazırlar":["It prepares the design", "Sagatavo dizainu"],
+"Aradığım tarzı yazarım, yapay zekâ gömlek ya da pantolon tasarımları üretir ve Roblox şablonuna yerleştirir.":["I describe the style I want. AI creates shirt or pants designs and fits them to the Roblox template.", "Aprakstu vēlamo stilu, mākslīgais intelekts izveido kreklu vai bikšu dizainus un ievieto tos Roblox veidnē."],
+"Kuralları kontrol eder":["It checks the rules", "Pārbauda noteikumus"],
+"Her tasarım mağazaya gitmeden önce telif, marka ve uygunsuz içerik açısından yapay zekâ kontrolünden geçer.":["Before a design goes to the store, AI checks it for copyright, trademarks and inappropriate content.", "Pirms nonākšanas veikalā mākslīgais intelekts katrā dizainā pārbauda autortiesības, preču zīmes un nepiemērotu saturu."],
+"Onayımı bekler":["It waits for my approval", "Gaida manu apstiprinājumu"],
+"Sorunlu görünenler işaretlenir. Hangilerinin Yasko Store'a yükleneceğine ben karar veririm.":["Anything that looks problematic is flagged. I decide which ones are uploaded to Yasko Store.", "Aizdomīgie dizaini tiek atzīmēti. Es izlemju, kurus augšupielādēt Yasko Store."],
+"Satışları izler":["It tracks sales", "Seko pārdošanai"],
+"Yüklenen ürünlerin satışlarını tek ekranda toplar. Hangi tarzın tuttuğunu görüp sıradakini ona göre seçerim.":["It gathers the sales of uploaded items on one screen. I see which style works and choose the next one accordingly.", "Vienā ekrānā apkopo augšupielādēto preču pārdošanu. Redzu, kurš stils patīk, un pēc tā izvēlos nākamo."],
+"Kıyafet Aktarıcı":["Clothing tool", "Apģērbu rīks"],
+"Çizgili sokak tarzı":["Striped streetwear", "Svītrains ielas stils"],
+"Telif":["Copyright", "Autortiesības"],
+"Marka":["Trademarks", "Preču zīmes"],
+"Uygunsuz içerik":["Bad content", "Slikts saturs"],
+"Şablon ölçüsü":["Template size", "Veidnes izmērs"],
+"İşaretli":["Flagged", "Atzīmēts"],
+"Geç":["Skip", "Izlaist"],
+"Onayla":["Approve", "Apstiprināt"],
+"2 ürün Yasko Store'a gidiyor":["2 items going to Yasko Store", "2 preces dodas uz Yasko Store"],
+"Analiz":["Analytics", "Analīze"],
+"Son 7 gün":["Last 7 days", "Pēdējās 7 dienas"],
+"En çok satan":["Best seller", "Pieprasīts"],
+"Yükselen":["Rising", "Aug"],
+"Oyunu izler":["It watches the game", "Vēro spēli"],
+"Balanced Craftwars Overhaul açıkken bot biomları arar. Benim ekrana bakmam gerekmez.":["While Balanced Craftwars Overhaul is open, the bot looks for biomes. I don't have to watch the screen.", "Kamēr Balanced Craftwars Overhaul ir atvērta, bots meklē biomus. Man nav jāskatās ekrānā."],
+"Biomu yakalar":["It catches the biome", "Pamana biomu"],
+"Aradığım biom çıkınca bot bunu fark eder.":["When the biome I want appears, the bot notices.", "Kad parādās meklētais bioms, bots to pamana."],
+"Discord'a yazar":["It writes to Discord", "Raksta Discord"],
+"Haber Discord kanalına düşer. Başka bir işle uğraşırken bile kaçırmam.":["The alert lands in a Discord channel. I don't miss it even when I'm busy with something else.", "Ziņa nonāk Discord kanālā. Nepalaižu to garām arī tad, kad daru ko citu."],
+"Biom bulundu":["Biome found", "Bioms atrasts"],
+"Hepsi tek listede":["All in one list", "Viss vienā sarakstā"],
+"Bütün botlar aynı pencerede durur. Hangisinin çalıştığı yanındaki renkten belli olur.":["All the bots sit in one window. The color next to each one shows whether it is running.", "Visi boti ir vienā logā. Krāsa blakus katram rāda, vai tas darbojas."],
+"Tek tıkla başlat":["Start with one click", "Palaid ar vienu klikšķi"],
+"Her bot için ayrı pencere açıp komut yazmam gerekmez. Başlat'a basarım, gerisini panel halleder.":["I don't need to open a window and type commands for every bot. I press Start and the panel does the rest.", "Man nav katram botam jāatver logs un jāraksta komandas. Nospiežu Palaist, un pārējo izdara panelis."],
+"Kapananı kaldırır":["It brings back what stopped", "Atjauno apstājušos"],
+"Önemli işlerin başında bir bekçi durur. Biri beklenmedik şekilde kapanırsa panel onu yeniden başlatır.":["A watchdog looks after the important ones. If one closes unexpectedly, the panel starts it again.", "Svarīgākos uzrauga sargs. Ja kāds negaidīti aizveras, panelis to palaiž no jauna."],
+"Kaldırılıyor":["Restarting", "Palaiž"],
+"Durdur":["Stop", "Apturēt"],
+"Başlat":["Start", "Palaist"]};
 let dil="tr";
 const cv=m=>SOZLUK[m]?.[{en:0,lv:1}[dil]]??m;
 
@@ -433,12 +595,106 @@ duvar.addEventListener("wheel",e=>{e.preventDefault();const k=e.deltaMode?16:1;g
 addEventListener("blur",()=>basili.clear());
 addEventListener("keyup",e=>basili.delete(e.key));
 
+/* ---- Örnekler: ekran sabit durur, kaydırdıkça adımlar oynar. Veriler uydurmadır. ---- */
+const Z="#130d20",KT="#241a38",KB="#3d2e5e",SO="#bfb0dc",KR="#ff6b81",SA="#ffc93c";
+const yz=(x,y,s,m,f=W,e="")=>t(x,y,s,f,cv(m),e),ort='text-anchor="middle"',kal='font-weight="700"';
+const dug=(x,y,w,m,f=KB,y2=W)=>r(x,y,w,32,f,16)+yz(x+w/2,y+21,14,m,y2,ort+" "+kal);
+const pen=(ad,ek="")=>r(0,0,440,440,Z,20)+yz(22,41,21,ad,W,'class="ad"')+ek;
+const tik=(x,y,f=G)=>c(x,y,11,f)+p(`M${x-5} ${y}l4 4 7-8`,"none",`stroke="${Z}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`);
+const yuz=(x,y,k,sac,ten,ust2)=>`<g transform="translate(${x} ${y}) scale(${k})">${p("M-44 10C-50-62 50-62 44 10V58H-44z",sac)+p("M-62 130C-62 62 62 62 62 130z",ust2)+r(-12,36,24,36,ten,8)+p("M-30-6C-30-40 30-40 30-6V14C30 52-30 52-30 14z",ten)+p("M-34 4C-34-46 34-46 34 4C20-8 8-18 4-24C-4-12-20-2-34 4z",sac)+c(-12,12,3.4,K)+c(12,12,3.4,K)+p("M-9 27q9 8 18 0","none",`stroke="${K}" stroke-width="2.6" stroke-linecap="round"`)}</g>`;
+const dikey=(x,y,w,h,ic)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 180 320">${r(0,0,180,320,K,16)+ic}</svg>`;
+const oyun=(x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${r(0,0,320,180,M)+c(250,48,22,G)+p("M0 130l70-60 60 50 50-40 140 80v20H0z",V)+r(0,150,320,30,K)+kup(150,104,22,"#a5f5cb",G,D)}</svg>`;
+const yayinci=(x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">${r(0,0,120,90,L)+yuz(60,42,.62,K,"#f0c6a4",V)+p("M36 44C36 8 84 8 84 44","none",`stroke="${K}" stroke-width="5"`)+r(30,40,10,18,G,4)+r(80,40,10,18,G,4)}</svg>`;
+const kisi=e=>r(22,62,196,300,"#4f3d75",16)+yuz(120,176,1.36,"#7a4a2b","#f3cfb0",G)+p("M22 290H218V346a16 16 0 0 1-16 16H38a16 16 0 0 1-16-16z",K,'opacity=".82"')+dizi(3,i=>r(34+i*60,72,52,5,i<=e?W:"#ffffff55",2.5))+yz(38,322,22,"Deniz, 24",W,kal)+yz(38,345,14,"3 km uzakta",L);
+const tis=(x,y,k,a,b)=>`<g transform="translate(${x} ${y}) scale(${k})">${p("M-26-52Q0-34 26-52L72-28L56 12L38 4V66H-38V4L-56 12L-72-28Z",a)+r(-38,14,76,11,b)+r(-38,34,76,11,b)}</g>`;
+const ORNEK=[
+{id:"tinder",ad:"Tinder bot",zemin:L,yazi:K,adim:[
+["Tipini seç","Karakter editöründe saçtan stile kadar özellikleri ve hangisinin ne kadar önemli olduğunu seçersin. Eşik yükseldikçe bot daha seçici olur."],
+["Profile bakar","Bot Chrome'da profili açar, fotoğrafları tek tek gezer ve bioyu okur. Yaşı, mesafesi ya da dili filtreye uymayanı geçer."],
+["Puan verir","Fotoğrafları bilgisayarında çalışan bir model değerlendirir ve tipine ne kadar uyduğunu 0 ile 100 arasında puanlar."],
+["Karar verir","Puan eşiği geçerse sağa, geçmezse sola kaydırır. Saatlik sınıra gelince ya da çalışma saati bitince durur."]],
+ciz:[
+()=>pen("Tip Ayarlayıcı",dug(306,20,114,"Botu başlat",G,"#0c2417"))+r(20,72,164,268,KT,16)+S(yuz(102,178,1.1,"#7a4a2b","#f3cfb0",G),"belir",0,0,.5)+[["Saç rengi","Kahverengi",3],["Saç uzunluğu","Uzun",2],["Vücut","Ortalama",1],["Stil","Doğal",2]].map(([a,b,n],i)=>S(r(196,72+i*68,224,58,KT,14)+yz(210,95+i*68,13,a,SO)+yz(210,117+i*68,16,b,W,kal)+dizi(3,q=>t(356+q*18,108+i*68,18,q<n?SA:"#5b4a80","★")),"sag",0,0,.6,i*.12)).join("")+r(20,354,400,66,KT,14)+yz(36,392,15,"Eşik")+r(110,383,240,8,KB,4)+r(110,383,192,8,V,4,H("dolx",110,0,.8,.5))+c(302,387,11,W,H("pat",302,387,.5,1.1))+t(404,393,18,W,"80",'text-anchor="end" '+kal),
+()=>pen("Canlı izle",c(404,35,7,G))+S(kisi(1),"belir",0,0,.4)+["Foto 1 / 3","Foto 2 / 3","Bio okunuyor","Yaş uygun","Mesafe uygun"].map((m,i)=>S(r(234,62+i*61,186,50,KT,12)+tik(256,87+i*61)+yz(276,92+i*61,15,m),"sag",0,0,.5,.2+i*.3)).join("")+yz(22,402,14,"Filtreye uymayan profiller puanlanmadan geçilir",SO),
+()=>pen("Canlı izle",c(404,35,7,G))+kisi(2)+`<g class="gizli h" style="--a:tara;--s:1.5s;--g:0s">${r(22,62,196,4,G,2)}</g>`+r(234,62,186,132,KT,14)+yz(327,88,14,"Tip puanı",SO,ort)+S(t(327,166,78,G,"86",ort+' class="ad"'),"pat",327,140,.7,1)+[["Saç",.94],["Stil",.82],["Vücut",.76]].map(([a,b],i)=>r(234,206+i*52,186,42,KT,12)+yz(246,232+i*52,14,a)+r(306,223+i*52,100,8,KB,4)+r(306,223+i*52,100*b,8,V,4,H("dolx",306,0,.7,.3+i*.2))).join("")+yz(22,402,14,"Eşik 80, puan 86: geçti",SO),
+()=>pen("Canlı izle",c(404,35,7,G))+`<g opacity=".5">${r(40,92,180,270,KB,16)}</g><g transform="translate(62 -8) rotate(9 120 340)">${S(kisi(2)+`<g transform="rotate(-12 80 130)">${r(38,104,104,40,"none",10,`stroke="${G}" stroke-width="5"`)+t(90,132,24,G,"LIKE",ort+" "+kal)}</g>`,"kayar",120,400,.9,.2)}</g>`+S(c(356,120,42,G)+p("M356 142c-40-26-18-52 0-32c18-20 40 6 0 32z",Z),"pat",356,120,.6,.8)+r(22,384,190,40,KT,12)+yz(36,409,14,"Bu saat")+t(198,409,15,W,"7 / 20",'text-anchor="end" '+kal)+r(228,384,192,40,KT,12)+yz(242,409,14,"Kapanış")+t(406,409,15,W,"23:30",'text-anchor="end" '+kal)]},
+{id:"klip",ad:"Klip işi",zemin:V,yazi:W,adim:[
+["Bağlantıyı yapıştır","Kick ya da Twitch klibinin bağlantısını eklerim, bot videoyu indirir. Takip ettiğim yayıncıların yeni kliplerini kendisi de arar."],
+["Kamerayı bulur, konuşmayı yazar","Görüntüde yayıncının kamerasını bulur. Konuşmayı da her kelimenin saniyesiyle birlikte yazıya döker."],
+["Dikey videoyu kurgular","Kamerayı üste, oyunu alta yerleştirir. Altyazı konuşmayla birlikte kelime kelime ilerler."],
+["Başlığı hazırlar","İlk saniyelerde görünen kancayı ve başlığı yapay zekâ yazar. Video panelde hazır bekler, yayınlamadan önce değiştirebilirim."]],
+ciz:[
+()=>pen("Klip İşi")+r(20,66,400,96,KT,16)+yz(36,94,16,"Klip ekle",W,kal)+r(36,108,282,36,Z,10)+S(t(50,131,14,SO,"twitch.tv/klip/ornek"),"belir",0,0,.4,.4)+S(dug(330,110,74,"Ekle",G,"#0c2417"),"vur",367,126,.5,.9)+S(oyun(20,178,400,225)+yayinci(32,190,108,81),"cik",0,0,.8,1.1),
+()=>pen("Klip İşi")+oyun(20,66,400,225)+yayinci(32,78,108,81)+r(29,75,114,87,"none",8,`stroke="${G}" stroke-width="5" `+H("pat",86,118,.6,.2))+S(r(150,78,84,30,G,15)+yz(192,98,14,"Kamera","#0c2417",ort+" "+kal),"belir",0,0,.3,.7)+dizi(34,i=>{const h=8+Math.abs(Math.sin(i*1.7)*30)+i%3*5;return r(22+i*11.8,328-h/2,6,h,V,3,H("doly",0,328,.4,.5+i*.03))})+["bu","nasıl","oldu","ya"].map((m,i)=>S(r(22+i*101,372,92,38,KT,10)+yz(68+i*101,397,16,m,W,ort),"cik",0,0,.5,1+i*.25)).join(""),
+()=>pen("Klip İşi")+`<g opacity=".45">${oyun(20,150,176,99)+yayinci(25,155,48,36)}</g>`+p("M206 200h22m-9-9l9 9-9 9","none",`stroke="${G}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`)+dikey(236,72,184,327,S(yayinci(0,0,180,124),"dus",0,0,.6)+S(oyun(0,124,180,196),"cik",0,0,.6,.1)+S(r(24,140,132,42,G,10)+yz(90,170,27,"nasıl",K,ort+" "+kal),"pat",90,160,.4,.9)+yz(90,204,19,"oldu ya",W,ort+" "+kal))+yz(108,286,15,"Yatay",SO,ort)+yz(108,318,15,"Dikey",G,ort+" "+kal),
+()=>pen("Klip İşi")+dikey(20,66,196,348,yayinci(0,0,180,124)+oyun(0,124,180,196)+S(r(16,18,148,34,W,8)+yz(90,41,17,"Bu nasıl oldu?",K,ort+" "+kal),"pat",90,34,.5,.3))+S(r(234,66,82,30,"#17794a",15)+yz(275,86,14,"Hazır",W,ort+" "+kal),"belir",0,0,.4)+[["Kanca","Bu nasıl oldu?"],["Başlık","Son saniyede oldu"]].map(([a,b],i)=>S(yz(234,130+i*84,13,a,SO)+r(234,140+i*84,186,44,KT,10)+yz(246,167+i*84,14,b),"sag",0,0,.5,.3+i*.2)).join("")+S(dug(234,322,186,"Yükle",G,"#0c2417"),"vur",327,338,.5,1.1)+dug(234,366,186,"Yeniden kurgula")]},
+{id:"film",ad:"Dizi / Film kanalı",zemin:M,yazi:W,adim:[
+["Konuyu yaz","Bir soru ya da konu yazarım. Otomatik modda sistem konuyu kendi listesinden seçer."],
+["Metni yazar, sahneyi bulur","Anlatım metnini yapay zekâ hazırlar. Sistem her cümleye uyan sahneyi bulup yanına koyar."],
+["Seslendirip birleştirir","Metin seslendirilir, sahneler sese göre dizilir ve kelime kelime ilerleyen altyazı eklenir."],
+["Puanlar ve yayınlar","Biten videoya yapay zekâ 10 üzerinden puan verir. Otomatik üretim açıksa eşiği geçenler yayınlanır. Roblox kanalım da aynı sistemle çalışır."]],
+ciz:[
+()=>pen("Video Üret")+yz(22,86,14,"Konu / soru",SO)+r(20,96,400,52,KT,12)+S(yz(36,128,17,"Kötü karakter neden haklıydı?"),"belir",0,0,.5,.4)+[["Ses","Anlatıcı"],["Müzik","Otomatik"],["Ton","Gizemli"],["Hız","1.0×"]].map(([a,b],i)=>{const x=20+i%2*206,y=168+(i>>1)*84;return yz(x+2,y+14,14,a,SO)+r(x,y+24,194,44,KT,12)+yz(x+16,y+52,16,b)}).join("")+S(r(20,356,400,54,G,27)+yz(220,390,20,"Üret","#0c2417",ort+" "+kal),"vur",220,383,.6,.9),
+()=>pen("Video Üret")+dizi(4,i=>S(r(20,66+i*88,400,76,KT,14)+r(36,86+i*88,[190,170,200,150][i],10,W,5)+r(36,108+i*88,[130,176,110,180][i],10,"#7d6ba3",5)+`<svg x="300" y="${74+i*88}" width="108" height="60" viewBox="0 0 108 60">${r(0,0,108,60,[V,D,L,M][i],8)+[c(78,20,10,SA)+p("M0 60l34-34 24 20 18-12 32 26z",K),yuz(54,26,.4,K,"#f0c6a4",G),r(16,18,30,42,M)+r(56,6,36,54,K),c(54,30,20,W)+c(62,24,18,M)][i]}</svg>`,"sol",0,0,.6,i*.25)+p(`M248 ${104+i*88}h36m-8-8l8 8-8 8`,"none",`pathLength="1" stroke="${G}" stroke-width="4" stroke-linecap="round" `+H("cizgi",0,0,.4,.6+i*.25))),
+()=>pen("Video Üret")+dikey(20,62,202,360,r(0,0,180,320,V,16)+c(130,70,26,SA)+p("M0 250l60-90 46 50 30-26 44 66v54a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z",K)+yuz(86,176,.9,M,"#f0c6a4",L)+S(r(22,254,136,36,G,9)+yz(90,279,21,"haklıydı",K,ort+" "+kal),"pat",90,272,.4,.7))+yz(240,90,14,"Ses",SO)+dizi(16,i=>{const h=10+Math.abs(Math.sin(i*1.3)*44);return r(240+i*11.4,136-h/2,6,h,G,3,H("doly",0,136,.4,i*.05))})+yz(240,200,14,"Sahneler",SO)+dizi(3,i=>r(240,212+i*44,[180,140,164][i],34,[V,D,M][i],8,H("dolx",240,0,.5,.4+i*.2)))+yz(240,366,14,"Altyazı",SO)+r(240,380,180,8,KB,4)+r(240,380,126,8,W,4,H("dolx",240,0,1.4,.4)),
+()=>pen("Otomasyon",r(362,22,58,30,"#17794a",15)+c(405,37,11,W))+S(r(20,66,190,176,KT,16)+yz(115,96,15,"Video puanı",SO,ort)+t(115,182,78,G,"8",ort+' class="ad"')+yz(115,220,15,"10 üzerinden",SO,ort),"pat",115,154,.6)+r(230,66,190,176,KT,16)+yz(325,96,15,"Paylaşım eşiği",SO,ort)+t(325,182,78,W,"5",ort+' class="ad"')+["YouTube","Instagram","TikTok"].map((m,i)=>S(r(20,260+i*56,400,46,KT,12)+t(38,289+i*56,16,W,m)+(i<1?tik(396,283+i*56):c(396,283+i*56,10,"none",`stroke="${SO}" stroke-width="2"`)),"cik",0,0,.5,.3+i*.15)).join("")]},
+{id:"kiyafet",ad:"Roblox kıyafet otomasyonu",zemin:G,yazi:K,adim:[
+["Tasarımı hazırlar","Aradığım tarzı yazarım, yapay zekâ gömlek ya da pantolon tasarımları üretir ve Roblox şablonuna yerleştirir."],
+["Kuralları kontrol eder","Her tasarım mağazaya gitmeden önce telif, marka ve uygunsuz içerik açısından yapay zekâ kontrolünden geçer."],
+["Onayımı bekler","Sorunlu görünenler işaretlenir. Hangilerinin Yasko Store'a yükleneceğine ben karar veririm."],
+["Satışları izler","Yüklenen ürünlerin satışlarını tek ekranda toplar. Hangi tarzın tuttuğunu görüp sıradakini ona göre seçerim."]],
+ciz:[
+()=>pen("Kıyafet Aktarıcı")+r(20,66,400,48,KT,12)+yz(36,96,16,"Çizgili sokak tarzı")+[[V,G],[W,M],[K,KR],[G,K]].map(([a,b],i)=>S(r(20+i%2*206,130+(i>>1)*148,194,136,i==2?L:KT,16)+tis(117+i%2*206,194+(i>>1)*148,.86,a,b),"pat",117+i%2*206,198+(i>>1)*148,.6,.2+i*.2)).join(""),
+()=>pen("Kıyafet Aktarıcı")+r(20,66,178,348,KT,16)+tis(109,230,1.05,V,G)+`<g class="gizli h" style="--a:tara;--s:1.6s;--g:0s">${r(20,66,178,4,G,2)}</g>`+["Telif","Marka","Uygunsuz içerik","Şablon ölçüsü"].map((m,i)=>S(r(214,66+i*89,206,76,KT,14)+tik(238,104+i*89)+yz(260,109+i*89,15,m),"sag",0,0,.5,.3+i*.35)).join(""),
+()=>pen("Kıyafet Aktarıcı")+[[V,G,"Hazır"],[W,M,"Hazır"],[K,KR,"İşaretli"]].map(([a,b,m],i)=>r(20,66+i*92,400,80,KT,14)+r(32,74+i*92,72,64,i==2?L:KB,10)+tis(68,104+i*92,.42,a,b)+r(120,91+i*92,96,30,i==2?"#5c2438":"#17794a",15)+yz(168,111+i*92,14,m,W,ort+" "+kal)+(i==2?dug(304,90+i*92,100,"Geç"):S(dug(304,90+i*92,100,"Onayla",G,"#0c2417"),"vur",354,106+i*92,.5,.4+i*.4))).join("")+S(r(20,352,400,62,V,16)+yz(220,389,17,"2 ürün Yasko Store'a gidiyor",W,ort+" "+kal),"cik",0,0,.6,1.3),
+()=>pen("Analiz")+r(20,66,400,232,KT,16)+yz(36,96,15,"Son 7 gün",SO)+[40,64,52,92,80,124,148].map((h,i)=>r(42+i*52,278-h,36,h,i==6?G:V,6,H("doly",0,278,.5,i*.09))).join("")+[[V,G,"En çok satan"],[W,M,"Yükselen"]].map(([a,b,m],i)=>S(r(20+i*206,314,194,100,KT,16)+tis(66+i*206,364,.5,a,b)+yz(112+i*206,369,14,m,W),"cik",0,0,.5,.7+i*.15)).join("")]},
+{id:"biom",ad:"BCW Biom Hunter",zemin:"#0d5c38",yazi:W,adim:[
+["Oyunu izler","Balanced Craftwars Overhaul açıkken bot biomları arar. Benim ekrana bakmam gerekmez."],
+["Biomu yakalar","Aradığım biom çıkınca bot bunu fark eder."],
+["Discord'a yazar","Haber Discord kanalına düşer. Başka bir işle uğraşırken bile kaçırmam."]],
+ciz:[
+()=>pen("Biom Hunter",c(404,35,7,SA))+oyun(20,66,400,348)+S(r(120,150,200,150,"none",12,`stroke="${W}" stroke-width="5" stroke-dasharray="26 16"`),"ara",0,0,2.4),
+()=>pen("Biom Hunter",c(404,35,7,G))+`<svg x="20" y="66" width="400" height="348" viewBox="0 0 400 348">${r(0,0,400,348,"#2b5f9e",14)+c(318,70,32,W)+p("M0 250l100-130 84 100 60-64 156 110v82H0z",L)+p("M100 120l44 52-30 10-18-18-26 20-10-12z",W)+r(0,300,400,48,W)+dizi(22,i=>c(18+i*71%370,20+i*47%270,3+i%3,W,H("pat",18+i*71%370,20+i*47%270,.5,i*.04)))}</svg>`+r(96,130,248,190,"none",14,`stroke="${G}" stroke-width="7" `+H("pat",220,225,.6,.3))+S(r(130,344,180,44,G,22)+yz(220,372,17,"Biom bulundu","#0c2417",ort+" "+kal),"cik",0,0,.5,.8),
+()=>r(0,0,440,440,"#1e1f29",20)+r(0,0,78,440,"#16171f",20)+dizi(4,i=>r(17,22+i*58,44,44,i==1?"#5865f2":"#2c2e3b",i==1?14:22))+t(100,46,19,W,"# biom-haber",kal)+r(96,66,324,2,"#2c2e3b")+dizi(2,i=>c(118,112+i*62,17,"#2c2e3b")+r(148,96+i*62,[88,70][i],10,"#4a4d60",5)+r(148,116+i*62,[200,150][i],10,"#363947",5))+S(c(118,250,17,G)+r(114,242,8,16,"#0c2417",3)+t(148,246,15,G,"Biom Hunter",kal)+r(148,262,262,62,"#2c2e3b",10)+r(148,262,5,62,G,2)+yz(168,299,17,"Biom bulundu",W,kal),"cik",0,0,.7,.4)]},
+{id:"panel",ad:"Roblox otomasyon paneli",zemin:W,yazi:K,adim:[
+["Hepsi tek listede","Bütün botlar aynı pencerede durur. Hangisinin çalıştığı yanındaki renkten belli olur."],
+["Tek tıkla başlat","Her bot için ayrı pencere açıp komut yazmam gerekmez. Başlat'a basarım, gerisini panel halleder."],
+["Kapananı kaldırır","Önemli işlerin başında bir bekçi durur. Biri beklenmedik şekilde kapanırsa panel onu yeniden başlatır."]],
+ciz:[0,1,2].map(n=>()=>pen("Roblox otomasyon paneli")+["Dizi / Film kanalı","Roblox kanalı","Klip işi","Tinder bot","Roblox kıyafet otomasyonu"].map((m,i)=>{
+  const a=n===0?i<2:n===1?true:i!==2,yeni=n===1&&i>1,dustu=n===2&&i===2,y=66+i*71;
+  return r(20,y,400,60,dustu?"#4a1f3a":KT,14)+c(42,y+30,7,a?G:dustu?KR:"#6b5894",yeni?H("pat",42,y+30,.4,.5+i*.2):"")+yz(62,y+35,15,m)+(dustu?S(r(286,y+14,120,32,SA,16)+yz(346,y+35,14,"Kaldırılıyor",K,ort+" "+kal),"vur",346,y+30,.7,.5):yeni?S(dug(318,y+14,88,"Durdur"),"pat",362,y+30,.4,.5+i*.2):a?dug(318,y+14,88,"Durdur"):dug(318,y+14,88,"Başlat",G,"#0c2417"))}).join(""))}];
+const ornekler=$("#ornekler");
+for(const o of ORNEK){
+  const b=document.createElement("section");b.className="ornek";b.id="ornek-"+o.id;b.style.cssText=`--zemin:${o.zemin};--yazi:${o.yazi}`;
+  b.innerHTML=`<div class="ekran"><div></div></div><div class="adimlar"><h2>${o.ad}</h2>${o.adim.map(([a,m])=>`<div class="adim"><h3>${a}</h3><p>${m}</p></div>`).join("")}<a class="dugme" href="#${o.id}">Projeye git</a></div>`;
+  o.kutu=b.querySelector(".ekran div");o.adimlar=[...b.querySelectorAll(".adim")];o.n=0;ornekler.append(b);
+  const a=document.createElement("a");a.href="#"+b.id;a.textContent=o.ad;$("#secim").append(a);
+}
+function ekranCiz(o){
+  o.kutu.innerHTML=`<svg class="poster" viewBox="0 0 440 440" role="img" aria-label="${cv(o.adim[o.n][0])}">${o.ciz[o.n]()}</svg>`;oynat(o.kutu.firstChild);
+  o.adimlar.forEach((a,i)=>a.classList.toggle("simdi",i===o.n));
+}
+// Ekranın ortasına (telefonda yazının geçtiği alt kısma) gelen adım oynar
+function adimBak(){
+  if(kok.dataset.g!=="ornekler")return;
+  const cizgi=innerHeight*(innerWidth<=820?.82:.55);let renk=[K,W];
+  for(const o of ORNEK){
+    const k=o.kutu.closest(".ornek").getBoundingClientRect();
+    if(k.top<=36&&k.bottom>36)renk=[o.zemin,o.yazi];
+    if(k.bottom<0||k.top>innerHeight)continue;
+    let n=0;o.adimlar.forEach((a,i)=>{const y=a.getBoundingClientRect();if(y.top+y.height*.35<cizgi)n=i});
+    if(n!==o.n){o.n=n;ekranCiz(o)}
+  }
+  kok.style.setProperty("--zemin",renk[0]);kok.style.setProperty("--yazi",renk[1]);
+}
+ornekler.addEventListener("scroll",adimBak,{passive:true});
+
 /* ---- Görünümler: adresteki # belirler ---- */
 const yazilar=[...document.querySelectorAll("#projeler article")],sira=yazilar.map(a=>a.id);
 const ZEMIN={panel:[K,W],film:[M,W],roblox:[G,K],kiyafet:[M,W],klip:[V,W],tinder:[L,K],biom:["#0d5c38",W],router:[W,K]};
 let secilen=null,kaynak=null;
 function goster(olay){
-  const h=location.hash.slice(1),i=sira.indexOf(h),g=i>=0?"detay":h==="projeler"||h==="hakkimda"?h:"duvar";
+  const h=location.hash.slice(1),i=sira.indexOf(h),g=i>=0?"detay":h==="projeler"||h==="hakkimda"?h:h.startsWith("ornek")?"ornekler":"duvar";
   const isle=()=>{
     if(kaynak)kaynak.style.viewTransitionName="";
     if(g==="detay"){
@@ -448,14 +704,17 @@ function goster(olay){
       b.style.setProperty("--harf",Math.max(...b.textContent.split(" ").map(k=>k.length)));   // en uzun kelime satıra sığsın
       $("#yazi").replaceChildren(b,a.querySelector(".metin").cloneNode(true),a.querySelector(".tek").cloneNode(true));
       if(h==="panel")$("#yazi .metin p").textContent=cv("Projelerimin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.");
+      const o=ORNEK.find(q=>q.id===(h==="roblox"?"film":h));   // Roblox kanalı aynı video sistemini kullanır
+      if(o){const d=document.createElement("a");d.className="dugme";d.href="#ornek-"+o.id;d.textContent=cv("Nasıl çalışıyor?");$("#yazi .metin").append(" ",d)}
       $("#onceki").href="#"+sira.at(i-1);$("#sonraki").href="#"+sira[(i+1)%sira.length];
       kok.style.setProperty("--zemin",ZEMIN[h][0]);kok.style.setProperty("--yazi",ZEMIN[h][1]);
     }
     const degisti=kok.dataset.g!==g;kok.dataset.g=g;
     if(degisti||g==="detay")$("#"+g).scrollTop=0;
+    if(g==="ornekler"){const b=document.getElementById(h);$("#ornekler").scrollTop=b&&h!=="ornekler"?b.offsetTop:0;adimBak();if(olay)$("#ornekler").focus({preventScroll:true})}
     secilen=kaynak=null;$("#onizle").className="";
     for(const a of document.querySelectorAll("nav a"))a.hash==="#"+(g==="detay"?"projeler":g)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
-    document.title=(g==="duvar"?"":g==="detay"?yazilar[i].querySelector("h3").textContent+" | ":cv(g==="projeler"?"Projeler":"Hakkımda")+" | ")+"Yasin Berk";
+    document.title=(g==="duvar"?"":g==="detay"?yazilar[i].querySelector("h3").textContent+" | ":cv({projeler:"Projeler",ornekler:"Örnekler"}[g]??"Hakkımda")+" | ")+"Yasin Berk";
     if(g==="detay"){oynat($("#buyuk").firstChild);if(olay)$("#yazi").focus({preventScroll:true})}
   };
   if(kaynak)kaynak.style.viewTransitionName="poster";
@@ -487,7 +746,7 @@ $("h1").innerHTML=[..."Yasin Berk"].map((h,i)=>h===" "?" ":`<span aria-hidden="t
 const bicim=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit",second:"2-digit"});
 const saat=()=>$("#saat").textContent=bicim.format(new Date);saat();setInterval(saat,1000);
 if(matchMedia("(hover:none)").matches)$("#ipucu").textContent="Parmağınla sürükle, bir postere dokun";
-let zaman;addEventListener("resize",()=>{clearTimeout(zaman);zaman=setTimeout(kur,120)});
+let zaman;addEventListener("resize",()=>{clearTimeout(zaman);zaman=setTimeout(()=>{kur();adimBak()},120)});
 const metinler=[],gezgin=document.createTreeWalker(kok,NodeFilter.SHOW_TEXT);
 while(gezgin.nextNode()){const m=gezgin.currentNode,tr=m.data.trim();if(SOZLUK[tr]&&!m.parentElement.closest("script"))metinler.push([m,tr])}
 const etiketler=[...document.querySelectorAll("[aria-label],[title]")].flatMap(a=>["aria-label","title"].filter(q=>SOZLUK[a.getAttribute(q)]).map(q=>[a,q,a.getAttribute(q)]));
@@ -495,7 +754,7 @@ function dilSec(yeni){
   dil=yeni;document.documentElement.lang=$("#dil").value=dil;
   for(const [m,tr] of metinler)m.data=cv(tr);
   for(const [a,q,tr] of etiketler)a.setAttribute(q,cv(tr));
-  kur();goster();
+  ORNEK.forEach(ekranCiz);kur();goster();
 }
 $("#dil").addEventListener("change",e=>{try{localStorage.dil=e.target.value}catch{}dilSec(e.target.value)});
 let kayitli;try{kayitli=localStorage.dil}catch{}
