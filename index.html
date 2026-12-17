@@ -371,13 +371,13 @@ addEventListener("keyup",e=>basili.delete(e.key));
 const yazilar=[...document.querySelectorAll("#projeler article")],sira=yazilar.map(a=>a.id);
 const ZEMIN={panel:[K,W],film:[M,W],roblox:[G,K],klip:[V,W],tinder:[L,K],biom:["#0d5c38",W],router:[W,K]};
 let secilen=null,kaynak=null;
-function goster(){
+function goster(olay){
   const h=location.hash.slice(1),i=sira.indexOf(h),g=i>=0?"detay":h==="projeler"||h==="hakkimda"?h:"duvar";
   const isle=()=>{
     if(kaynak)kaynak.style.viewTransitionName="";
     if(g==="detay"){
       const n=secilen!==null&&POSTER[secilen][0]===h?secilen:POSTER.findIndex(q=>q[0]===h),a=yazilar[i];
-      $("#buyuk").innerHTML=ciz(n);oynat($("#buyuk").firstChild);
+      $("#buyuk").innerHTML=ciz(n);
       const b=document.createElement("h2");b.textContent=a.querySelector("h3").textContent;
       $("#yazi").replaceChildren(b,a.querySelector(".metin").cloneNode(true),a.querySelector(".tek").cloneNode(true));
       if(h==="panel")$("#yazi .metin p").textContent="Projelerimin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.";
@@ -389,10 +389,10 @@ function goster(){
     secilen=kaynak=null;$("#onizle").className="";
     for(const a of document.querySelectorAll("nav a"))a.hash==="#"+(g==="detay"?"projeler":g)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
     document.title=(g==="duvar"?"":g==="detay"?yazilar[i].querySelector("h3").textContent+" | ":g==="projeler"?"Projeler | ":"Hakkımda | ")+"Yasin Berk";
-    if(g==="detay")$("#yazi").focus({preventScroll:true});
+    if(g==="detay"){oynat($("#buyuk").firstChild);$("#yazi").focus({preventScroll:true})}
   };
   if(kaynak)kaynak.style.viewTransitionName="poster";
-  if(document.startViewTransition&&!az.matches&&!document.hidden)document.startViewTransition(isle).finished.catch(()=>{});else isle();
+  if(olay&&document.startViewTransition&&!az.matches&&!document.hidden)document.startViewTransition(isle).finished.catch(()=>{});else isle();
 }
 addEventListener("hashchange",goster);
 $("#buyuk").addEventListener("click",()=>oynat($("#buyuk").firstChild));
@@ -421,7 +421,7 @@ const bicim=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-
 const saat=()=>$("#saat").textContent=bicim.format(new Date);saat();setInterval(saat,1000);
 if(matchMedia("(hover:none)").matches)$("#ipucu").textContent="Parmağınla sürükle, bir postere dokun";
 let zaman;addEventListener("resize",()=>{clearTimeout(zaman);zaman=setTimeout(kur,120)});
-kur();goster();requestAnimationFrame(kare);
+giris.style.transition="none";kur();goster();giris.getBoundingClientRect();giris.style.transition="";requestAnimationFrame(kare);
 }
 </script>
 </body>
