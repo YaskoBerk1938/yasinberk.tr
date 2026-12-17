@@ -6,6 +6,8 @@
 <title>Yasin Berk</title>
 <meta name="description" content="Yasin Berk (Yasko): kişisel bilgiler, GitHub ve projeler.">
 <link rel="canonical" href="https://yasinberk.tr/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#130d20">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -125,9 +127,37 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
 /* poster hareketleri */
 .don{animation:don 5s linear infinite;transform-box:view-box;transform-origin:150px 210px}
 .ses rect{animation:ses 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-.ses rect:nth-child(3n){animation-delay:-.4s}.ses rect:nth-child(3n+1){animation-delay:-.8s}
+.ses g:nth-child(3n) rect{animation-delay:-.4s}.ses g:nth-child(3n+1) rect{animation-delay:-.8s}
 @keyframes don{to{transform:rotate(360deg)}}
 @keyframes ses{from{transform:scaleY(.35)}}
+
+/* tıklanınca oynayan hareketler: .h parçası, kendi --a hareketini bir kez yapar */
+#buyuk{cursor:pointer}
+.h{transform-box:view-box}
+.oyna .h{animation:var(--a) var(--s) ease-in-out calc(var(--g) + var(--ilk,0s)) both}
+#buyuk .oyna{--ilk:.25s}
+.gizli{opacity:0}
+@keyframes belir{from{opacity:0}to{opacity:1}}
+@keyframes salla{0%,100%{transform:none}18%,50%,82%{transform:rotate(-192deg)}34%,66%{transform:rotate(-167deg)}}
+@keyframes egil{0%,100%{transform:none}25%,75%{transform:rotate(-7deg)}}
+@keyframes kirp{0%,40%,50%,60%,100%{transform:none}45%,55%{transform:scaleY(.1)}}
+@keyframes pat{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:none}}
+@keyframes vur{0%,100%{transform:none}40%{transform:scale(1.22)}70%{transform:scale(.94)}}
+@keyframes sol{0%{transform:translateX(-320px)}75%{transform:translateX(12px)}100%{transform:none}}
+@keyframes sag{0%{transform:translateX(320px)}75%{transform:translateX(-12px)}100%{transform:none}}
+@keyframes dus{0%{transform:translateY(-420px);animation-timing-function:ease-in}60%{transform:none}78%{transform:translateY(-22px)}100%{transform:none}}
+@keyframes cik{0%{transform:translateY(420px)}70%{transform:translateY(-14px)}100%{transform:none}}
+@keyframes dolx{from{transform:scaleX(0)}}
+@keyframes ilerle{from{transform:translateX(-140px)}}
+@keyframes doly{0%{transform:scaleY(0)}65%{transform:scaleY(1.2)}100%{transform:none}}
+@keyframes ara{0%{transform:none}25%{transform:translateX(-84px)}60%{transform:translateX(64px)}85%{transform:translateX(-8px)}100%{transform:none}}
+@keyframes klaket{0%,100%{transform:none}30%,70%{transform:rotate(-20deg)}42%,82%{transform:rotate(13deg)}}
+@keyframes cizgi{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes at{0%{transform:none}25%{transform:translateX(-26px) rotate(-5deg)}58%{transform:translateX(380px) rotate(28deg);opacity:1}59%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bas{0%,100%{transform:none}45%,60%{transform:translateY(13px)}}
+@keyframes titre{0%,12%,24%,40%{opacity:.1}6%,18%,30%,100%{opacity:1}}
+@keyframes bak{0%,100%{transform:none}20%,38%{transform:translateX(-40px)}58%,76%{transform:translateX(40px)}}
+@keyframes firla{0%{transform:none}20%{transform:translateX(-18px)}55%{transform:translateX(260px);opacity:1}56%{transform:translateX(-260px);opacity:0}57%{opacity:1}100%{transform:none}}
 
 @media(max-width:820px){
   .ben,.ic{grid-template-columns:minmax(0,1fr)}.ic{align-content:start}
@@ -243,37 +273,43 @@ const c=(x,y,q,f,e="")=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${e}/>
 const p=(d,f,e="")=>`<path d="${d}" fill="${f}" ${e}/>`;
 const t=(x,y,s,f,y2,e="")=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" ${e}>${y2}</text>`;
 const dizi=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+// Hareketli parça: hareket adı, dönme/büyüme merkezi, süre, gecikme
+const H=(ad,ox,oy,s,g=0)=>`class="h" style="--a:${ad};--s:${s}s;--g:${g.toFixed(2)}s;transform-origin:${ox}px ${oy}px"`;
+const S=(ic,...a)=>`<g ${H(...a)}>${ic}</g>`;
 const kup=(x,y,s,a,b,d)=>p(`M${x} ${y}l${s} ${s/2}l${-s} ${s/2}l${-s} ${-s/2}z`,a)+p(`M${x-s} ${y+s/2}l${s} ${s/2}v${s}l${-s} ${-s/2}z`,b)+p(`M${x+s} ${y+s/2}l${-s} ${s/2}v${s}l${s} ${-s/2}z`,d);
 
-// Her poster: [proje, zemin, çizim]. Aynı projenin posterleri listede birbirinden uzak durur.
+// Her poster: [proje, zemin, çizim]. S ve H ile sarılan parçalar tıklanınca oynar. Aynı projenin posterleri listede birbirinden uzak durur.
 const POSTER=[
-["panel",V,r(34,70,290,270,K,14)+r(34,70,290,40,"#2c2142",14)+c(58,90,7,G)+dizi(4,i=>r(52,128+i*50,250,38,"#2c2142",7)+c(72,147+i*50,6,i==2?"#75668f":G)+r(90,142+i*50,[92,66,104,58][i],10,L,5)+r(226,135+i*50,60,24,i==2?"#4a3b68":V,6))],
-["klip",G,r(24,118,252,142,D,10)+r(24,118,252,142,K,10)+p("M24 230l70-62 52 44 44-36 86 64v20H24z",M)+r(108,40,118,320,"none",16,`stroke="${W}" stroke-width="9"`)+c(167,172,30,L)+p("M117 260c0-66 100-66 100 0z",L)+r(128,288,78,17,W,4)+r(128,312,50,17,V,4)],
-["hakkimda",M,t(-14,178,196,G,"YA",'textLength="330" lengthAdjust="spacingAndGlyphs"')+t(-14,372,196,W,"SKO",'textLength="330" lengthAdjust="spacingAndGlyphs"')],
-["biom",K,[150,105,60].map(q=>c(150,210,q,"none",`stroke="${G}" stroke-width="2" opacity=".55"`)).join("")+r(0,209,300,2,D)+r(149,40,2,340,D)+`<g class="don">${p("M150 210L150 60A150 150 0 0 1 256 104z",G,'opacity=".75"')}</g>`+c(214,160,9,W)+c(96,262,7,L)+c(108,140,5,L)],
-["film",L,r(38,170,224,168,K,10)+`<g transform="rotate(-13 38 160)">${r(38,122,224,44,K,6)+dizi(5,i=>p(`M${52+i*46} 122h22l-18 44h-22z`,W))}</g>`+dizi(5,i=>p(`M${52+i*46} 170h22l18 36h-22z`,W))+p("M128 232l62 36-62 36z",G)],
-["router",V,dizi(9,i=>p(`M-5 200C110 200 120 ${22+i*44.5} 305 ${22+i*44.5}`,"none",`stroke="${i==4?G:L}" stroke-width="${i==4?12:5}"`)+c(262,22+i*44.5,i==4?15:9,i==4?G:W))+c(46,200,36,K)+c(46,200,14,G)],
-["tinder",W,`<g transform="rotate(13 150 400)">${r(66,78,180,244,L,18)}</g><g transform="rotate(5 150 400)">${r(62,78,180,244,V,18)}</g><g transform="rotate(-5 150 400)">${r(58,78,180,244,K,18)+c(148,160,38,G)+p("M84 268c0-84 128-84 128 0z",G)+r(82,288,132,12,"#43335f",6)+r(82,288,104,12,W,6)}</g>`],
-["roblox",G,r(94,62,112,88,W,12)+r(120,94,12,20,K,4)+r(168,94,12,20,K,4)+p("M122 124q28 18 56 0",'none',`stroke="${K}" stroke-width="7" stroke-linecap="round"`)+r(76,158,148,124,V,6)+r(22,158,48,124,W,6)+r(230,158,48,124,W,6)+r(76,288,71,140,K,6)+r(153,288,71,140,K,6)],
-["klip",K,`<g class="ses">${dizi(15,i=>{const h=[40,86,130,70,180,240,120,210,290,160,230,110,150,70,36][i];return r(16+i*18.4,200-h/2,11,h,i==8?W:i<8?G:V,5.5)})}</g>`],
-["hakkimda",L,`<g transform="rotate(-9 150 200)">${[[20,64,122,"Ctrl"],[158,64,122,"Alt"],[20,208,260,"Yasko"]].map(([x,y,w,y2])=>r(x,y+14,w,118,M,20)+r(x,y,w,114,W,20)+t(x+w/2,y+72,w>200?56:38,K,y2,'text-anchor="middle"')).join("")}</g>`],
-["film",K,p("M36 92L320 -10V410L36 250z",M)+p("M36 120L320 60V340L36 222z",V)+r(-20,110,96,122,G,14)+c(66,171,24,W)+c(24,78,38,G)+c(24,78,12,K)+r(190,110,82,180,W,8)+p("M216 172l38 28-38 28z",K)],
-["panel",G,r(48,66,204,268,K,102)+c(150,168,82,W)+p("M130 130l58 38-58 38z",V)+r(128,286,44,12,"#43335f",6)],
-["biom",V,c(206,112,56,G)+p("M-10 250L92 110l56 78 40-48 122 130v140H-10z",M)+p("M92 110l56 78-30 14-26-22-32 26-12-36z",W)+p("M-10 296c80-44 130 24 320-34v150H-10z",K)+dizi(4,i=>p(`M${46+i*70} ${300+i%2*22}l26 62h-52z`,G))],
-["router",W,t(150,372,470,M,"9",'text-anchor="middle"')+c(150,142,30,G)],
-["tinder",M,dizi(63,i=>{const x=30+i%7*40,y=40+(i/7|0)*40,u=Math.hypot(x-190,y-160);return c(x,y,u<70?14:u<115?8:4,u<70?G:L)})],
-["klip",V,r(26,64,186,62,K,10)+t(44,108,40,W,"kelime")+r(26,138,222,74,G,10)+t(44,190,50,K,"kelime")+r(26,224,186,62,K,10)+t(44,268,40,"#8f7cb3","altyazı")+r(26,326,248,10,M,5)+r(26,326,140,10,W,5)+c(166,331,13,W)],
-["roblox",K,kup(150,40,66,L,V,M)+kup(84,139,66,"#a5f5cb",G,D)+kup(216,139,66,W,L,V)+kup(150,238,66,"#a5f5cb",G,D)],
-["hakkimda",K,t(22,112,74,G,"Python",'textLength="256" lengthAdjust="spacingAndGlyphs"')+t(22,236,128,W,"C#",'textLength="256" lengthAdjust="spacingAndGlyphs"')+t(22,366,118,V,"AHK",'textLength="256" lengthAdjust="spacingAndGlyphs"')],
-["panel",L,r(60,110,180,180,V,46)+p("M122 148l78 52-78 52z",G)],
+["panel",V,r(34,70,290,270,K,14)+r(34,70,290,40,"#2c2142",14)+c(58,90,7,G)+dizi(4,i=>S(r(52,128+i*50,250,38,"#2c2142",7)+c(72,147+i*50,6,i==2?"#75668f":G)+r(90,142+i*50,[92,66,104,58][i],10,L,5)+r(226,135+i*50,60,24,i==2?"#4a3b68":V,6),"sag",0,0,.7,i*.14))+`<g class="gizli h" style="--a:belir;--s:.3s;--g:1.5s">${c(72,247,6,G)+r(226,235,60,24,V,6)}</g>`],
+["klip",G,r(24,118,252,142,D,10)+r(24,118,252,142,K,10)+p("M24 230l70-62 52 44 44-36 86 64v20H24z",M)+S(r(108,40,118,320,"none",16,`stroke="${W}" stroke-width="9"`),"ara",0,0,1.7)+S(c(167,172,30,L)+p("M117 260c0-66 100-66 100 0z",L),"vur",167,260,.6,1.5)+r(128,288,78,17,W,4,H("dolx",128,0,.5,1.8))+r(128,312,50,17,V,4,H("dolx",128,0,.4,2.2))],
+["hakkimda",M,S(t(-14,178,196,G,"YA",'textLength="330" lengthAdjust="spacingAndGlyphs"'),"dus",0,0,.9)+S(t(-14,372,196,W,"SKO",'textLength="330" lengthAdjust="spacingAndGlyphs"'),"cik",0,0,.8,.15)],
+["biom",K,[150,105,60].map((q,i)=>c(150,210,q,"none",`stroke="${G}" stroke-width="2" opacity=".55" `+H("pat",150,210,.8,.4-i*.2))).join("")+r(0,209,300,2,D)+r(149,40,2,340,D)+S(`<g class="don">${p("M150 210L150 60A150 150 0 0 1 256 104z",G,'opacity=".75"')}</g>`,"don",150,210,1.6)+c(214,160,9,W,H("pat",214,160,.6,.9))+c(96,262,7,L,H("pat",96,262,.6,1.2))+c(108,140,5,L,H("pat",108,140,.6,1.5))],
+["film",L,r(38,170,224,168,K,10)+`<g transform="rotate(-13 38 160)">${S(r(38,122,224,44,K,6)+dizi(5,i=>p(`M${52+i*46} 122h22l-18 44h-22z`,W)),"klaket",38,160,1.5)}</g>`+dizi(5,i=>p(`M${52+i*46} 170h22l18 36h-22z`,W))+p("M128 232l62 36-62 36z",G,H("vur",150,268,.7,1.2))],
+["router",V,dizi(9,i=>p(`M-5 200C110 200 120 ${22+i*44.5} 305 ${22+i*44.5}`,"none",`pathLength="1" stroke="${i==4?G:L}" stroke-width="${i==4?12:5}" `+H("cizgi",0,0,.7,.3+Math.abs(i-4)*.12))+c(262,22+i*44.5,i==4?15:9,i==4?G:W,H("pat",262,22+i*44.5,.5,.8+Math.abs(i-4)*.12)))+c(46,200,36,K)+c(46,200,14,G,H("vur",46,200,.6))],
+["tinder",W,`<g transform="rotate(13 150 400)">${r(66,78,180,244,L,18)}</g><g transform="rotate(5 150 400)">${r(62,78,180,244,V,18)}</g><g transform="rotate(-5 150 400)">${S(r(58,78,180,244,K,18)+c(148,160,38,G)+p("M84 268c0-84 128-84 128 0z",G)+r(82,288,132,12,"#43335f",6)+r(82,288,104,12,W,6,H("dolx",82,0,.6,1.5)),"at",150,320,1.6)}</g>`],
+["roblox",G,S(r(94,62,112,88,W,12)+S(r(120,94,12,20,K,4)+r(168,94,12,20,K,4),"kirp",150,104,2.4)+p("M122 124q28 18 56 0",'none',`stroke="${K}" stroke-width="7" stroke-linecap="round"`),"egil",150,150,2.4)+r(76,158,148,124,V,6)+r(22,158,48,124,W,6)+r(230,158,48,124,W,6,H("salla",254,174,2.4))+r(76,288,71,140,K,6)+r(153,288,71,140,K,6)],
+["klip",K,`<g class="ses">${dizi(15,i=>{const h=[40,86,130,70,180,240,120,210,290,160,230,110,150,70,36][i];return S(r(16+i*18.4,200-h/2,11,h,i==8?W:i<8?G:V,5.5),"doly",0,200,.7,i*.07)})}</g>`],
+["hakkimda",L,`<g transform="rotate(-9 150 200)">${[[20,64,122,"Ctrl"],[158,64,122,"Alt"],[20,208,260,"Yasko"]].map(([x,y,w,y2])=>r(x,y+14,w,118,M,20)+S(r(x,y,w,114,W,20)+t(x+w/2,y+72,w>200?56:38,K,y2,'text-anchor="middle"'),"bas",0,0,.45,y>100?.6:x>100?.3:0)).join("")}</g>`],
+["film",K,S(p("M36 92L320 -10V410L36 250z",M)+p("M36 120L320 60V340L36 222z",V),"titre",0,0,1.2)+r(-20,110,96,122,G,14)+c(66,171,24,W,H("vur",66,171,.6))+S(c(24,78,38,G)+c(24,78,12,K),"vur",24,110,.6)+S(r(190,110,82,180,W,8)+p("M216 172l38 28-38 28z",K),"pat",231,200,.7,.9)],
+["panel",G,r(48,66,204,268,K,102)+S(c(150,168,82,W),"kirp",150,168,2.2)+S(p("M130 130l58 38-58 38z",V),"bak",0,0,2.2)+r(128,286,44,12,"#43335f",6)+S(r(128,286,44,12,G,6),"titre",0,0,1.4).replace('"h"','"gizli h"')],
+["biom",V,c(206,112,56,G,H("cik",0,0,1.6))+p("M-10 250L92 110l56 78 40-48 122 130v140H-10z",M)+p("M92 110l56 78-30 14-26-22-32 26-12-36z",W)+p("M-10 296c80-44 130 24 320-34v150H-10z",K)+dizi(4,i=>p(`M${46+i*70} ${300+i%2*22}l26 62h-52z`,G,H("doly",0,362+i%2*22,.7,.8+i*.15)))],
+["router",W,S(t(150,372,470,M,"9",'text-anchor="middle"'),"don",150,200,1.3)+c(150,142,30,G,H("pat",150,142,.7,1.2))],
+["tinder",M,dizi(63,i=>{const x=30+i%7*40,y=40+(i/7|0)*40,u=Math.hypot(x-190,y-160);return c(x,y,u<70?14:u<115?8:4,u<70?G:L,H("pat",x,y,.7,u/190))})],
+["klip",V,S(r(26,64,186,62,K,10)+t(44,108,40,W,"kelime"),"pat",26,95,.5)+S(r(26,138,222,74,G,10)+t(44,190,50,K,"kelime"),"pat",26,175,.5,.5)+S(r(26,224,186,62,K,10)+t(44,268,40,"#8f7cb3","altyazı"),"pat",26,255,.5,1)+r(26,326,248,10,M,5)+r(26,326,140,10,W,5,H("dolx",26,0,1.6))+S(c(166,331,13,W),"ilerle",0,0,1.6)],
+["roblox",K,S(kup(150,40,66,L,V,M),"dus",0,0,.8,.75)+S(kup(84,139,66,"#a5f5cb",G,D),"dus",0,0,.8,.25)+S(kup(216,139,66,W,L,V),"dus",0,0,.8,.5)+S(kup(150,238,66,"#a5f5cb",G,D),"dus",0,0,.8)],
+["hakkimda",K,S(t(22,112,74,G,"Python",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sol",0,0,.7)+S(t(22,236,128,W,"C#",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sag",0,0,.7,.15)+S(t(22,366,118,V,"AHK",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sol",0,0,.7,.3)],
+["panel",L,r(60,110,180,180,V,46,H("vur",150,200,.7))+p("M122 148l78 52-78 52z",G,H("firla",0,0,1.3,.2))],
 ];
 const N=POSTER.length;
 const ciz=i=>`<svg class="poster" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="${POSTER[i][1]}"/>${POSTER[i][2]}</svg>`;
 
+// Posterin hareketini baştan oynatır
+const oynat=v=>{v.classList.remove("oyna");v.getBoundingClientRect();v.classList.add("oyna")};
+
 /* ---- Duvar: sonsuz, içbükey yüzey ---- */
 const duvar=$("#duvar"),yuzey=$("#yuzey"),giris=$("#giris"),az=matchMedia("(prefers-reduced-motion:reduce)");
 const ARA=10; let E,B,en,boy,sut,sat,kareler=[];
-let x=0,y=0,hx=0,hy=0,tut=null,surdu=false,gezdi=false,basili=new Set;
+let x=0,y=0,hx=0,hy=0,tut=null,surdu=false,bekle,gezdi=false,basili=new Set;
 const mod=(a,b)=>((a%b)+b)%b;
 function kur(){
   en=innerWidth;boy=innerHeight;
@@ -308,7 +344,7 @@ function kare(z){
   }
   requestAnimationFrame(kare);
 }
-duvar.addEventListener("pointerdown",e=>{if(e.button)return;tut={x:e.clientX,y:e.clientY,bx:e.clientX,by:e.clientY,z:e.timeStamp};surdu=false;hx=hy=0});
+duvar.addEventListener("pointerdown",e=>{if(e.button)return;clearTimeout(bekle);tut={x:e.clientX,y:e.clientY,bx:e.clientX,by:e.clientY,z:e.timeStamp};surdu=false;hx=hy=0});
 addEventListener("pointermove",e=>{
   if(!tut)return;
   const dx=e.clientX-tut.x,dy=e.clientY-tut.y,dz=Math.max(e.timeStamp-tut.z,1);
@@ -321,6 +357,9 @@ const birak=e=>{if(tut&&e.timeStamp-tut.z>90)hx=hy=0;tut=null;duvar.classList.re
 addEventListener("pointerup",birak);addEventListener("pointercancel",birak);
 duvar.addEventListener("click",e=>{
   const a=e.target.closest(".kare");if(surdu||!a){e.preventDefault();return}
+  if(POSTER[a.n][0]==="hakkimda"&&!az.matches&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){   // bu sayfada büyük poster yok: önce duvarda oynar
+    e.preventDefault();oynat(a.firstChild);
+    bekle=setTimeout(()=>{if(kok.dataset.g==="duvar")location.hash="hakkimda"},1250);return}
   secilen=a.n;kaynak=a;
 });
 duvar.addEventListener("wheel",e=>{e.preventDefault();const k=e.deltaMode?16:1;gez();
@@ -338,7 +377,7 @@ function goster(){
     if(kaynak)kaynak.style.viewTransitionName="";
     if(g==="detay"){
       const n=secilen!==null&&POSTER[secilen][0]===h?secilen:POSTER.findIndex(q=>q[0]===h),a=yazilar[i];
-      $("#buyuk").innerHTML=ciz(n);
+      $("#buyuk").innerHTML=ciz(n);oynat($("#buyuk").firstChild);
       const b=document.createElement("h2");b.textContent=a.querySelector("h3").textContent;
       $("#yazi").replaceChildren(b,a.querySelector(".metin").cloneNode(true),a.querySelector(".tek").cloneNode(true));
       if(h==="panel")$("#yazi .metin p").textContent="Projelerimin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.";
@@ -356,6 +395,7 @@ function goster(){
   if(document.startViewTransition&&!az.matches&&!document.hidden)document.startViewTransition(isle).finished.catch(()=>{});else isle();
 }
 addEventListener("hashchange",goster);
+$("#buyuk").addEventListener("click",()=>oynat($("#buyuk").firstChild));
 addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const g=kok.dataset.g;
