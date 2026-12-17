@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Yasin Berk, yasinberk.tr">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yasin Berk","alternateName":"Yasko","url":"https://yasinberk.tr/","sameAs":["https://github.com/YaskoBerk1938","https://www.youtube.com/@YaskoBerk1938","https://www.youtube.com/@YaskoBerkRoblox","https://www.youtube.com/@YaskoRobloxEnglish"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yasin Berk","alternateName":"Yasko","url":"https://yasinberk.tr/","sameAs":["https://github.com/YaskoBerk1938","https://www.youtube.com/@YaskoBerk1938","https://www.youtube.com/@YaskoBerkRoblox","https://www.youtube.com/@YaskoRobloxEnglish","https://www.instagram.com/yaskoberk/","https://open.spotify.com/user/31w2ggbjbwee32tupj4pc6aveql4","https://www.roblox.com/users/847715040/profile"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%232fdc83'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,10 +43,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo svg{width:26px}
 nav{display:flex;gap:clamp(16px,2.4vw,34px)}
-nav a{position:relative}
+nav a{position:relative;white-space:nowrap}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--yay)}
 nav a:hover::after,nav a[aria-current]::after{transform:none}
 #saat{font-variant-numeric:tabular-nums;min-width:8ch;text-align:right}
+
+#dil{font:inherit;color:inherit;background:none;border:2px solid currentColor;border-radius:999px;padding:4px 6px 4px 10px;cursor:pointer}
+#dil option{background:var(--gece);color:var(--ak)}
 
 /* projeler */
 #projeler,#hakkimda{padding:24px var(--pay) 64px}
@@ -74,7 +77,7 @@ dt{color:var(--lila)}dd{font-weight:500}
 .js .gor{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;visibility:hidden}
 .js #projeler,.js #hakkimda{padding-top:calc(var(--ust) + 16px)}
 .js [data-g="projeler"] #projeler,.js [data-g="hakkimda"] #hakkimda,.js [data-g="detay"] #detay,.js [data-g="duvar"] #duvar{visibility:visible}
-html:not(.js) :is(#duvar,#detay,.ipucu,#saat){display:none}
+html:not(.js) :is(#duvar,#detay,.ipucu,#saat,#dil){display:none}
 
 #duvar{overflow:hidden!important;perspective:1100px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #duvar.tut{cursor:grabbing}
@@ -111,8 +114,8 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
 #detay{background:var(--zemin,var(--kat));color:var(--yazi,var(--ak))}
 .ic{min-height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:end;padding:calc(var(--ust) + 12px) var(--pay) var(--pay)}
 .buyuk{height:min(calc(100dvh - var(--ust) - 44px),64vw);aspect-ratio:3/4;border-radius:10px;overflow:hidden;view-transition-name:poster}
-.yan{display:flex;flex-direction:column;gap:24px;align-self:stretch;justify-content:space-between}
-.yan h2{font-size:clamp(40px,7.2vw,124px);font-weight:900;line-height:.9;overflow-wrap:break-word}
+.yan{container-type:inline-size;display:flex;flex-direction:column;gap:24px;align-self:stretch;justify-content:space-between}
+.yan h2{font-size:min(clamp(38px,6vw,108px),148cqw/var(--harf,10));font-weight:900;line-height:.9;overflow-wrap:break-word}
 .yan .metin{max-width:54ch;font-size:19px;line-height:1.5;margin-top:26px}
 .yan .tek{color:inherit;font-weight:500;margin-top:18px}
 #detay .dugme,#detay .dugme:hover{background:var(--yazi);color:var(--zemin)}
@@ -157,6 +160,7 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
 @keyframes bas{0%,100%{transform:none}45%,60%{transform:translateY(13px)}}
 @keyframes titre{0%,12%,24%,40%{opacity:.1}6%,18%,30%,100%{opacity:1}}
 @keyframes bak{0%,100%{transform:none}20%,38%{transform:translateX(-40px)}58%,76%{transform:translateX(40px)}}
+@keyframes sallan{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}68%{transform:rotate(5deg)}86%{transform:rotate(-2deg)}}
 @keyframes firla{0%{transform:none}20%{transform:translateX(-18px)}55%{transform:translateX(260px);opacity:1}56%{transform:translateX(-260px);opacity:0}57%{opacity:1}100%{transform:none}}
 
 @media(max-width:820px){
@@ -164,7 +168,7 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
   .buyuk{height:auto;width:min(100%,46dvh);}.yan{gap:30px}
   .js #projeler article{display:block;padding:16px 0}.js #projeler h3 a{padding:4px 0}.js #projeler .tek{max-width:none;text-align:left}
 }
-@media(max-width:560px){.logo b{display:none}#saat{display:none}dl div{grid-template-columns:98px minmax(0,1fr)}.ipucu span+span{display:none}}
+@media(max-width:560px){.logo b{display:none}.ust{gap:14px;font-size:15px}nav{gap:14px}#saat{display:none}dl div{grid-template-columns:98px minmax(0,1fr)}.ipucu span+span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -182,6 +186,7 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
     <a href="#hakkimda">Hakkımda</a>
   </nav>
   <span id="saat" title="Türkiye saati"></span>
+  <select id="dil" aria-label="Dil"><option value="tr">TR</option><option value="en">EN</option><option value="lv">LV</option></select>
 </header>
 
 <main>
@@ -194,7 +199,7 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
 
 <section id="projeler" class="gor" aria-label="Projeler">
   <article id="panel">
-    <h3><a href="#panel">Yasko Panel</a></h3>
+    <h3><a href="#panel">Roblox otomasyon paneli</a></h3>
     <div class="metin"><p>Aşağıdaki projelerin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.</p></div>
     <p class="tek">C#, Windows Forms</p>
   </article>
@@ -208,6 +213,12 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
     <div class="metin"><p>Aynı video sisteminin Roblox kanalım için ayrı çalışan hâli.</p>
       <a class="dugme" href="https://www.youtube.com/@YaskoBerkRoblox">Yasko Roblox</a><a class="dugme" href="https://www.youtube.com/@YaskoRobloxEnglish">İngilizce kanal</a></div>
     <p class="tek">Python, Flask</p>
+  </article>
+  <article id="kiyafet">
+    <h3><a href="#kiyafet">Roblox kıyafet otomasyonu</a></h3>
+    <div class="metin"><p>Roblox'taki Yasko Store mağazam için gömlek ve pantolon tasarlar, yapay zekâyla Roblox kurallarına uygunluğunu kontrol eder. Ben onaylayınca mağazaya yükler ve satışları takip eder.</p>
+      <a class="dugme" href="https://www.roblox.com/communities/35756205/Yasko-Store">Yasko Store grubu</a></div>
+    <p class="tek">Python, Flask, Pillow</p>
   </article>
   <article id="klip">
     <h3><a href="#klip">Klip işi</a></h3>
@@ -249,6 +260,11 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
         <a href="https://www.youtube.com/@YaskoBerk1938">Yasko</a><br>
         <a href="https://www.youtube.com/@YaskoBerkRoblox">Yasko Roblox</a><br>
         <a href="https://www.youtube.com/@YaskoRobloxEnglish">Yasko Roblox English</a></dd></div>
+      <div><dt>Roblox</dt><dd>
+        <a href="https://www.roblox.com/users/847715040/profile">ysnbrk3</a><br>
+        <a href="https://www.roblox.com/communities/35756205/Yasko-Store">Yasko Store grubu</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/yaskoberk/">yaskoberk</a></dd></div>
+      <div><dt>Spotify</dt><dd><a href="https://open.spotify.com/user/31w2ggbjbwee32tupj4pc6aveql4">Yasko</a></dd></div>
       <div><dt>Discord</dt><dd>yasko3</dd></div>
     </dl>
   </div>
@@ -298,10 +314,60 @@ const POSTER=[
 ["klip",V,S(r(26,64,186,62,K,10)+t(44,108,40,W,"kelime"),"pat",26,95,.5)+S(r(26,138,222,74,G,10)+t(44,190,50,K,"kelime"),"pat",26,175,.5,.5)+S(r(26,224,186,62,K,10)+t(44,268,40,"#8f7cb3","altyazı"),"pat",26,255,.5,1)+r(26,326,248,10,M,5)+r(26,326,140,10,W,5,H("dolx",26,0,1.6))+S(c(166,331,13,W),"ilerle",0,0,1.6)],
 ["roblox",K,S(kup(150,40,66,L,V,M),"dus",0,0,.8,.75)+S(kup(84,139,66,"#a5f5cb",G,D),"dus",0,0,.8,.25)+S(kup(216,139,66,W,L,V),"dus",0,0,.8,.5)+S(kup(150,238,66,"#a5f5cb",G,D),"dus",0,0,.8)],
 ["hakkimda",K,S(t(22,112,74,G,"Python",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sol",0,0,.7)+S(t(22,236,128,W,"C#",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sag",0,0,.7,.15)+S(t(22,366,118,V,"AHK",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sol",0,0,.7,.3)],
+["kiyafet",M,r(-10,40,320,10,L,5)+S(p("M162 58a13 13 0 1 0-12 18v16M150 92L92 128M150 92L208 128","none",`stroke="${L}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`)+p("M104 118Q150 156 196 118L278 160L250 232L222 216V356H78V216L50 232L22 160Z",W)+[G,V,K].map((f,i)=>r(78,226+i*36,144,20,f,0,H("dolx",78,0,.45,.5+i*.25))).join(""),"sallan",150,45,2)],
 ["panel",L,r(60,110,180,180,V,46,H("vur",150,200,.7))+p("M122 148l78 52-78 52z",G,H("firla",0,0,1.3,.2))],
 ];
+
+// Diller: sayfa Türkçe yazılır, sözlükte [İngilizce, Letonca] karşılığı olan metinler değişir
+const SOZLUK={
+"Duvar":["Wall", "Siena"],
+"Projeler":["Projects", "Projekti"],
+"Hakkımda":["About", "Par mani"],
+"Yasin Berk, duvara dön":["Yasin Berk, back to the wall", "Yasin Berk, atpakaļ uz sienu"],
+"Sayfa bölümleri":["Page sections", "Lapas sadaļas"],
+"Dil":["Language", "Valoda"],
+"Nam-ı diğer Yasko. Video üretimi, oyun ve günlük işler için otomasyon araçları yapıyorum.":["Also known as Yasko. I build automation tools for video production, gaming and everyday tasks.", "Zināms arī kā Yasko. Veidoju automatizācijas rīkus video veidošanai, spēlēm un ikdienas darbiem."],
+"Roblox otomasyon paneli":["Roblox automation panel", "Roblox automatizācijas panelis"],
+"Aşağıdaki projelerin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.":["A Windows program that starts and stops all the projects below from one window and shows whether they are running.", "Windows programma, kas no viena loga palaiž un aptur visus tālāk redzamos projektus un parāda, vai tie darbojas."],
+"Projelerimin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.":["A Windows program that starts and stops all my projects from one window and shows whether they are running.", "Windows programma, kas no viena loga palaiž un aptur visus manus projektus un parāda, vai tie darbojas."],
+"Dizi / Film kanalı":["TV / Film channel", "Seriālu / filmu kanāls"],
+"Film, dizi ve karakter analizi yapan Türkçe anlatımlı dikey videolar hazırlar. Bir arkadaşımın paketini temel aldım, kendi kanalım için kullanıyorum.":["Makes vertical videos with Turkish narration that analyse films, TV series and characters. It is based on a friend's package, and I use it for my own channel.", "Sagatavo vertikālus video ar stāstījumu turku valodā, kuros analizētas filmas, seriāli un varoņi. Pamatā ir drauga pakotne, un es to izmantoju savam kanālam."],
+"Roblox kanalı":["Roblox channel", "Roblox kanāls"],
+"Aynı video sisteminin Roblox kanalım için ayrı çalışan hâli.":["The same video system, running separately for my Roblox channel.", "Tā pati video sistēma, kas atsevišķi darbojas manam Roblox kanālam."],
+"İngilizce kanal":["English channel", "Kanāls angļu valodā"],
+"Roblox kıyafet otomasyonu":["Roblox clothing automation", "Roblox apģērbu automatizācija"],
+"Roblox'taki Yasko Store mağazam için gömlek ve pantolon tasarlar, yapay zekâyla Roblox kurallarına uygunluğunu kontrol eder. Ben onaylayınca mağazaya yükler ve satışları takip eder.":["Designs shirts and pants for my Yasko Store on Roblox and uses AI to check them against the Roblox rules. Once I approve, it uploads them to the store and tracks sales.", "Veido kreklu un bikšu dizainus manam Roblox veikalam Yasko Store un ar mākslīgo intelektu pārbauda, vai tie atbilst Roblox noteikumiem. Kad apstiprinu, augšupielādē tos veikalā un seko līdzi pārdošanai."],
+"Yasko Store grubu":["Yasko Store group", "Yasko Store grupa"],
+"Klip işi":["Clip maker", "Klipu veidotājs"],
+"Yatay yayın kliplerini dikey Shorts videosuna çevirir. Yayıncının kamerasını kendisi bulur, konuşmayı yazıya döker ve kelime kelime ilerleyen altyazı ekler.":["Turns horizontal stream clips into vertical Shorts. It finds the streamer's camera by itself, transcribes the speech and adds word-by-word captions.", "Pārvērš horizontālus straumju klipus vertikālos Shorts video. Pats atrod straumētāja kameru, pārraksta runu tekstā un pievieno titrus pa vienam vārdam."],
+"Tinder bot":["Tinder bot", "Tinder bots"],
+"Tipini bir karakter editöründe seçersin, bot fotoğrafları bilgisayarında çalışan bir modelle puanlar. Canlı izleme, zamanlama ve filtreler var.":["You pick your type in a character editor and the bot scores photos with a model that runs on your computer. It has a live view, scheduling and filters.", "Tēla redaktorā izvēlies savu tipu, un bots novērtē fotogrāfijas ar modeli, kas darbojas tavā datorā. Ir tiešraides skats, plānošana un filtri."],
+"GitHub'da kaynak kodu":["Source code on GitHub", "Pirmkods GitHub vietnē"],
+"Roblox'taki Balanced Craftwars Overhaul için biom bulan ve Discord'a haber veren bot.":["A bot that finds biomes in Balanced Craftwars Overhaul on Roblox and sends alerts to Discord.", "Bots, kas Roblox spēlē Balanced Craftwars Overhaul atrod biomus un ziņo par tiem Discord."],
+"Projelerimi yapay zekâ modellerine bağlamak için kullandığım araç. Bunu ben yazmadım, bilgisayarımda çalıştırıyorum.":["The tool I use to connect my projects to AI models. I didn't write it, I just run it on my computer.", "Rīks, ar ko savienoju savus projektus ar mākslīgā intelekta modeļiem. Es to neizstrādāju, tikai darbinu savā datorā."],
+"Yapay zekâ bağlantısı":["AI connection", "MI savienojums"],
+"Tekrar eden işleri bilgisayara yaptırmayı seviyorum.":["I like making computers do the repetitive work.", "Man patīk vienmuļus darbus uzticēt datoram."],
+"Projelerimin çoğu kendi ihtiyacımdan çıktı ve kendi bilgisayarımda çalışıyor.":["Most of my projects grew out of my own needs and run on my own computer.", "Lielākā daļa manu projektu radās manu vajadzību dēļ un darbojas manā datorā."],
+"GitHub profilim":["My GitHub profile", "Mans GitHub profils"],
+"İsim":["Name", "Vārds"],
+"Takma ad":["Nickname", "Segvārds"],
+"İlgi alanları":["Interests", "Intereses"],
+"Otomasyon, yapay zekâ araçları, kısa video, Roblox":["Automation, AI tools, short video, Roblox", "Automatizācija, MI rīki, īsie video, Roblox"],
+"Kullandıklarım":["Tools I use", "Izmantoju"],
+"Önceki":["Previous", "Iepriekšējais"],
+"Sonraki":["Next", "Nākamais"],
+"Duvara dön":["Back to the wall", "Atpakaļ uz sienu"],
+"Sürükle, kaydır ya da ok tuşlarını kullan":["Drag, scroll or use the arrow keys", "Velc, ritini vai lieto bultiņu taustiņus"],
+"Parmağınla sürükle, bir postere dokun":["Drag with your finger, tap a poster", "Velc ar pirkstu, pieskaries plakātam"],
+"Bir postere tıkla":["Click a poster", "Noklikšķini uz plakāta"],
+"Türkiye saati":["Time in Turkey", "Laiks Turcijā"],
+"kelime":["word", "vārds"],
+"altyazı":["caption", "titri"]};
+let dil="tr";
+const cv=m=>SOZLUK[m]?.[{en:0,lv:1}[dil]]??m;
+
 const N=POSTER.length;
-const ciz=i=>`<svg class="poster" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="${POSTER[i][1]}"/>${POSTER[i][2]}</svg>`;
+const ciz=i=>`<svg class="poster" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="${POSTER[i][1]}"/>${POSTER[i][2].replace(/>(kelime|altyazı)</g,(_,m)=>`>${cv(m)}<`)}</svg>`;
 
 // Posterin hareketini baştan oynatır
 const oynat=v=>{v.classList.remove("oyna");v.getBoundingClientRect();v.classList.add("oyna")};
@@ -369,7 +435,7 @@ addEventListener("keyup",e=>basili.delete(e.key));
 
 /* ---- Görünümler: adresteki # belirler ---- */
 const yazilar=[...document.querySelectorAll("#projeler article")],sira=yazilar.map(a=>a.id);
-const ZEMIN={panel:[K,W],film:[M,W],roblox:[G,K],klip:[V,W],tinder:[L,K],biom:["#0d5c38",W],router:[W,K]};
+const ZEMIN={panel:[K,W],film:[M,W],roblox:[G,K],kiyafet:[M,W],klip:[V,W],tinder:[L,K],biom:["#0d5c38",W],router:[W,K]};
 let secilen=null,kaynak=null;
 function goster(olay){
   const h=location.hash.slice(1),i=sira.indexOf(h),g=i>=0?"detay":h==="projeler"||h==="hakkimda"?h:"duvar";
@@ -379,8 +445,9 @@ function goster(olay){
       const n=secilen!==null&&POSTER[secilen][0]===h?secilen:POSTER.findIndex(q=>q[0]===h),a=yazilar[i];
       $("#buyuk").innerHTML=ciz(n);
       const b=document.createElement("h2");b.textContent=a.querySelector("h3").textContent;
+      b.style.setProperty("--harf",Math.max(...b.textContent.split(" ").map(k=>k.length)));   // en uzun kelime satıra sığsın
       $("#yazi").replaceChildren(b,a.querySelector(".metin").cloneNode(true),a.querySelector(".tek").cloneNode(true));
-      if(h==="panel")$("#yazi .metin p").textContent="Projelerimin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.";
+      if(h==="panel")$("#yazi .metin p").textContent=cv("Projelerimin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.");
       $("#onceki").href="#"+sira.at(i-1);$("#sonraki").href="#"+sira[(i+1)%sira.length];
       kok.style.setProperty("--zemin",ZEMIN[h][0]);kok.style.setProperty("--yazi",ZEMIN[h][1]);
     }
@@ -388,8 +455,8 @@ function goster(olay){
     if(degisti||g==="detay")$("#"+g).scrollTop=0;
     secilen=kaynak=null;$("#onizle").className="";
     for(const a of document.querySelectorAll("nav a"))a.hash==="#"+(g==="detay"?"projeler":g)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
-    document.title=(g==="duvar"?"":g==="detay"?yazilar[i].querySelector("h3").textContent+" | ":g==="projeler"?"Projeler | ":"Hakkımda | ")+"Yasin Berk";
-    if(g==="detay"){oynat($("#buyuk").firstChild);$("#yazi").focus({preventScroll:true})}
+    document.title=(g==="duvar"?"":g==="detay"?yazilar[i].querySelector("h3").textContent+" | ":cv(g==="projeler"?"Projeler":"Hakkımda")+" | ")+"Yasin Berk";
+    if(g==="detay"){oynat($("#buyuk").firstChild);if(olay)$("#yazi").focus({preventScroll:true})}
   };
   if(kaynak)kaynak.style.viewTransitionName="poster";
   if(olay&&document.startViewTransition&&!az.matches&&!document.hidden)document.startViewTransition(isle).finished.catch(()=>{});else isle();
@@ -421,7 +488,18 @@ const bicim=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-
 const saat=()=>$("#saat").textContent=bicim.format(new Date);saat();setInterval(saat,1000);
 if(matchMedia("(hover:none)").matches)$("#ipucu").textContent="Parmağınla sürükle, bir postere dokun";
 let zaman;addEventListener("resize",()=>{clearTimeout(zaman);zaman=setTimeout(kur,120)});
-giris.style.transition="none";kur();goster();giris.getBoundingClientRect();giris.style.transition="";requestAnimationFrame(kare);
+const metinler=[],gezgin=document.createTreeWalker(kok,NodeFilter.SHOW_TEXT);
+while(gezgin.nextNode()){const m=gezgin.currentNode,tr=m.data.trim();if(SOZLUK[tr]&&!m.parentElement.closest("script"))metinler.push([m,tr])}
+const etiketler=[...document.querySelectorAll("[aria-label],[title]")].flatMap(a=>["aria-label","title"].filter(q=>SOZLUK[a.getAttribute(q)]).map(q=>[a,q,a.getAttribute(q)]));
+function dilSec(yeni){
+  dil=yeni;document.documentElement.lang=$("#dil").value=dil;
+  for(const [m,tr] of metinler)m.data=cv(tr);
+  for(const [a,q,tr] of etiketler)a.setAttribute(q,cv(tr));
+  kur();goster();
+}
+$("#dil").addEventListener("change",e=>{try{localStorage.dil=e.target.value}catch{}dilSec(e.target.value)});
+let kayitli;try{kayitli=localStorage.dil}catch{}
+giris.style.transition="none";dilSec(["tr","en","lv"].find(q=>q===(kayitli||navigator.language.slice(0,2)))||"en");giris.getBoundingClientRect();giris.style.transition="";requestAnimationFrame(kare);
 }
 </script>
 </body>
