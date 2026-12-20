@@ -528,6 +528,12 @@ const SOZLUK={
 "Nöbetçi":["On watch", "Dežurants"],
 "Çalışan":["Worker", "Darbinieks"],
 "Yönetici":["Manager", "Pārvaldnieks"],
+"Santral memuru":["Switchboard operator", "Komutatora operators"],
+"Teknisyen":["Technician", "Tehniķis"],
+"Postacı":["Courier", "Kurjers"],
+"Kapı görevlisi":["Doorkeeper", "Durvju sargs"],
+"Fotoğrafçı":["Photographer", "Fotogrāfs"],
+"görevde":["on duty", "dežūrā"],
 "{n} bot şu an çalışıyor":["{n} bots running right now", "Pašlaik darbojas boti: {n}"],
 "Bana yaz":["Write to me", "Raksti man"],
 "Adın (isteğe bağlı)":["Your name (optional)", "Tavs vārds (nav obligāti)"],
@@ -910,14 +916,14 @@ if(ROZET_AD)fetch("https://hesap.yasinberk.tr/api/rozet?ad="+encodeURIComponent(
 const YEREL=["localhost","127.0.0.1"].includes(location.hostname);
 /* ---- Yasko Apartmanı: botlar şu an ne yapıyor (canlı). Veri PC'deki yayıncıdan; yalnızca pencere açıkken çekilir ---- */
 const apartman=$("#apartman"),AP_ADRES=YEREL?"http://127.0.0.1:8085/durum.json":"https://canli.yasinberk.tr/durum.json";
-const ROL_AD={arastirma:"Araştırmacı",fikir:"Fikirci",yazi:"Yazar",ses:"Seslendirmen",kurgu:"Kurgucu",kontrol:"Kontrolcü",yukleme:"Yükleyici",tasarim:"Tasarımcı",bekleme:"Nöbetçi",genel:"Çalışan",yonetici:"Yönetici"};
-const ROL_RENK={arastirma:"#3fa7ff",fikir:"#ffd34d",yazi:"#ff8fb1",ses:"#b07cff",kurgu:"#2fdc83",kontrol:"#ff7a45",yukleme:"#5ee0e0",tasarim:"#ff5fd2",bekleme:"#9b8fb5",genel:"#c9c2d9",yonetici:"#7c3aed"};
+const ROL_AD={arastirma:"Araştırmacı",fikir:"Fikirci",yazi:"Yazar",ses:"Seslendirmen",kurgu:"Kurgucu",kontrol:"Kontrolcü",yukleme:"Yükleyici",tasarim:"Tasarımcı",bekleme:"Nöbetçi",genel:"Çalışan",yonetici:"Yönetici",santral:"Santral memuru",teknisyen:"Teknisyen",postaci:"Postacı",kapici:"Kapı görevlisi",fotografci:"Fotoğrafçı"};
+const ROL_RENK={arastirma:"#3fa7ff",fikir:"#ffd34d",yazi:"#ff8fb1",ses:"#b07cff",kurgu:"#2fdc83",kontrol:"#ff7a45",yukleme:"#5ee0e0",tasarim:"#ff5fd2",bekleme:"#9b8fb5",genel:"#c9c2d9",yonetici:"#7c3aed",santral:"#ffb347",teknisyen:"#8fa3b8",postaci:"#3f6fff",kapici:"#34406b",fotografci:"#c0392b"};
 const SACLAR=["#2b1a10","#5a3418","#1b1b1b","#c98b3a","#7a2b2b","#3a2a55"],DUVAR=["#3b2a5c","#2b3a5c","#4a2d4f","#24443f","#4b3826","#2f2f4f"];
 let apVeri=null,apHata=false,apSonCek=0,apZaman=null,apKare=0,apAcikKat=null;
 const apAz=matchMedia("(prefers-reduced-motion: reduce)");
 function px(c,x,y,w,h,r){c.fillStyle=r;c.fillRect(x,y,w,h)}
 const TENLER=["#f1c27d","#ffdbac","#e0ac69","#c68642","#8d5524"],PANTOLON=["#2a2140","#1f3a5f","#3b2a1a","#22303a"];
-const ROL_SIRA=["fikir","arastirma","yazi","ses","tasarim","kurgu","kontrol","yukleme","bekleme","genel","yonetici"];
+const ROL_SIRA=["fikir","arastirma","yazi","ses","tasarim","kurgu","kontrol","yukleme","bekleme","genel","yonetici","santral","teknisyen","postaci","kapici","fotografci"];
 function karakter(c,x,y,rol,sira,hal,k){
   // x,y: ayakların sol alt köşesi; 8x13 piksel. Her iş ayrı biri: ten, saç, kıyafet ve aksesuar role göre
   const n=Math.max(0,ROL_SIRA.indexOf(rol))+sira,t=y-13,sac=SACLAR[n%SACLAR.length],ten=TENLER[(n*3)%TENLER.length],gom=ROL_RENK[rol]||"#c9c2d9",zip=hal==="calis"&&k%2,h=t+zip;
@@ -933,9 +939,15 @@ function karakter(c,x,y,rol,sira,hal,k){
     case "kontrol":if(hal!=="uyku"){px(c,x+1,h+3,3,1,"#1b1230");px(c,x+4,h+3,3,1,"#1b1230");px(c,x+2,h+3,1,1,"#bfe6ff");px(c,x+5,h+3,1,1,"#bfe6ff")}break;
     case "yukleme":px(c,x,h-1,8,2,"#ffd34d");px(c,x+3,h-2,2,1,"#ffd34d");break;
     case "bekleme":px(c,x+1,h-2,6,3,"#5b3f8a");px(c,x+3,h-3,2,1,"#d9c8ff");break;
-    case "yonetici":px(c,x+3,t+5,2,3,"#ffd34d");break;
+    case "santral":px(c,x+1,h-1,6,1,"#1b1230");px(c,x,h+1,1,3,"#1b1230");px(c,x+1,h+4,3,1,"#1b1230");break;
+    case "teknisyen":px(c,x+1,h-1,6,2,"#8a8a8a");px(c,x+6,h,2,1,"#6a6a6a");break;
+    case "postaci":px(c,x+1,h-1,6,2,"#3f6fff");px(c,x+1,h,6,1,"#ffd34d");px(c,x+6,h,3,1,"#2a4fc0");break;
+    case "kapici":px(c,x,h-1,8,2,"#1b2140");px(c,x+3,h-2,2,1,"#ffd34d");break;
+    case "fotografci":px(c,x,h-1,8,1,"#c9a46a");px(c,x+1,h-2,6,1,"#c9a46a");break;
   }
   px(c,x,t+5,8,4,gom);if(rol==="yonetici")px(c,x+3,t+5,2,3,"#ffd34d");
+  if(rol==="kapici")px(c,x+1,t+6,2,2,"#ffd34d");if(rol==="fotografci"){px(c,x+1,t+5,1,1,"#1b1230");px(c,x+2,t+6,1,1,"#1b1230");px(c,x+3,t+7,3,2,"#1b1230")}
+  if(rol==="teknisyen")px(c,x,t+7,8,1,"#ffd34d");
   px(c,x+(zip?7:-1),t+5+(zip?0:1),1,3,ten);const pa=PANTOLON[n%PANTOLON.length];px(c,x+1,t+9,2,4,pa);px(c,x+5,t+9,2,4,pa);
   if(hal==="uyku"){c.fillStyle="#d9c8ff";c.font="6px monospace";c.fillText(k%2?"z":"Z",x+8,t-1)}
 }
@@ -959,6 +971,15 @@ function esya(c,x,y,rol,aktif,k){
     case "tasarim":px(c,x+3,y-20,9,12,"#e8e0f5");px(c,x+2,y-8,1,8,"#6b4a32");px(c,x+12,y-8,1,8,"#6b4a32");
       px(c,x+5,y-17,5,6,"#ff5fd2");px(c,x+4,y-17,1,2,"#ff5fd2");px(c,x+10,y-17,1,2,"#ff5fd2");if(aktif)px(c,x+5+(a%5),y-14,1,1,"#fff");break;
     case "bekleme":px(c,x,y-6,15,6,"#5b3f8a");px(c,x,y-9,3,9,"#5b3f8a");px(c,x+12,y-9,3,9,"#5b3f8a");px(c,x+6,y-22,5,5,"#e8e0f5");px(c,x+8,y-21,1,2,"#1b1230");px(c,x+8,y-20,2,1,"#1b1230");break;
+    case "santral":px(c,x,y-16,14,16,"#5a4632");px(c,x+1,y-15,12,8,"#2a2140");
+      for(let i=0;i<4;i++)for(let j=0;j<2;j++)px(c,x+2+i*3,y-14+j*4,1,1,aktif&&(a+i+j)%3===0?"#ffd34d":"#8a7a9a");
+      px(c,x+3,y-10,1,4,"#ff5f5f");px(c,x+7,y-6,1,3,"#3fa7ff");px(c,x+10,y-10,1,5,"#2fdc83");px(c,x+1,y-6,12,1,"#3a2a1a");break;
+    case "teknisyen":px(c,x+2,y-20,10,20,"#1b1230");for(let i=0;i<5;i++){px(c,x+3,y-18+i*4,8,3,"#2a2140");px(c,x+4,y-17+i*4,1,1,aktif&&(a+i)%2?"#2fdc83":"#1f6e45");px(c,x+6,y-17+i*4,1,1,aktif&&(a+i)%3===0?"#ffd34d":"#5a5030")}break;
+    case "postaci":px(c,x,y-18,3,18,"#5b6b80");px(c,x,y-18,15,3,"#5b6b80");px(c,x+12,y-18,3,8,"#5b6b80");
+      {const m=aktif?(a%10):4;px(c,x+1+m,y-17,4,2,"#fff");px(c,x+2+m,y-17,2,1,"#ff5f5f")}px(c,x+4,y-7,8,7,"#8a5f3c");px(c,x+5,y-6,6,2,"#fff");break;
+    case "kapici":px(c,x+2,y-20,11,20,"#6b4a32");px(c,x+3,y-19,9,18,"#8a5f3c");px(c,x+10,y-10,1,2,"#ffd34d");px(c,x+5,y-16,5,5,"#6b4a32");px(c,x+5,y-8,5,5,"#6b4a32");break;
+    case "fotografci":px(c,x+6,y-9,1,9,"#444");px(c,x+3,y,1,1,"#444");px(c,x+9,y,1,1,"#444");px(c,x+4,y-4,1,4,"#444");px(c,x+8,y-4,1,4,"#444");
+      px(c,x+2,y-15,10,6,"#1b1230");px(c,x+5,y-14,4,4,"#5b6b80");px(c,x+6,y-13,2,2,"#9fd3ff");px(c,x+3,y-16,3,1,"#1b1230");if(aktif&&a%4===0)px(c,x+2,y-18,3,2,"#fff");break;
     case "yonetici":px(c,x-2,y-9,20,9,"#7c3aed");px(c,x-2,y-10,20,1,"#a78bfa");for(let i=0;i<4;i++)px(c,x+22+i*4,y-20,3,3,"#b5835a");break;
     default:px(c,x,y-7,14,2,"#6b4a32");px(c,x+2,y-5,2,5,"#4a3222");px(c,x+4,y-11,7,4,"#9aa3b5");px(c,x+5,y-10,5,2,aktif?"#3fa7ff":"#3a4152")
   }
@@ -978,6 +999,11 @@ function poster(c,x,y,tur){
     case "kalp":px(c,x,y,12,16,"#ffd6e5");px(c,x+2,y+4,3,2,"#ff3b6b");px(c,x+7,y+4,3,2,"#ff3b6b");px(c,x+2,y+6,8,2,"#ff3b6b");px(c,x+3,y+8,6,2,"#ff3b6b");px(c,x+5,y+10,2,2,"#ff3b6b");break;
     case "ag":px(c,x,y,12,16,"#13304a");px(c,x+2,y+3,8,1,"#5ee0e0");px(c,x+5,y+3,1,9,"#5ee0e0");px(c,x+2,y+11,8,1,"#5ee0e0");
       for(const [a,b] of [[1,2],[9,2],[4,6],[1,10],[9,10]])px(c,x+a,y+b,2,2,"#ffd34d");break;
+    case "tunel":px(c,x,y,12,16,"#24203a");px(c,x+2,y+3,8,10,"#5b6b80");px(c,x+4,y+5,4,8,"#0b0714");px(c,x+3,y+4,6,1,"#8fa3b8");px(c,x+5,y+8,2,1,"#ffd34d");px(c,x+1,y+13,10,1,"#6b4a32");break;
+    case "kilit":px(c,x,y,12,16,"#34406b");px(c,x+3,y+3,6,1,"#ffd34d");px(c,x+3,y+3,1,4,"#ffd34d");px(c,x+8,y+3,1,4,"#ffd34d");px(c,x+2,y+7,8,6,"#ffd34d");px(c,x+5,y+9,2,2,"#34406b");break;
+    case "foto":px(c,x,y,12,16,"#fff");px(c,x+1,y+1,10,10,"#8fd3ff");px(c,x+1,y+7,10,4,"#2fdc83");px(c,x+3,y+5,4,2,"#2fdc83");px(c,x+8,y+2,2,2,"#ffd34d");px(c,x+2,y+13,6,1,"#999");break;
+    case "web":px(c,x,y,12,16,"#e8e0f5");px(c,x,y,12,3,"#7c3aed");px(c,x+1,y+1,1,1,"#ff5f5f");px(c,x+3,y+1,1,1,"#ffd34d");px(c,x+5,y+1,1,1,"#2fdc83");
+      px(c,x+2,y+5,8,2,"#2a2140");px(c,x+2,y+9,5,1,"#9b8fb5");px(c,x+2,y+11,7,1,"#9b8fb5");px(c,x+2,y+13,4,1,"#2fdc83");break;
     case "yasko":px(c,x,y,12,16,"#7c3aed");px(c,x+2,y+3,2,4,"#fff");px(c,x+8,y+3,2,4,"#fff");px(c,x+4,y+6,4,2,"#fff");px(c,x+5,y+8,2,5,"#fff");break;
     default:px(c,x,y,12,16,"#c9c2d9");px(c,x+3,y+3,6,6,"#5b6b80");px(c,x+4,y+5,1,1,"#5ee0e0");px(c,x+7,y+5,1,1,"#5ee0e0");px(c,x+5,y+1,2,2,"#5b6b80");px(c,x+3,y+10,6,4,"#5b6b80");
   }
@@ -997,7 +1023,7 @@ function katCiz(tuval,kat,sira,k){
   ekip.forEach((rol,i)=>{
     const x=Math.round(22+i*genis+Math.max(0,(genis-26)/2)),aktif=rol===aktifRol,hal=!acik?"uyku":aktif?"calis":"bos";
     if(rol==="yonetici"){karakter(c,x+6,y-3,rol,i+sira,hal,apAz.matches?1:k);esya(c,x,y,rol,false,k)}
-    else{esya(c,x,y,rol,aktif&&!apAz.matches,k);karakter(c,x+16,y,rol,i+sira,hal,apAz.matches?1:k)}
+    else{esya(c,x,y,rol,(aktif||(acik&&(rol==="santral"||rol==="teknisyen"||rol==="postaci")))&&!apAz.matches,k);karakter(c,x+16,y,rol,i+sira,hal,apAz.matches?1:k)}
     konum.push({rol,orta:(x+(rol==="yonetici"?8:20))/W*100});
   });
   if(!acik){c.fillStyle="#0b0714b0";c.fillRect(0,0,W,H)}
@@ -1053,7 +1079,7 @@ function apIcCiz(){
   const son={};for(const o of kat.son||[])son[o.rol]=o;
   for(const rol of kat.ekip||[]){
     const li=document.createElement("li"),b=document.createElement("b");b.textContent=cv(ROL_AD[rol]||ROL_AD.genel);
-    const o=son[rol],y=document.createElement("span");y.textContent=!kat.calisiyor||apHata?cv("uyuyor"):o?o.yazi:cv("sırasını bekliyor");li.append(b,y);
+    const o=son[rol],y=document.createElement("span");y.textContent=!kat.calisiyor||apHata?cv("uyuyor"):o?o.yazi:cv("görevde");li.append(b,y);
     if(o&&kat.calisiyor&&!apHata){const sm=document.createElement("small");sm.textContent=apOnce(o.once);li.append(sm)}
     satirlar.push(li);
   }
