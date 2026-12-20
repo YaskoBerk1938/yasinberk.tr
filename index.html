@@ -916,17 +916,22 @@ if(ROZET_AD)fetch("https://hesap.yasinberk.tr/api/rozet?ad="+encodeURIComponent(
 const YEREL=["localhost","127.0.0.1"].includes(location.hostname);
 /* ---- Yasko Apartmanı: botlar şu an ne yapıyor (canlı). Veri PC'deki yayıncıdan; yalnızca pencere açıkken çekilir ---- */
 const apartman=$("#apartman"),AP_ADRES=YEREL?"http://127.0.0.1:8085/durum.json":"https://canli.yasinberk.tr/durum.json";
-const ROL_AD={arastirma:"Araştırmacı",fikir:"Fikirci",yazi:"Yazar",ses:"Seslendirmen",kurgu:"Kurgucu",kontrol:"Kontrolcü",yukleme:"Yükleyici",tasarim:"Tasarımcı",bekleme:"Nöbetçi",genel:"Çalışan",yonetici:"Yönetici",santral:"Santral memuru",teknisyen:"Teknisyen",postaci:"Postacı",kapici:"Kapı görevlisi",fotografci:"Fotoğrafçı"};
-const ROL_RENK={arastirma:"#3fa7ff",fikir:"#ffd34d",yazi:"#ff8fb1",ses:"#b07cff",kurgu:"#2fdc83",kontrol:"#ff7a45",yukleme:"#5ee0e0",tasarim:"#ff5fd2",bekleme:"#9b8fb5",genel:"#c9c2d9",yonetici:"#7c3aed",santral:"#ffb347",teknisyen:"#8fa3b8",postaci:"#3f6fff",kapici:"#34406b",fotografci:"#c0392b"};
+const ROL_AD={arastirma:"Araştırmacı",fikir:"Fikirci",yazi:"Yazar",ses:"Seslendirmen",kurgu:"Kurgucu",kontrol:"Kontrolcü",yukleme:"Yükleyici",tasarim:"Tasarımcı",bekleme:"Nöbetçi",genel:"Çalışan",yonetici:"Yönetici",santral:"Santral memuru",teknisyen:"Teknisyen",postaci:"Postacı",kapici:"Kapı görevlisi",fotografci:"Fotoğrafçı",gemini:"Gemini",chatgpt:"ChatGPT",claude:"Claude"};
+const ROL_RENK={arastirma:"#3fa7ff",fikir:"#ffd34d",yazi:"#ff8fb1",ses:"#b07cff",kurgu:"#2fdc83",kontrol:"#ff7a45",yukleme:"#5ee0e0",tasarim:"#ff5fd2",bekleme:"#9b8fb5",genel:"#c9c2d9",yonetici:"#7c3aed",santral:"#ffb347",teknisyen:"#8fa3b8",postaci:"#3f6fff",kapici:"#34406b",fotografci:"#c0392b",gemini:"#4f7cf7",chatgpt:"#10a37f",claude:"#d97757"};
 const SACLAR=["#2b1a10","#5a3418","#1b1b1b","#c98b3a","#7a2b2b","#3a2a55"],DUVAR=["#3b2a5c","#2b3a5c","#4a2d4f","#24443f","#4b3826","#2f2f4f"];
 let apVeri=null,apHata=false,apSonCek=0,apZaman=null,apKare=0,apAcikKat=null;
 const apAz=matchMedia("(prefers-reduced-motion: reduce)");
 function px(c,x,y,w,h,r){c.fillStyle=r;c.fillRect(x,y,w,h)}
 const TENLER=["#f1c27d","#ffdbac","#e0ac69","#c68642","#8d5524"],PANTOLON=["#2a2140","#1f3a5f","#3b2a1a","#22303a"];
-const ROL_SIRA=["fikir","arastirma","yazi","ses","tasarim","kurgu","kontrol","yukleme","bekleme","genel","yonetici","santral","teknisyen","postaci","kapici","fotografci"];
+const ROL_SIRA=["fikir","arastirma","yazi","ses","tasarim","kurgu","kontrol","yukleme","bekleme","genel","yonetici","santral","teknisyen","postaci","kapici","fotografci","gemini","chatgpt","claude"];
+// Yapay zekâ işçileri: robot gövde, göğüste ve ekranda kendi simgesi (sade piksel çizim)
+const AI_SIMGE={gemini:["...X...","...X...","..XXX..","XXXXXXX","..XXX..","...X...","...X..."],
+  chatgpt:["..XXX..",".X.X.X.","X.XXX.X","XXX.XXX","X.XXX.X",".X.X.X.","..XXX.."],
+  claude:["X..X..X",".X.X.X.","..XXX..","XXXXXXX","..XXX..",".X.X.X.","X..X..X"]};
+function desen(c,x,y,d,renk,adim){d.forEach((sat,j)=>{for(let i=0;i<sat.length;i++)if(sat[i]==="X")px(c,x+i*adim,y+j*adim,adim,adim,renk)})}
 function karakter(c,x,y,rol,sira,hal,k){
   // x,y: ayakların sol alt köşesi; 8x13 piksel. Her iş ayrı biri: ten, saç, kıyafet ve aksesuar role göre
-  const n=Math.max(0,ROL_SIRA.indexOf(rol))+sira,t=y-13,sac=SACLAR[n%SACLAR.length],ten=TENLER[(n*3)%TENLER.length],gom=ROL_RENK[rol]||"#c9c2d9",zip=hal==="calis"&&k%2,h=t+zip;
+  const n=Math.max(0,ROL_SIRA.indexOf(rol))+sira,t=y-13,sac=SACLAR[n%SACLAR.length],robot=!!AI_SIMGE[rol],ten=robot?"#c9d1dc":TENLER[(n*3)%TENLER.length],gom=ROL_RENK[rol]||"#c9c2d9",zip=hal==="calis"&&k%2,h=t+zip;
   px(c,x+1,h,6,2,sac);px(c,x+1,h+2,6,3,ten);
   if(hal==="uyku"||(hal!=="calis"&&k%7===0))px(c,x+2,h+3,4,1,"#5a3a24");else{px(c,x+2,h+3,1,1,"#1b1230");px(c,x+5,h+3,1,1,"#1b1230")}
   switch(rol){
@@ -944,10 +949,14 @@ function karakter(c,x,y,rol,sira,hal,k){
     case "postaci":px(c,x+1,h-1,6,2,"#3f6fff");px(c,x+1,h,6,1,"#ffd34d");px(c,x+6,h,3,1,"#2a4fc0");break;
     case "kapici":px(c,x,h-1,8,2,"#1b2140");px(c,x+3,h-2,2,1,"#ffd34d");break;
     case "fotografci":px(c,x,h-1,8,1,"#c9a46a");px(c,x+1,h-2,6,1,"#c9a46a");break;
+    case "gemini":case "chatgpt":case "claude":{const g=ROL_RENK[rol];
+      px(c,x+1,h,6,5,"#c9d1dc");px(c,x+1,h+4,6,1,"#9aa4b2");px(c,x+3,h-2,2,2,"#9aa4b2");px(c,x+3,h-3,2,1,hal==="uyku"?"#555":g);
+      px(c,x+2,h+1,4,2,"#1b1230");if(hal==="uyku")px(c,x+2,h+2,4,1,"#333");else{px(c,x+2,h+1,1,1,g);px(c,x+5,h+1,1,1,g);if(hal==="calis"&&k%2)px(c,x+3,h+2,2,1,g)}break}
   }
   px(c,x,t+5,8,4,gom);if(rol==="yonetici")px(c,x+3,t+5,2,3,"#ffd34d");
   if(rol==="kapici")px(c,x+1,t+6,2,2,"#ffd34d");if(rol==="fotografci"){px(c,x+1,t+5,1,1,"#1b1230");px(c,x+2,t+6,1,1,"#1b1230");px(c,x+3,t+7,3,2,"#1b1230")}
   if(rol==="teknisyen")px(c,x,t+7,8,1,"#ffd34d");
+  if(robot){px(c,x+2,t+6,4,2,"#fff");px(c,x+3,t+6,2,2,ROL_RENK[rol])}
   px(c,x+(zip?7:-1),t+5+(zip?0:1),1,3,ten);const pa=PANTOLON[n%PANTOLON.length];px(c,x+1,t+9,2,4,pa);px(c,x+5,t+9,2,4,pa);
   if(hal==="uyku"){c.fillStyle="#d9c8ff";c.font="6px monospace";c.fillText(k%2?"z":"Z",x+8,t-1)}
 }
@@ -971,6 +980,10 @@ function esya(c,x,y,rol,aktif,k){
     case "tasarim":px(c,x+3,y-20,9,12,"#e8e0f5");px(c,x+2,y-8,1,8,"#6b4a32");px(c,x+12,y-8,1,8,"#6b4a32");
       px(c,x+5,y-17,5,6,"#ff5fd2");px(c,x+4,y-17,1,2,"#ff5fd2");px(c,x+10,y-17,1,2,"#ff5fd2");if(aktif)px(c,x+5+(a%5),y-14,1,1,"#fff");break;
     case "bekleme":px(c,x,y-6,15,6,"#5b3f8a");px(c,x,y-9,3,9,"#5b3f8a");px(c,x+12,y-9,3,9,"#5b3f8a");px(c,x+6,y-22,5,5,"#e8e0f5");px(c,x+8,y-21,1,2,"#1b1230");px(c,x+8,y-20,2,1,"#1b1230");break;
+    case "gemini":case "chatgpt":case "claude":{const g=ROL_RENK[rol];
+      px(c,x-1,y-7,16,2,"#5a4632");px(c,x,y-5,2,5,"#5a4632");px(c,x+12,y-5,2,5,"#5a4632");
+      px(c,x,y-20,14,12,"#1b1230");px(c,x+1,y-19,12,10,aktif&&a%2?"#2a2140":"#f4f1fa");px(c,x+6,y-8,2,1,"#1b1230");
+      desen(c,x+3,y-18,AI_SIMGE[rol],g,1);if(aktif)px(c,x+1,y-10,2+(a%5)*2,1,g);break}
     case "santral":px(c,x,y-16,14,16,"#5a4632");px(c,x+1,y-15,12,8,"#2a2140");
       for(let i=0;i<4;i++)for(let j=0;j<2;j++)px(c,x+2+i*3,y-14+j*4,1,1,aktif&&(a+i+j)%3===0?"#ffd34d":"#8a7a9a");
       px(c,x+3,y-10,1,4,"#ff5f5f");px(c,x+7,y-6,1,3,"#3fa7ff");px(c,x+10,y-10,1,5,"#2fdc83");px(c,x+1,y-6,12,1,"#3a2a1a");break;
