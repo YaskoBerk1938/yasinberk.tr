@@ -6,7 +6,7 @@
 <title>Yasin Berk</title>
 <meta name="description" content="Yasin Berk (Yasko): kişisel bilgiler, GitHub ve projeler.">
 <link rel="canonical" href="https://yasinberk.tr/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://tr.rbxcdn.com; connect-src 'self' https://hesap.yasinberk.tr https://canli.yasinberk.tr https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#130d20">
 <meta property="og:type" content="website">
@@ -50,6 +50,42 @@ nav a:hover::after,nav a[aria-current]::after{transform:none}
 
 #dil{font:inherit;color:inherit;background:none;border:2px solid currentColor;border-radius:999px;padding:4px 6px 4px 10px;cursor:pointer}
 #dil option{background:var(--gece);color:var(--ak)}
+.vitrinDugme{font:inherit;color:inherit;background:none;border:2px solid currentColor;border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.vitrinDugme svg{width:18px}
+#vitrin,#yaz{width:min(460px,100%)}#apartman{width:min(720px,100%)}
+.apNot{color:var(--lila);margin:0 0 6px}.apDurum{min-height:1.4em;font-size:14px;color:var(--lila);margin-bottom:12px}.apDurum b{color:var(--yesil)}
+.apCati{background:#1b1230;border-radius:14px 14px 0 0;padding:8px;text-align:center;font-weight:800;letter-spacing:.12em;color:#ffd34d;border-bottom:4px solid #3a2a55}
+.apKat{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-bottom:4px solid #2a1d40;font:inherit;color:inherit;text-align:left}
+.apKat canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.apKat:focus-visible{outline:3px solid var(--yesil);outline-offset:-3px}
+.apKat .apAd{position:absolute;left:8px;bottom:6px;font-size:12px;font-weight:700;background:#130d20cc;padding:2px 8px;border-radius:999px}
+.apKat .apAd i{font-style:normal;color:var(--yesil)}.apKat.kapali .apAd i{color:#9b8fb5}
+.apBalon{position:absolute;top:6%;transform:translateX(-50%);max-width:46%;background:#fff;color:#1b1230;font-size:12px;line-height:1.3;padding:5px 8px;border-radius:8px;box-shadow:0 2px 0 #1b1230;pointer-events:none}
+.apBalon::after{content:"";position:absolute;left:50%;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff;transform:translateX(-50%)}
+.apKat.apBuyuk{cursor:default;border-radius:12px;overflow:hidden;margin:12px 0}.apKat.apBuyuk .apBalon{font-size:14px}
+#apIc h3{margin:16px 0 0;font-size:22px}
+.apListe{list-style:none;margin:0;padding:0}.apListe li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff1f}
+.apListe b{min-width:7.5em;color:var(--yesil)}.apListe small{color:var(--lila);margin-left:auto;white-space:nowrap}
+#vitrin,#yaz,#apartman{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;max-width:none;border:0;padding:0 24px 32px;background:var(--kat);color:var(--ak);overflow:auto;overscroll-behavior:contain}
+#vitrin::backdrop,#yaz::backdrop,#apartman::backdrop{background:rgba(9,5,16,.6)}
+#vitrin[open],#yaz[open],#apartman[open]{animation:vitrinGel .35s var(--yay)}@keyframes vitrinGel{from{transform:translateX(40px);opacity:0}}
+.vitrinUst{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px;background:var(--kat)}
+.vitrinUst h2{font-size:28px}
+#vitrin h3{margin:26px 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--lila);display:flex;justify-content:space-between;gap:12px}
+#vitrin h3 a{color:var(--yesil);text-transform:none;letter-spacing:0}
+.videolar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.videolar a{display:block;color:inherit;text-decoration:none;font-size:14px;line-height:1.35}
+.videolar img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#00000033;margin-bottom:6px;transition:transform .2s}
+.videolar a:hover img,.videolar a:focus-visible img{transform:scale(1.04)}
+.videolar small{display:block;color:var(--lila);margin-top:2px}
+.rkart{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:#ffffff12;color:inherit;text-decoration:none;margin-bottom:10px}
+#yaz label{display:block;margin:16px 0 6px;color:var(--lila);font-size:15px}
+#yaz input,#yaz textarea{width:100%;font:inherit;color:var(--ak);background:#ffffff12;border:2px solid #ffffff38;border-radius:12px;padding:11px 13px}
+#yaz input:focus,#yaz textarea:focus{outline:none;border-color:var(--yesil)}
+#yazAc{margin-top:28px}#yazTs{margin-top:16px;min-height:65px}#yazSonuc{margin-top:12px;min-height:1.5em}#yazSonuc.hata{color:#ff9db0}
+.dugme.ikinci{background:transparent;color:inherit;border:2px solid currentColor;font:inherit;font-weight:700;cursor:pointer}
+.gizlilik{margin-top:28px;font-size:14px;color:var(--lila)}.gizlilik summary{cursor:pointer}.gizlilik p{margin-top:10px}
+.rkart img{width:56px;height:56px;border-radius:12px;background:#00000033}.rkart small{display:block;color:var(--lila)}
 
 /* projeler */
 #projeler,#hakkimda{padding:24px var(--pay) 64px}
@@ -87,6 +123,11 @@ article h3 a{text-decoration:none}
 .ben{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,110px);align-items:end;min-height:calc(100dvh - var(--ust) - 88px)}
 .ben h2{font-size:clamp(34px,5.4vw,84px);line-height:1}
 .ben h2+p{margin-top:26px;max-width:44ch;font-size:19px}
+.gunlukBaslik{margin-top:40px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--lila)}
+.gunluk{list-style:none;margin-top:12px;padding:0;max-width:52ch}.gunluk li{display:flex;gap:16px;padding:7px 0;border-top:1px solid rgba(217,200,255,.18)}
+.gunluk time{flex:none;width:92px;color:var(--lila);font-variant-numeric:tabular-nums}
+.dugme.sonra{background:transparent;color:inherit;border:2px solid currentColor;cursor:default}
+.rozet{display:flex;align-items:center;gap:10px;margin-top:12px}.rozet .nokta{width:10px;height:10px;border-radius:50%;background:var(--yesil);box-shadow:0 0 0 4px rgba(47,220,131,.25)}
 dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid #ffffff40}
 dt{color:var(--lila)}dd{font-weight:500}
 
@@ -98,7 +139,7 @@ dt{color:var(--lila)}dd{font-weight:500}
 .js .gor{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;visibility:hidden}
 .js #projeler,.js #hakkimda{padding-top:calc(var(--ust) + 16px)}
 .js [data-g="projeler"] #projeler,.js [data-g="hakkimda"] #hakkimda,.js [data-g="detay"] #detay,.js [data-g="ornekler"] #ornekler,.js [data-g="duvar"] #duvar{visibility:visible}
-html:not(.js) :is(#duvar,#detay,#ornekler,nav a[href="#ornekler"],.ipucu,#saat,#dil){display:none}
+html:not(.js) :is(#duvar,#detay,#ornekler,nav a[href="#ornekler"],.ipucu,#saat,#dil,#vitrinAc,#apartmanAc){display:none}
 
 #duvar{overflow:hidden!important;perspective:1100px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #duvar.tut{cursor:grabbing}
@@ -194,7 +235,7 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
   .adimlar{padding:0 0 12vh}.adimlar h2{padding-top:10px}.adim{min-height:62dvh}.adim p{font-size:17px}
   .js #projeler article{display:block;padding:16px 0}.js #projeler h3 a{padding:4px 0}.js #projeler .tek{max-width:none;text-align:left}
 }
-@media(max-width:560px){.logo b{display:none}.ust{gap:10px;font-size:14px}nav{gap:11px}#dil{padding:3px 2px 3px 6px}#saat{display:none}dl div{grid-template-columns:98px minmax(0,1fr)}.ipucu span+span{display:none}}
+@media(max-width:560px){:is(#vitrinAc,#apartmanAc) span{display:none}:is(#vitrinAc,#apartmanAc){padding:4px 7px}.logo b{display:none}.ust{gap:10px;font-size:14px}nav{gap:11px}#dil{padding:3px 2px 3px 6px}#saat{display:none}dl div{grid-template-columns:98px minmax(0,1fr)}.ipucu span+span{display:none}}
 @media(max-width:350px){.ust{font-size:12.5px;gap:7px}nav{gap:7px}.logo svg{width:22px}.adimlar h2{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 </style>
@@ -213,6 +254,8 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
     <a href="#ornekler">Örnekler</a>
     <a href="#hakkimda">Hakkımda</a>
   </nav>
+  <button type="button" id="apartmanAc" class="vitrinDugme" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V4h14v18M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2M3 22h18" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Botlar</span></button>
+  <button type="button" id="vitrinAc" class="vitrinDugme" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/></svg><span>Videolar</span></button>
   <span id="saat" title="Türkiye saati"></span>
   <select id="dil" aria-label="Dil"><option value="tr">TR</option><option value="en">EN</option><option value="lv">LV</option></select>
 </header>
@@ -230,6 +273,13 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
     <h3><a href="#panel">Roblox otomasyon paneli</a></h3>
     <div class="metin"><p>Aşağıdaki projelerin hepsini tek pencereden başlatıp durduran, çalışıp çalışmadığını gösteren Windows programı.</p></div>
     <p class="tek">C#, Windows Forms</p>
+  </article>
+  <article id="yaskopanel">
+    <h3><a href="#yaskopanel">Yasko Panel</a></h3>
+    <div class="metin"><p>Bilgisayarında çalışan botları telefondan yönetmeni sağlayan site. Kayıt olursun, kendi adresini alırsın, bilgisayarını tek kullanımlık kodla bağlarsın. Botlar yalnızca benim inceleyip imzaladığım hâliyle çalışır.</p>
+      <p class="rozet" hidden><span class="nokta"></span><span id="rozetYazi"></span></p>
+      <span class="dugme sonra" id="panelDugme">Yakında açılıyor</span></div>
+    <p class="tek">Cloudflare Workers, C#, Python</p>
   </article>
   <article id="film">
     <h3><a href="#film">Dizi / Film kanalı</a></h3>
@@ -283,7 +333,15 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
     <div>
       <h2>Tekrar eden işleri bilgisayara yaptırmayı seviyorum.</h2>
       <p>Projelerimin çoğu kendi ihtiyacımdan çıktı ve kendi bilgisayarımda çalışıyor.</p>
-      <a class="dugme" style="margin-top:28px" href="https://github.com/YaskoBerk1938">GitHub profilim</a>
+      <a class="dugme" style="margin-top:28px" href="https://github.com/YaskoBerk1938">GitHub profilim</a><button type="button" class="dugme ikinci" id="yazAc" aria-haspopup="dialog">Bana yaz</button>
+      <h3 class="gunlukBaslik">Neler yaptım</h3>
+      <ul class="gunluk">
+        <li><time datetime="2026-12-20">20.12.2026</time><span>Yasko Panel'i herkese açık bir siteye dönüştürüyorum: bot mağazası, passkey ile giriş, tarayıcı bildirimleri.</span></li>
+        <li><time datetime="2026-12-17">17.12.2026</time><span>Botların nasıl çalıştığını kaydırdıkça gösteren Örnekler bölümü.</span></li>
+        <li><time datetime="2026-12-17">17.12.2026</time><span>Site İngilizce ve Letonca da okunabiliyor.</span></li>
+        <li><time datetime="2026-12-17">17.12.2026</time><span>Sürüklenebilir poster duvarı.</span></li>
+        <li><time datetime="2026-12-16">16.12.2026</time><span>Site yayında.</span></li>
+      </ul>
     </div>
     <dl>
       <div><dt>İsim</dt><dd>Yasin Berk</dd></div>
@@ -310,6 +368,42 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
     <div class="gez"><a id="onceki">Önceki</a><a id="sonraki">Sonraki</a><a href="#duvar">Duvara dön</a></div></div>
 </div></section>
 </main>
+
+<dialog id="apartman" aria-labelledby="apartmanBaslik">
+  <div class="vitrinUst"><h2 id="apartmanBaslik">Yasko Apartmanı</h2><button type="button" id="apartmanKapat" class="vitrinDugme">Kapat</button></div>
+  <p class="tek apNot">Botlarım şu an ne yapıyor: her kat bir bot, her karakter botun bir işi. Bir kata dokun, içeri gir.</p>
+  <p id="apDurum" class="apDurum" role="status"></p>
+  <div id="apBina"></div>
+  <div id="apIc" hidden>
+    <button type="button" class="vitrinDugme" id="apGeri">← Apartmana dön</button>
+    <h3 id="apIcAd"></h3>
+    <div class="apKat apBuyuk"><canvas id="apIcTuval" width="192" height="56"></canvas></div>
+    <ul id="apIcListe" class="apListe"></ul>
+  </div>
+</dialog>
+
+<dialog id="vitrin" aria-labelledby="vitrinBaslik">
+  <div class="vitrinUst"><h2 id="vitrinBaslik">Videolar</h2><button type="button" id="vitrinKapat" class="vitrinDugme">Kapat</button></div>
+  <div id="vitrinIc"><p class="tek">Yükleniyor…</p></div>
+</dialog>
+
+<dialog id="yaz" aria-labelledby="yazBaslik">
+  <div class="vitrinUst"><h2 id="yazBaslik">Bana yaz</h2><button type="button" class="vitrinDugme" id="yazKapat">Kapat</button></div>
+  <form id="yazForm" novalidate>
+    <label for="yazAd">Adın (isteğe bağlı)</label><input id="yazAd" maxlength="80" autocomplete="name">
+    <label for="yazMail">Mail adresin (cevap verebilmem için)</label><input id="yazMail" type="email" maxlength="254" required autocomplete="email">
+    <label for="yazMesaj">Mesajın</label><textarea id="yazMesaj" rows="6" maxlength="3000" required minlength="10"></textarea>
+    <div id="yazTs"></div>
+    <button class="dugme" id="yazGonder">Gönder</button>
+    <p id="yazSonuc" role="status"></p>
+  </form>
+  <details class="gizlilik"><summary>Gizlilik</summary>
+    <p>Veri sorumlusu: Yasin Berk Karcı (info@yasinberk.tr).</p>
+    <p>Bu formdan gönderdiğin ad, mail adresi ve mesaj yalnızca sana cevap vermek için kullanılır. Sunucuda saklanmaz; Brevo aracılığıyla mail olarak info@yasinberk.tr adresine gönderilir ve ImprovMX üzerinden Gmail kutuma iletilir. Mailler, işim bitince ve en geç 2 yıl içinde silinir. Kötüye kullanımı önlemek için Cloudflare Turnstile robot doğrulaması yapılır ve IP adresin bir saat boyunca yalnızca gönderim sayacında tutulur.</p>
+    <p>Sitede çerez yok. Ziyaret sayısını görmek için Cloudflare Web Analytics kullanılır: çerez kullanmaz, seni tanımlamaz, yalnızca toplu sayılar tutar.</p>
+    <p>Verilerin hakkında soru, düzeltme ya da silme isteğin için info@yasinberk.tr adresine yazabilirsin (KVKK m.11, GDPR m.15-21).</p>
+  </details>
+</dialog>
 
 <div class="ipucu" aria-hidden="true"><span id="ipucu">Sürükle, kaydır ya da ok tuşlarını kullan</span><span>Bir postere tıkla</span></div>
 <div id="onizle" aria-hidden="true"></div>
@@ -350,6 +444,8 @@ const POSTER=[
 ["hakkimda",K,S(t(22,112,74,G,"Python",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sol",0,0,.7)+S(t(22,236,128,W,"C#",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sag",0,0,.7,.15)+S(t(22,366,118,V,"AHK",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sol",0,0,.7,.3)],
 ["kiyafet",M,r(-10,40,320,10,L,5)+S(p("M162 58a13 13 0 1 0-12 18v16M150 92L92 128M150 92L208 128","none",`stroke="${L}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`)+p("M104 118Q150 156 196 118L278 160L250 232L222 216V356H78V216L50 232L22 160Z",W)+[G,V,K].map((f,i)=>r(78,226+i*36,144,20,f,0,H("dolx",78,0,.45,.5+i*.25))).join(""),"sallan",150,45,2)],
 ["panel",L,r(60,110,180,180,V,46,H("vur",150,200,.7))+p("M122 148l78 52-78 52z",G,H("firla",0,0,1.3,.2))],
+["yaskopanel",G,r(74,26,152,348,K,28)+r(88,58,124,288,"#2c2142",14)+r(128,38,44,8,"#43335f",4)+dizi(4,i=>S(r(98,74+i*62,104,50,K,10)+c(116,99+i*62,7,i==2?"#75668f":G,i==2?"":H("pat",116,99+i*62,.6,.4+i*.2))+r(130,90+i*62,[54,40,62,46][i],8,L,4)+r(130,104+i*62,30,6,"#75668f",3),"sag",0,0,.6,i*.15))],
+["yaskopanel",K,S(t(22,168,150,G,"efe",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"dus",0,0,.8)+S(t(22,250,62,W,".yasinberk",'textLength="256" lengthAdjust="spacingAndGlyphs"'),"sol",0,0,.7,.2)+S(t(22,356,104,V,".tr",'textLength="140" lengthAdjust="spacingAndGlyphs"'),"cik",0,0,.7,.4)],
 ];
 
 // Diller: sayfa Türkçe yazılır, sözlükte [İngilizce, Letonca] karşılığı olan metinler değişir
@@ -403,6 +499,67 @@ const SOZLUK={
 "Aşağı kaydır, ekrandaki bot adım adım çalışsın. Ekranlar gerçek araçlara göre, uydurma verilerle çizildi.":["Scroll down and watch the bot work step by step. The screens are drawn from the real tools, with made-up data.", "Ritini uz leju un skaties, kā bots strādā soli pa solim. Ekrāni zīmēti pēc īstajiem rīkiem, bet dati ir izdomāti."],
 "Nasıl çalışıyor?":["How does it work?", "Kā tas darbojas?"],
 "Projeye git":["Go to the project", "Uz projektu"],
+"Videolar":["Videos", "Video"],
+"Botlar":["Bots", "Boti"],
+"Yasko Apartmanı":["Yasko Apartments", "Yasko nams"],
+"Botlarım şu an ne yapıyor: her kat bir bot, her karakter botun bir işi. Bir kata dokun, içeri gir.":["What my bots are doing right now: every floor is a bot, every character is one of its jobs. Tap a floor to go inside.", "Ko mani boti dara tieši tagad: katrs stāvs ir bots, katrs tēls ir viens tā darbs. Pieskaries stāvam, lai ieietu."],
+"← Apartmana dön":["← Back to the building", "← Atpakaļ uz namu"],
+"Giriş · Yasko Panel":["Lobby · Yasko Panel", "Vestibils · Yasko Panel"],
+"Apartmana bağlanılıyor…":["Connecting to the building…", "Savienojas ar namu…"],
+"Bilgisayarım şu an kapalı ya da ulaşılamıyor; apartman uyuyor.":["My computer is off or unreachable right now; the building is asleep.", "Mans dators pašlaik ir izslēgts vai nav sasniedzams; nams guļ."],
+"Canlı":["Live", "Tiešraidē"],
+"{n} kat çalışıyor":["{n} floors working", "Strādā stāvi: {n}"],
+"çalışıyor":["working", "strādā"],
+"boşta":["idle", "dīkstāvē"],
+"uyuyor":["asleep", "guļ"],
+"sırasını bekliyor":["waiting for its turn", "gaida savu kārtu"],
+"açık":["open", "atvērts"],
+"şimdi":["just now", "tikko"],
+"{n} dk önce":["{n} min ago", "pirms {n} min"],
+"Araştırmacı":["Researcher", "Pētnieks"],
+"Fikirci":["Idea maker", "Ideju radītājs"],
+"Yazar":["Writer", "Rakstnieks"],
+"Seslendirmen":["Voice actor", "Diktors"],
+"Kurgucu":["Editor", "Montētājs"],
+"Kontrolcü":["Checker", "Pārbaudītājs"],
+"Yükleyici":["Uploader", "Augšupielādētājs"],
+"Tasarımcı":["Designer", "Dizainers"],
+"Nöbetçi":["On watch", "Dežurants"],
+"Çalışan":["Worker", "Darbinieks"],
+"Yönetici":["Manager", "Pārvaldnieks"],
+"{n} bot şu an çalışıyor":["{n} bots running right now", "Pašlaik darbojas boti: {n}"],
+"Bana yaz":["Write to me", "Raksti man"],
+"Adın (isteğe bağlı)":["Your name (optional)", "Tavs vārds (nav obligāti)"],
+"Mail adresin (cevap verebilmem için)":["Your email (so I can reply)", "Tava e-pasta adrese (lai varu atbildēt)"],
+"Mesajın":["Your message", "Tava ziņa"],
+"Gönder":["Send", "Sūtīt"],
+"Gizlilik":["Privacy", "Privātums"],
+"Mail adresini kontrol et.":["Check your email address.", "Pārbaudi e-pasta adresi."],
+"Mesajın en az 10 karakter olmalı.":["Your message must be at least 10 characters.", "Ziņai jābūt vismaz 10 rakstzīmes garai."],
+"Robot doğrulamasını tamamla.":["Complete the robot check.", "Pabeidz robota pārbaudi."],
+"Gönderiliyor…":["Sending…", "Sūta…"],
+"Mesajın geldi, teşekkürler. En kısa sürede cevap vereceğim.":["Got your message, thanks. I'll reply as soon as I can.", "Ziņa saņemta, paldies. Atbildēšu, cik drīz vien iespējams."],
+"Mesaj şu an gönderilemedi. info@yasinberk.tr adresine yazabilirsin.":["The message couldn't be sent right now. You can write to info@yasinberk.tr.", "Ziņu pašlaik neizdevās nosūtīt. Vari rakstīt uz info@yasinberk.tr."],
+"Veri sorumlusu: Yasin Berk Karcı (info@yasinberk.tr).":["Data controller: Yasin Berk Karcı (info@yasinberk.tr).", "Datu pārzinis: Yasin Berk Karcı (info@yasinberk.tr)."],
+"Bu formdan gönderdiğin ad, mail adresi ve mesaj yalnızca sana cevap vermek için kullanılır. Sunucuda saklanmaz; Brevo aracılığıyla mail olarak info@yasinberk.tr adresine gönderilir ve ImprovMX üzerinden Gmail kutuma iletilir. Mailler, işim bitince ve en geç 2 yıl içinde silinir. Kötüye kullanımı önlemek için Cloudflare Turnstile robot doğrulaması yapılır ve IP adresin bir saat boyunca yalnızca gönderim sayacında tutulur.":["The name, email address and message you send with this form are used only to reply to you. They are not stored on the server; they are sent by email via Brevo to info@yasinberk.tr and forwarded through ImprovMX to my Gmail inbox. Emails are deleted when I'm done, at the latest within 2 years. To prevent abuse, a Cloudflare Turnstile robot check runs and your IP address is kept for one hour only in a sending counter.", "Vārds, e-pasta adrese un ziņa, ko nosūti ar šo formu, tiek izmantoti tikai, lai tev atbildētu. Tie netiek glabāti serverī; tie tiek nosūtīti e-pastā caur Brevo uz info@yasinberk.tr un caur ImprovMX pārsūtīti uz manu Gmail pastkasti. E-pasti tiek dzēsti, kad esmu pabeidzis, ne vēlāk kā 2 gadu laikā. Lai novērstu ļaunprātīgu izmantošanu, tiek veikta Cloudflare Turnstile robota pārbaude, un tava IP adrese vienu stundu tiek glabāta tikai sūtīšanas skaitītājā."],
+"Sitede çerez yok. Ziyaret sayısını görmek için Cloudflare Web Analytics kullanılır: çerez kullanmaz, seni tanımlamaz, yalnızca toplu sayılar tutar.":["The site uses no cookies. Cloudflare Web Analytics is used to see visit counts: it uses no cookies, doesn't identify you and keeps only aggregate numbers.", "Vietne neizmanto sīkdatnes. Apmeklējumu skaitam tiek izmantota Cloudflare Web Analytics: tā neizmanto sīkdatnes, tevi neidentificē un glabā tikai kopējus skaitļus."],
+"Verilerin hakkında soru, düzeltme ya da silme isteğin için info@yasinberk.tr adresine yazabilirsin (KVKK m.11, GDPR m.15-21).":["For questions, corrections or deletion requests about your data, write to info@yasinberk.tr (KVKK art. 11, GDPR art. 15-21).", "Jautājumiem, labojumiem vai dzēšanas pieprasījumiem par taviem datiem raksti uz info@yasinberk.tr (KVKK 11. pants, VDAR 15.–21. pants)."],
+"Kapat":["Close", "Aizvērt"],
+"Yükleniyor…":["Loading…", "Ielādē…"],
+"Videolar şu an yüklenemedi.":["The videos couldn't be loaded right now.", "Video pašlaik neizdevās ielādēt."],
+"Kanala git":["Open channel", "Atvērt kanālu"],
+"{n} üye":["{n} members", "{n} dalībnieki"],
+"Grup":["Group", "Grupa"],
+"Roblox profilim":["My Roblox profile", "Mans Roblox profils"],
+"Bilgisayarında çalışan botları telefondan yönetmeni sağlayan site. Kayıt olursun, kendi adresini alırsın, bilgisayarını tek kullanımlık kodla bağlarsın. Botlar yalnızca benim inceleyip imzaladığım hâliyle çalışır.":["A site that lets you manage the bots running on your computer from your phone. You sign up, get your own address and link your computer with a one-time code. Bots only run as I have reviewed and signed them.", "Vietne, kas ļauj no telefona pārvaldīt botus, kas darbojas tavā datorā. Tu reģistrējies, saņem savu adresi un piesaisti datoru ar vienreizēju kodu. Boti darbojas tikai tādā veidā, kādā es tos esmu pārbaudījis un parakstījis."],
+"Yakında açılıyor":["Opening soon", "Drīzumā"],
+"Panelini oluştur":["Create your panel", "Izveido savu paneli"],
+"Neler yaptım":["What I've been doing", "Ko esmu darījis"],
+"Yasko Panel'i herkese açık bir siteye dönüştürüyorum: bot mağazası, passkey ile giriş, tarayıcı bildirimleri.":["I'm turning Yasko Panel into a public site: a bot store, passkey sign-in and browser notifications.", "Pārveidoju Yasko Panel par publisku vietni: botu veikals, pieslēgšanās ar piekļuves atslēgu un pārlūka paziņojumi."],
+"Botların nasıl çalıştığını kaydırdıkça gösteren Örnekler bölümü.":["A Demos section that shows how the bots work as you scroll.", "Sadaļa “Piemēri”, kas ritinot rāda, kā boti darbojas."],
+"Site İngilizce ve Letonca da okunabiliyor.":["The site can now be read in English and Latvian too.", "Vietni tagad var lasīt arī angliski un latviski."],
+"Sürüklenebilir poster duvarı.":["A draggable poster wall.", "Velkama plakātu siena."],
+"Site yayında.":["The site went live.", "Vietne ir publicēta."],
 "Tipini seç":["Pick your type", "Izvēlies savu tipu"],
 "Karakter editöründe saçtan stile kadar özellikleri ve hangisinin ne kadar önemli olduğunu seçersin. Eşik yükseldikçe bot daha seçici olur.":["In the character editor you pick traits from hair to style and how much each one matters. The higher the threshold, the pickier the bot.", "Tēla redaktorā izvēlies īpašības no matiem līdz stilam un to, cik svarīga ir katra. Jo augstāks slieksnis, jo izvēlīgāks bots."],
 "Profile bakar":["It looks at the profile", "Apskata profilu"],
@@ -691,7 +848,7 @@ ornekler.addEventListener("scroll",adimBak,{passive:true});
 
 /* ---- Görünümler: adresteki # belirler ---- */
 const yazilar=[...document.querySelectorAll("#projeler article")],sira=yazilar.map(a=>a.id);
-const ZEMIN={panel:[K,W],film:[M,W],roblox:[G,K],kiyafet:[M,W],klip:[V,W],tinder:[L,K],biom:["#0d5c38",W],router:[W,K]};
+const ZEMIN={yaskopanel:[G,K],panel:[K,W],film:[M,W],roblox:[G,K],kiyafet:[M,W],klip:[V,W],tinder:[L,K],biom:["#0d5c38",W],router:[W,K]};
 let secilen=null,kaynak=null;
 function goster(olay){
   const h=location.hash.slice(1),i=sira.indexOf(h),g=i>=0?"detay":h==="projeler"||h==="hakkimda"?h:h.startsWith("ornek")?"ornekler":"duvar";
@@ -723,7 +880,7 @@ function goster(olay){
 addEventListener("hashchange",goster);
 $("#buyuk").addEventListener("click",()=>oynat($("#buyuk").firstChild));
 addEventListener("keydown",e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector("dialog[open]"))return;
   const g=kok.dataset.g;
   if(e.key==="Escape"&&g!=="duvar")location.hash="duvar";
   if(g==="duvar"&&e.key.startsWith("Arrow")){e.preventDefault();basili.add(e.key);gez()}
@@ -741,6 +898,215 @@ $("#projeler").addEventListener("pointermove",e=>{
   ox=innerWidth*.58+e.clientX*.05;oy=Math.max(80,Math.min(e.clientY-140,innerHeight-300));
   on.style.transform=`translate(${ox}px,${oy}px) rotate(${Math.max(-8,Math.min(8,e.movementX*.6))}deg)`});
 
+/* ---- Yasko Panel rozeti: panelde "herkese açık rozet" açıksa çalışan bot sayısı; değilse hiç görünmez ---- */
+const ROZET_AD="",PANEL_ACIK=false;   // panel yayına çıkınca: kullanıcı adın ve true
+let rozetSayi=null;
+function rozetYaz(){const p=document.querySelector("#yaskopanel .rozet");if(rozetSayi===null){p.hidden=true;return}p.hidden=false;$("#rozetYazi").textContent=cv("{n} bot şu an çalışıyor").replace("{n}",rozetSayi)}
+if(!PANEL_ACIK)$("#yazAc").hidden=true;   // "Bana yaz" mesajları panel sunucusu iletir; panel açılınca görünür
+if(PANEL_ACIK){const d=$("#panelDugme"),a=document.createElement("a");a.className="dugme";a.id="panelDugme";a.href="https://hesap.yasinberk.tr/";a.textContent="Panelini oluştur";d.replaceWith(a)}
+if(ROZET_AD)fetch("https://hesap.yasinberk.tr/api/rozet?ad="+encodeURIComponent(ROZET_AD),{credentials:"omit"}).then(y=>y.ok?y.json():null).then(j=>{if(j&&Number.isInteger(j.calisan)&&j.calisan>0){rozetSayi=j.calisan;rozetYaz()}}).catch(()=>{});
+
+const YEREL=["localhost","127.0.0.1"].includes(location.hostname);
+/* ---- Yasko Apartmanı: botlar şu an ne yapıyor (canlı). Veri PC'deki yayıncıdan; yalnızca pencere açıkken çekilir ---- */
+const apartman=$("#apartman"),AP_ADRES=YEREL?"http://127.0.0.1:8085/durum.json":"https://canli.yasinberk.tr/durum.json";
+const ROL_AD={arastirma:"Araştırmacı",fikir:"Fikirci",yazi:"Yazar",ses:"Seslendirmen",kurgu:"Kurgucu",kontrol:"Kontrolcü",yukleme:"Yükleyici",tasarim:"Tasarımcı",bekleme:"Nöbetçi",genel:"Çalışan",yonetici:"Yönetici"};
+const ROL_RENK={arastirma:"#3fa7ff",fikir:"#ffd34d",yazi:"#ff8fb1",ses:"#b07cff",kurgu:"#2fdc83",kontrol:"#ff7a45",yukleme:"#5ee0e0",tasarim:"#ff5fd2",bekleme:"#9b8fb5",genel:"#c9c2d9",yonetici:"#7c3aed"};
+const SACLAR=["#2b1a10","#5a3418","#1b1b1b","#c98b3a","#7a2b2b","#3a2a55"],DUVAR=["#3b2a5c","#2b3a5c","#4a2d4f","#24443f","#4b3826","#2f2f4f"];
+let apVeri=null,apHata=false,apSonCek=0,apZaman=null,apKare=0,apAcikKat=null;
+const apAz=matchMedia("(prefers-reduced-motion: reduce)");
+function px(c,x,y,w,h,r){c.fillStyle=r;c.fillRect(x,y,w,h)}
+function karakter(c,x,y,rol,sira,hal,k){
+  // x,y: ayakların sol alt köşesi; 8x13 piksel
+  const t=y-13,sac=SACLAR[sira%SACLAR.length],gom=ROL_RENK[rol]||"#c9c2d9",zip=hal==="calis"&&k%2;
+  px(c,x+1,t+zip,6,2,sac);px(c,x+1,t+2+zip,6,3,"#f1c27d");
+  if(hal==="uyku"||(hal!=="calis"&&k%7===0))px(c,x+2,t+3+zip,4,1,"#5a3a24");else{px(c,x+2,t+3+zip,1,1,"#1b1230");px(c,x+5,t+3+zip,1,1,"#1b1230")}
+  px(c,x,t+5,8,4,gom);px(c,x+(zip?7:-1),t+5+(zip?0:1),1,3,"#f1c27d");px(c,x+1,t+9,2,4,"#2a2140");px(c,x+5,t+9,2,4,"#2a2140");
+  if(hal==="uyku"){c.fillStyle="#d9c8ff";c.font="6px monospace";c.fillText(k%2?"z":"Z",x+8,t-1)}
+}
+function esya(c,x,y,rol,aktif,k){
+  const a=aktif?k:0;
+  switch(rol){
+    case "arastirma":px(c,x,y-7,14,2,"#6b4a32");px(c,x+2,y-5,2,5,"#4a3222");px(c,x+3,y-17,11,9,"#1b1230");px(c,x+4,y-16,9,7,aktif?"#24508a":"#1e2a40");
+      if(aktif)for(let i=0;i<3;i++)px(c,x+5+((i*3+a)%8),y-15+i*2,2,1,["#ff5f5f","#ffd34d","#2fdc83"][i]);break;
+    case "fikir":px(c,x+1,y-22,13,10,"#e8e0f5");px(c,x+1,y-12,1,12,"#6b4a32");px(c,x+13,y-12,1,12,"#6b4a32");
+      px(c,x+6,y-20,3,3,aktif&&a%2?"#ffd34d":"#a89a60");px(c,x+7,y-17,1,1,"#555");px(c,x+3,y-15,8,1,"#7c3aed");break;
+    case "yazi":px(c,x,y-7,14,2,"#6b4a32");px(c,x+2,y-5,2,5,"#4a3222");px(c,x+4,y-10,7,3,"#fff");px(c,x+5+(aktif?a%5:0),y-11,1,2,"#ff8fb1");break;
+    case "ses":px(c,x+6,y-14,1,14,"#555");px(c,x+3,y,7,1,"#555");px(c,x+4,y-19,5,5,"#b07cff");
+      if(aktif){px(c,x+11,y-18+(a%3),1,3,"#d9c8ff");px(c,x+13,y-19+(a%2),1,5,"#d9c8ff")}break;
+    case "kurgu":px(c,x,y-7,16,2,"#6b4a32");px(c,x+2,y-5,2,5,"#4a3222");px(c,x+1,y-17,15,9,"#1b1230");
+      for(let i=0;i<3;i++)px(c,x+2+((i*4+(aktif?a:0))%10),y-15+i*2,4,1,["#2fdc83","#ff8fb1","#3fa7ff"][i]);if(aktif)px(c,x+2+(a%13),y-16,1,8,"#fff");break;
+    case "kontrol":px(c,x+1,y-20,12,9,"#e8e0f5");px(c,x+1,y-11,1,11,"#6b4a32");px(c,x+12,y-11,1,11,"#6b4a32");
+      px(c,x+4,y-16,1,1,"#2fdc83");px(c,x+5,y-15,1,1,"#2fdc83");px(c,x+6,y-16,1,1,"#2fdc83");px(c,x+7,y-17,1,1,"#2fdc83");px(c,x+8,y-18,1,1,"#2fdc83");
+      if(aktif){px(c,x+7+(a%3),y-19,3,3,"#ffffff66");px(c,x+10+(a%3),y-16,2,1,"#c9c2d9")}break;
+    case "yukleme":px(c,x+2,y-8,11,8,"#b5835a");px(c,x+2,y-8,11,1,"#8a5f3c");px(c,x+7,y-6,1,4,"#fff");
+      {const u=aktif?(a%6):0;px(c,x+6,y-12-u,3,1,"#5ee0e0");px(c,x+7,y-13-u,1,1,"#5ee0e0");px(c,x+7,y-11-u,1,2,"#5ee0e0")}break;
+    case "tasarim":px(c,x+3,y-20,9,12,"#e8e0f5");px(c,x+2,y-8,1,8,"#6b4a32");px(c,x+12,y-8,1,8,"#6b4a32");
+      px(c,x+5,y-17,5,6,"#ff5fd2");px(c,x+4,y-17,1,2,"#ff5fd2");px(c,x+10,y-17,1,2,"#ff5fd2");if(aktif)px(c,x+5+(a%5),y-14,1,1,"#fff");break;
+    case "bekleme":px(c,x,y-6,15,6,"#5b3f8a");px(c,x,y-9,3,9,"#5b3f8a");px(c,x+12,y-9,3,9,"#5b3f8a");px(c,x+6,y-22,5,5,"#e8e0f5");px(c,x+8,y-21,1,2,"#1b1230");px(c,x+8,y-20,2,1,"#1b1230");break;
+    case "yonetici":px(c,x-2,y-9,20,9,"#7c3aed");px(c,x-2,y-10,20,1,"#a78bfa");for(let i=0;i<4;i++)px(c,x+22+i*4,y-20,3,3,"#b5835a");break;
+    default:px(c,x,y-7,14,2,"#6b4a32");px(c,x+2,y-5,2,5,"#4a3222");px(c,x+4,y-11,7,4,"#9aa3b5");px(c,x+5,y-10,5,2,aktif?"#3fa7ff":"#3a4152")
+  }
+}
+function katCiz(tuval,kat,sira,k){
+  const g=tuval.parentNode.clientWidth||600,o=tuval.id==="apIcTuval"?(g<500?2.5:4):(g<500?2:3),gw=Math.max(150,Math.round(g/o));
+  if(tuval.width!==gw||tuval.height!==56){tuval.width=gw;tuval.height=56}
+  const c=tuval.getContext("2d"),W=tuval.width,H=tuval.height,y=H-10,acik=kat.calisiyor&&!apHata;
+  const saat=Number(new Intl.DateTimeFormat("en",{timeZone:"Europe/Istanbul",hour:"numeric",hourCycle:"h23"}).format(new Date())),gece=saat<7||saat>=20;
+  px(c,0,0,W,H,DUVAR[sira%DUVAR.length]);px(c,0,0,W,3,"#00000033");
+  px(c,4,8,14,16,"#2a1d40");px(c,5,9,12,14,gece?"#1a2350":"#8fd3ff");if(gece)px(c,13,11,2,2,"#ffe9a8");else px(c,7,18,6,2,"#ffffffaa");px(c,10,9,1,14,"#2a1d40");px(c,5,15,12,1,"#2a1d40");
+  px(c,0,y,W,H-y,"#6b4a32");for(let i=0;i<W;i+=24)px(c,i+(sira%2)*12,y+3,1,H-y-3,"#4a3222");px(c,0,y,W,1,"#8a5f3c");
+  const ekip=kat.ekip&&kat.ekip.length?kat.ekip:["genel"],aktifRol=acik&&kat.su_an?kat.su_an.rol:null,genis=(W-24)/ekip.length,konum=[];
+  ekip.forEach((rol,i)=>{
+    const x=Math.round(22+i*genis+Math.max(0,(genis-26)/2)),aktif=rol===aktifRol,hal=!acik?"uyku":aktif?"calis":"bos";
+    if(rol==="yonetici"){karakter(c,x+6,y-3,rol,i+sira,hal,apAz.matches?1:k);esya(c,x,y,rol,false,k)}
+    else{esya(c,x,y,rol,aktif&&!apAz.matches,k);karakter(c,x+16,y,rol,i+sira,hal,apAz.matches?1:k)}
+    konum.push({rol,orta:(x+(rol==="yonetici"?8:20))/W*100});
+  });
+  if(!acik){c.fillStyle="#0b0714b0";c.fillRect(0,0,W,H)}
+  return konum;
+}
+const apOnce=sn=>sn<60?cv("şimdi"):cv("{n} dk önce").replace("{n}",Math.round(sn/60));
+function apBalon(kap,kat,konum){
+  kap.querySelector(".apBalon")?.remove();
+  if(apHata||!kat.calisiyor||!kat.su_an)return;
+  const k=konum.find(o=>o.rol===kat.su_an.rol);if(!k)return;
+  const b=document.createElement("span");b.className="apBalon";b.textContent=kat.su_an.yazi;b.style.left=Math.min(78,Math.max(22,k.orta))+"%";kap.append(b);
+}
+function apKatlar(){
+  return [{id:"giris",ad:cv("Giriş · Yasko Panel"),calisiyor:!apHata&&!!apVeri,ekip:["yonetici"],su_an:null}].concat(apVeri?apVeri.katlar:[]);
+}
+function apCiz(){
+  const bina=$("#apBina"),katlar=apKatlar();
+  const durum=$("#apDurum"),n=katlar.slice(1).filter(x=>x.calisiyor).length,dm=(apHata?"h":apVeri?"v"+n:"b")+dil;
+  if(durum.dataset.son!==dm){
+    durum.dataset.son=dm;durum.replaceChildren();
+    if(!apVeri&&!apHata)durum.textContent=cv("Apartmana bağlanılıyor…");
+    else if(apHata)durum.textContent=cv("Bilgisayarım şu an kapalı ya da ulaşılamıyor; apartman uyuyor.");
+    else{const b=document.createElement("b");b.textContent="● "+cv("Canlı");durum.append(b," · "+cv("{n} kat çalışıyor").replace("{n}",n))}
+  }
+  if(bina.dataset.imza!==katlar.map(x=>x.id).join()){
+    bina.dataset.imza=katlar.map(x=>x.id).join();
+    const cati=document.createElement("div");cati.className="apCati";cati.textContent="YASKO APT.";
+    const ogeler=[cati];
+    for(const kat of katlar.slice().reverse()){
+      const d=document.createElement("button");d.type="button";d.className="apKat";d.dataset.id=kat.id;
+      const t=document.createElement("canvas");t.width=192;t.height=56;const ad=document.createElement("span");ad.className="apAd";d.append(t,ad);
+      if(kat.id!=="giris")d.addEventListener("click",()=>apIceGir(kat.id));else d.disabled=true;
+      ogeler.push(d);
+    }
+    bina.replaceChildren(...ogeler);
+  }
+  katlar.forEach((kat,sira)=>{
+    const d=bina.querySelector('[data-id="'+kat.id+'"]');if(!d)return;
+    const acik=kat.calisiyor&&!apHata;d.classList.toggle("kapali",!acik);
+    const ad=d.querySelector(".apAd"),i=document.createElement("i");i.textContent=" ● "+(!acik?cv("uyuyor"):kat.id==="giris"?cv("açık"):kat.su_an?cv("çalışıyor"):cv("boşta"));ad.replaceChildren(kat.ad,i);
+    d.setAttribute("aria-label",kat.ad+": "+(acik?(kat.su_an?kat.su_an.yazi:cv("boşta")):cv("uyuyor")));
+    apBalon(d,kat,katCiz(d.querySelector("canvas"),kat,sira,apKare));
+  });
+  if(apAcikKat)apIcCiz();
+}
+function apIceGir(id){apAcikKat=id;$("#apBina").hidden=true;$("#apIc").hidden=false;apartman.scrollTop=0;apIcCiz();$("#apGeri").focus()}
+function apIcCiz(){
+  const katlar=apKatlar(),sira=katlar.findIndex(x=>x.id===apAcikKat),kat=katlar[sira];
+  if(!kat){apCik();return}
+  $("#apIcAd").textContent=kat.ad;
+  const kap=$("#apIcTuval").parentNode;apBalon(kap,kat,katCiz($("#apIcTuval"),kat,sira,apKare));
+  const liste=$("#apIcListe"),satirlar=[];
+  const son={};for(const o of kat.son||[])son[o.rol]=o;
+  for(const rol of kat.ekip||[]){
+    const li=document.createElement("li"),b=document.createElement("b");b.textContent=cv(ROL_AD[rol]||ROL_AD.genel);
+    const o=son[rol],y=document.createElement("span");y.textContent=!kat.calisiyor||apHata?cv("uyuyor"):o?o.yazi:cv("sırasını bekliyor");li.append(b,y);
+    if(o&&kat.calisiyor&&!apHata){const sm=document.createElement("small");sm.textContent=apOnce(o.once);li.append(sm)}
+    satirlar.push(li);
+  }
+  liste.replaceChildren(...satirlar);
+}
+function apCik(){apAcikKat=null;$("#apIc").hidden=true;$("#apBina").hidden=false}
+async function apCek(){
+  apSonCek=Date.now();
+  try{const y=await fetch(AP_ADRES,{cache:"no-store",credentials:"omit"});if(!y.ok)throw 0;const j=await y.json();if(!j||!Array.isArray(j.katlar))throw 0;apVeri=j;apHata=false}
+  catch{apHata=true}
+  apCiz();
+}
+function apDongu(){
+  if(!apartman.open){apZaman=null;return}
+  if(Date.now()-apSonCek>5000)apCek();
+  apKare++;apCiz();apZaman=setTimeout(apDongu,apAz.matches?5000:450);
+}
+$("#apartmanAc").addEventListener("click",()=>{apartman.showModal();apCik();apCiz();if(!apZaman)apDongu()});
+$("#apartmanKapat").addEventListener("click",()=>apartman.close());
+$("#apGeri").addEventListener("click",()=>{const id=apAcikKat;apCik();apCiz();$('#apBina [data-id="'+id+'"]')?.focus()});
+apartman.addEventListener("click",e=>{if(e.target===apartman){const k=apartman.getBoundingClientRect();if(e.clientX<k.left)apartman.close()}});
+
+/* ---- Videolar: yalnızca düğmeye basınca açılır ve o zaman yüklenir ---- */
+const vitrin=$("#vitrin");let vitrinVeri=null;
+const ogeYap=(ad,sinif,yazi)=>{const e=document.createElement(ad);if(sinif)e.className=sinif;if(yazi!=null)e.textContent=yazi;return e};
+const tarihYaz=t=>new Intl.DateTimeFormat({tr:"tr-TR",en:"en-GB",lv:"lv-LV"}[dil],{day:"numeric",month:"short"}).format(new Date(t+"T12:00:00Z"));
+function vitrinCiz(){
+  const ic=$("#vitrinIc");
+  if(!vitrinVeri){ic.replaceChildren(ogeYap("p","tek",cv("Yükleniyor…")));return}
+  if(vitrinVeri.hata){ic.replaceChildren(ogeYap("p","tek",cv("Videolar şu an yüklenemedi.")));return}
+  const parca=[];
+  for(const k of vitrinVeri.kanallar||[]){
+    const h=ogeYap("h3","",k.ad),git=ogeYap("a","",cv("Kanala git"));git.href=k.adres;git.target="_blank";git.rel="noopener";h.append(git);
+    const l=ogeYap("div","videolar");
+    for(const v of k.videolar||[]){
+      if(!/^[\w-]{11}$/.test(v.id))continue;
+      const a=ogeYap("a");a.href="https://www.youtube.com/watch?v="+v.id;a.target="_blank";a.rel="noopener";
+      const im=ogeYap("img");im.src="https://i.ytimg.com/vi/"+v.id+"/mqdefault.jpg";im.alt="";im.loading="lazy";im.width=320;im.height=180;
+      a.append(im,ogeYap("span","",v.baslik));if(v.tarih)a.append(ogeYap("small","",tarihYaz(v.tarih)));l.append(a);
+    }
+    parca.push(h,l);
+  }
+  const r=vitrinVeri.roblox;
+  if(r){
+    parca.push(ogeYap("h3","","Roblox"));
+    const kart=(adres,resim,ad,alt)=>{const a=ogeYap("a","rkart");a.href=adres;a.target="_blank";a.rel="noopener";
+      if(resim&&resim.startsWith("https://tr.rbxcdn.com/")){const im=ogeYap("img");im.src=resim;im.alt="";im.loading="lazy";a.append(im)}
+      const y=ogeYap("div");y.append(ogeYap("b","",ad),ogeYap("small","",alt));a.append(y);return a};
+    if(r.grup)parca.push(kart(r.grup.adres,r.grup.simge,r.grup.ad,r.grup.uye!=null?cv("{n} üye").replace("{n}",r.grup.uye):cv("Grup")));
+    for(const u of r.urunler||[])parca.push(kart(u.adres,u.resim,u.ad,u.fiyat!=null?u.fiyat+" Robux":""));
+    if(r.profil)parca.push(kart(r.profil.adres,r.profil.resim,r.profil.ad,cv("Roblox profilim")));
+  }
+  ic.replaceChildren(...parca);
+}
+$("#vitrinAc").addEventListener("click",async()=>{
+  vitrin.showModal();vitrinCiz();
+  if(vitrinVeri&&!vitrinVeri.hata)return;
+  try{const y=await fetch("vitrin.json",{cache:"no-cache"});if(!y.ok)throw 0;vitrinVeri=await y.json()}catch{vitrinVeri={hata:1}}
+  vitrinCiz();
+});
+$("#vitrinKapat").addEventListener("click",()=>vitrin.close());
+
+/* ---- Bana yaz: Turnstile ve gönderim yalnızca pencere açılınca yüklenir; mesaj panel sunucusundan mail olarak gelir ---- */
+const yaz=$("#yaz");
+const ILETISIM=YEREL?"http://hesap.localhost:8787/api/iletisim":"https://hesap.yasinberk.tr/api/iletisim",TS_ANAHTAR=YEREL?"1x00000000000000000000AA":"0x4AAAAAAG4Lo0esjX0fR8NG";
+let tsKimlik=null,tsYuklendi=false;
+function tsCiz(){if(window.turnstile&&tsKimlik===null)tsKimlik=turnstile.render("#yazTs",{sitekey:TS_ANAHTAR,theme:"dark",language:dil})}
+$("#yazAc").addEventListener("click",()=>{
+  yaz.showModal();
+  if(!tsYuklendi){tsYuklendi=true;window.tsHazir=tsCiz;const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsHazir";sc.async=true;document.head.append(sc)}else tsCiz();
+});
+$("#yazKapat").addEventListener("click",()=>yaz.close());
+yaz.addEventListener("click",e=>{if(e.target===yaz){const k=yaz.getBoundingClientRect();if(e.clientX<k.left)yaz.close()}});
+$("#yazForm").addEventListener("submit",async e=>{
+  e.preventDefault();const sn=$("#yazSonuc"),b=$("#yazGonder");sn.className="";
+  const mail=$("#yazMail").value.trim(),mesaj=$("#yazMesaj").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){sn.className="hata";sn.textContent=cv("Mail adresini kontrol et.");return}
+  if(mesaj.length<10){sn.className="hata";sn.textContent=cv("Mesajın en az 10 karakter olmalı.");return}
+  const tok=window.turnstile&&tsKimlik!==null?turnstile.getResponse(tsKimlik):"";
+  if(!tok){sn.className="hata";sn.textContent=cv("Robot doğrulamasını tamamla.");return}
+  b.disabled=true;sn.textContent=cv("Gönderiliyor…");
+  try{
+    const y=await fetch(ILETISIM,{method:"POST",headers:{"content-type":"text/plain;charset=utf-8"},body:JSON.stringify({ad:$("#yazAd").value.trim(),mail,mesaj,turnstile:tok}),credentials:"omit"});
+    const j=await y.json().catch(()=>({}));
+    if(!y.ok){const x=new Error(j.hata||"");x.sunucu=!!j.hata;throw x}
+    e.target.reset();sn.textContent=cv("Mesajın geldi, teşekkürler. En kısa sürede cevap vereceğim.");
+  }catch(h){sn.className="hata";sn.textContent=h.sunucu&&dil==="tr"?h.message:cv("Mesaj şu an gönderilemedi. info@yasinberk.tr adresine yazabilirsin.")}
+  b.disabled=false;if(window.turnstile&&tsKimlik!==null)turnstile.reset(tsKimlik);
+});
+vitrin.addEventListener("click",e=>{if(e.target===vitrin){const k=vitrin.getBoundingClientRect();if(e.clientX<k.left)vitrin.close()}});
+
 /* ---- Başlangıç ---- */
 $("h1").innerHTML=[..."Yasin Berk"].map((h,i)=>h===" "?" ":`<span aria-hidden="true" style="--i:${i}">${h}</span>`).join("");
 const bicim=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit",second:"2-digit"});
@@ -754,7 +1120,7 @@ function dilSec(yeni){
   dil=yeni;document.documentElement.lang=$("#dil").value=dil;
   for(const [m,tr] of metinler)m.data=cv(tr);
   for(const [a,q,tr] of etiketler)a.setAttribute(q,cv(tr));
-  ORNEK.forEach(ekranCiz);kur();goster();
+  ORNEK.forEach(ekranCiz);rozetYaz();kur();goster();if(vitrin.open)vitrinCiz();if(apartman.open)apCiz();
 }
 $("#dil").addEventListener("change",e=>{try{localStorage.dil=e.target.value}catch{}dilSec(e.target.value)});
 let kayitli;try{kayitli=localStorage.dil}catch{}

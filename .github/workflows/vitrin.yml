@@ -1,0 +1,26 @@
+# Günde bir kez son videoları ve Roblox grubunu vitrin.json'a yazar; değişiklik varsa commit eder.
+name: Vitrin
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vitrin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node araclar/vitrin.mjs
+      - name: Değiştiyse commit et
+        run: |
+          git diff --quiet vitrin.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898183+github-actions[bot]@users.noreply.github.com"
+          git add vitrin.json
+          git commit -m "Vitrin: son videolar ve Roblox"
+          git push
