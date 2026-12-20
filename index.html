@@ -1066,6 +1066,35 @@ function poster(c,x,y,tur){
     default:px(c,x,y,12,16,"#c9c2d9");px(c,x+3,y+3,6,6,"#5b6b80");px(c,x+4,y+5,1,1,"#5ee0e0");px(c,x+7,y+5,1,1,"#5ee0e0");px(c,x+5,y+1,2,2,"#5b6b80");px(c,x+3,y+10,6,4,"#5b6b80");
   }
 }
+// Katın hareketli eşyaları: lamba ya da vantilatör, gerçek saati gösteren duvar saati, sallanan bitki, dolaşan kedi
+function ortamOn(c,W,y,sira,acik,gece,k){
+  // tavan: çift katlarda sallanan lamba, tek katlarda dönen vantilatör
+  if(sira%2===0){const s=acik?[0,1,0,-1][k%4]:0;px(c,24,0,1,4,"#1b1230");px(c,22+s,4,5,3,"#2a2140");px(c,23+s,7,3,1,acik?"#ffe9a8":"#555");
+    if(acik&&gece){c.fillStyle="#ffe9a822";c.beginPath();c.moveTo(22+s,8);c.lineTo(27+s,8);c.lineTo(36+s,y);c.lineTo(13+s,y);c.fill()}}
+  else{px(c,24,0,1,3,"#1b1230");px(c,23,3,3,2,"#5b6b80");const f=acik?k%3:0;
+    if(f===0){px(c,17,4,6,1,"#c9c2d9");px(c,26,4,6,1,"#c9c2d9")}else if(f===1){px(c,19,4,4,1,"#c9c2d9");px(c,26,4,4,1,"#c9c2d9");px(c,24,5,1,1,"#c9c2d9")}else{px(c,21,4,2,1,"#c9c2d9");px(c,26,4,2,1,"#c9c2d9");px(c,24,5,1,2,"#c9c2d9")}}
+  // duvar saati: İstanbul saatini gösterir
+  const cx=W-9,cy=9,t=new Date(),sa=Number(new Intl.DateTimeFormat("en",{timeZone:"Europe/Istanbul",hour:"numeric",hourCycle:"h23"}).format(t)),dk=t.getMinutes();
+  px(c,cx-4,cy-4,9,9,"#1b1230");px(c,cx-3,cy-3,7,7,"#f4f1fa");px(c,cx,cy-3,1,1,"#9b8fb5");px(c,cx,cy+3,1,1,"#9b8fb5");px(c,cx-3,cy,1,1,"#9b8fb5");px(c,cx+3,cy,1,1,"#9b8fb5");
+  const el=(a,l,renk)=>{for(let i=1;i<=l;i++)px(c,cx+Math.round(Math.sin(a)*i),cy-Math.round(Math.cos(a)*i),1,1,renk)};
+  el(dk/60*Math.PI*2,3,"#2a2140");el(((sa%12)+dk/60)/12*Math.PI*2,2,"#ff5f5f");px(c,cx,cy,1,1,"#1b1230");
+  // saksı bitkisi
+  const b=acik?[0,1,0,-1][Math.floor(k/2)%4]:0;
+  px(c,4,y-5,7,5,"#b5653a");px(c,4,y-5,7,1,"#8a4a2a");px(c,7,y-9,1,4,"#2f8f4f");
+  px(c,4+b,y-10,3,2,"#2fdc83");px(c,8+b,y-11,3,2,"#2fdc83");px(c,6+b,y-13,3,2,"#45e89a");px(c,3+b,y-8,2,1,"#1f9e5d");px(c,9+b,y-8,2,1,"#1f9e5d");
+}
+function ortamArka(c,W,y,sira,acik,k){
+  // üç katta bir kedi: açıkken yürür, kapalıyken kıvrılıp uyur
+  if(sira%3!==1)return;
+  const renk=["#f0a040","#9a9a9a","#2a2a2a"][Math.floor(sira/3)%3],ac="#f4f1fa";
+  if(!acik){const x=W-34;px(c,x,y-3,7,3,renk);px(c,x+5,y-4,3,2,renk);px(c,x+5,y-5,1,1,renk);px(c,x+7,y-5,1,1,renk);px(c,x-1,y-1,3,1,renk);return}
+  const yol=W+20,ilerle=((Date.now()/140+sira*53)%(2*yol)),sag=ilerle<yol,x=Math.round(sag?ilerle-10:2*yol-ilerle-10),ad=Math.floor(Date.now()/220)%2;
+  const bas=sag?x+7:x-2,kuyruk=sag?x-2:x+8;
+  px(c,x,y-5,8,3,renk);px(c,bas,y-7,3,3,renk);px(c,bas,y-8,1,1,renk);px(c,bas+2,y-8,1,1,renk);px(c,sag?bas+2:bas,y-6,1,1,"#1b1230");
+  px(c,kuyruk,y-8+(ad?1:0),2,1,renk);px(c,sag?x-1:x+8,y-7,1,2,renk);
+  px(c,x+1+(ad?1:0),y-2,1,2,renk);px(c,x+6-(ad?1:0),y-2,1,2,renk);px(c,x+3-(ad?1:0),y-2,1,2,renk);px(c,x+4+(ad?1:0),y-2,1,2,renk);
+  if(renk==="#2a2a2a")px(c,sag?bas+2:bas,y-6,1,1,"#ffd34d");else px(c,x+2,y-5,3,1,ac);
+}
 function katCiz(tuval,kat,sira,k){
   const ekip=kat.ekip&&kat.ekip.length?kat.ekip:["genel"],g=tuval.parentNode.clientWidth||600,ust=tuval.id==="apIcTuval"?(g<500?2.5:4):(g<500?2:3);
   const o=Math.max(1.2,Math.min(ust,g/(24+28*ekip.length))),gw=Math.max(150,Math.round(g/o));
@@ -1076,6 +1105,7 @@ function katCiz(tuval,kat,sira,k){
   px(c,4,8,14,16,"#2a1d40");px(c,5,9,12,14,gece?"#1a2350":"#8fd3ff");if(gece)px(c,13,11,2,2,"#ffe9a8");else px(c,7,18,6,2,"#ffffffaa");px(c,10,9,1,14,"#2a1d40");px(c,5,15,12,1,"#2a1d40");
   const pl=kat.id==="giris"?["yasko"]:(kat.posterler&&kat.posterler.length?kat.posterler:["robot"]);
   pl.forEach((tur,j)=>poster(c,Math.round(28+(j+.5)*(W-40)/pl.length-6),6,tur));
+  ortamOn(c,W,y,sira,acik,gece,apAz.matches?0:k);
   px(c,0,y,W,H-y,"#6b4a32");for(let i=0;i<W;i+=24)px(c,i+(sira%2)*12,y+3,1,H-y-3,"#4a3222");px(c,0,y,W,1,"#8a5f3c");
   const aktifRol=acik&&kat.su_an?kat.su_an.rol:null,genis=(W-24)/ekip.length,konum=[];
   ekip.forEach((rol,i)=>{
@@ -1084,6 +1114,7 @@ function katCiz(tuval,kat,sira,k){
     else{esya(c,x,y,rol,(aktif||(acik&&(rol==="santral"||rol==="teknisyen"||rol==="postaci")))&&!apAz.matches,k);karakter(c,x+16,y,rol,i+sira,hal,apAz.matches?1:k)}
     konum.push({rol,orta:(x+(rol==="yonetici"?8:20))/W*100});
   });
+  ortamArka(c,W,y,sira,acik,apAz.matches?0:k);
   if(!acik){c.fillStyle="#0b0714b0";c.fillRect(0,0,W,H)}
   return konum;
 }
