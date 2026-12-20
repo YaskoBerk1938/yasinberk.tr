@@ -54,7 +54,7 @@ nav a:hover::after,nav a[aria-current]::after{transform:none}
 .vitrinDugme svg{width:18px}
 #vitrin,#yaz{width:min(460px,100%)}#apartman{width:min(720px,100%)}
 .apNot{color:var(--lila);margin:0 0 6px}.apDurum{min-height:1.4em;font-size:14px;color:var(--lila);margin-bottom:12px}.apDurum b{color:var(--yesil)}
-.apCati{background:#1b1230;border-radius:14px 14px 0 0;padding:8px;text-align:center;font-weight:800;letter-spacing:.12em;color:#ffd34d;border-bottom:4px solid #3a2a55}
+.apCati{border-radius:14px 14px 0 0;overflow:hidden;line-height:0}.apCati canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
 .apKat{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-bottom:4px solid #2a1d40;font:inherit;color:inherit;text-align:left}
 .apKat canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
 .apKat:focus-visible{outline:3px solid var(--yesil);outline-offset:-3px}
@@ -1091,7 +1091,7 @@ function saatCiz(c,W){
   el(dk/60*Math.PI*2,3,"#2a2140");el(((sa%12)+dk/60)/12*Math.PI*2,2,"#ff5f5f");px(c,cx,cy,1,1,"#1b1230");
 }
 // Giriş katı: cam kapı, neon tabela, avize, kanepe, posta kutuları, asansör ve arada gelen bir ziyaretçi
-const NEON={Y:["X.X","X.X",".X.",".X.",".X."],A:[".X.","X.X","XXX","X.X","X.X"],S:[".XX","X..",".X.","..X","XX."],K:["X.X","XX.","X..","XX.","X.X"],O:[".X.","X.X","X.X","X.X",".X."]};
+const NEON={P:["XX.","X.X","XX.","X..","X.."],T:["XXX",".X.",".X.",".X.",".X."],".":["...","...","...","...",".X."]," ":["...","...","...","...","..."],Y:["X.X","X.X",".X.",".X.",".X."],A:[".X.","X.X","XXX","X.X","X.X"],S:[".XX","X..",".X.","..X","XX."],K:["X.X","XX.","X..","XX.","X.X"],O:[".X.","X.X","X.X","X.X",".X."]};
 function lobiZiyaretci(W,y,hareket){
   // ziyaretçi kapıdan girer, halıda yürür, asansöre biner; süre hesaba göre, sayfa açılınca kaldığı yerden sürer
   const ex=W-30,D=ex+4-2,P=1500+D*60+2600,t=Date.now()%P,tur=Math.floor(Date.now()/P);
@@ -1150,6 +1150,35 @@ function ortamArka(c,W,y,sira,acik,k){
   px(c,x+1+(ad?1:0),y-2,1,2,renk);px(c,x+6-(ad?1:0),y-2,1,2,renk);px(c,x+3-(ad?1:0),y-2,1,2,renk);px(c,x+4+(ad?1:0),y-2,1,2,renk);
   if(renk==="#2a2a2a")px(c,sag?bas+2:bas,y-6,1,1,"#ffd34d");else px(c,x+2,y-5,3,1,ac);
 }
+// Çatı: gökyüzü (İstanbul saatine göre gece/gündüz), tabela, su deposu, baca dumanı, anten, çanak ve arada geçen bir kuş
+function catiCiz(tuval,k,acik){
+  const g=tuval.parentNode.clientWidth||600,W=Math.max(150,Math.round(g/(g<500?2:3))),H=44,z=Date.now();
+  if(tuval.width!==W||tuval.height!==H){tuval.width=W;tuval.height=H}
+  const c=tuval.getContext("2d"),saat=Number(new Intl.DateTimeFormat("en",{timeZone:"Europe/Istanbul",hour:"numeric",hourCycle:"h23"}).format(new Date())),gece=saat<7||saat>=20,y=36;
+  px(c,0,0,W,y,gece?"#141a3a":"#8fd3ff");px(c,0,y-8,W,8,gece?"#1c2450":"#b8e4ff");
+  if(gece){for(let i=0;i<W;i+=13){const sy=(i*7)%22+2;px(c,i+(i%5),sy,1,1,(Math.floor(z/600)+i)%5?"#ffffffaa":"#ffffff")}px(c,W-62,5,5,5,"#ffe9a8");px(c,W-60,5,3,3,"#141a3a")}
+  else{px(c,W-60,4,7,7,"#ffd34d");for(let j=0;j<2;j++){const bx=Math.round(((z/(j?900:1300))+j*90)%(W+40))-30,by=6+j*9;px(c,bx,by,14,3,"#ffffff");px(c,bx+3,by-2,7,2,"#ffffff")}}
+  // kuş: ara ara gökyüzünden geçer
+  {const P=16000,t=z%P;if(t<6000){const bx=Math.round(t/6000*(W+20))-10,by=10+Math.round(Math.sin(t/400)*2),f=Math.floor(t/150)%2;px(c,bx,by,2,1,"#1b1230");px(c,bx-2,by-f,2,1,"#1b1230");px(c,bx+2,by-f,2,1,"#1b1230")}}
+  // çatı döşemesi ve korkuluk
+  px(c,0,y,W,H-y,"#3a2a55");px(c,0,y,W,1,"#6b5a8a");for(let i=4;i<W;i+=10)px(c,i,y+2,6,1,"#2a1d40");px(c,0,H-1,W,1,"#2a1d40");
+  // su deposu
+  px(c,11,y-8,1,8,"#4a3222");px(c,19,y-8,1,8,"#4a3222");px(c,11,y-5,9,1,"#4a3222");px(c,9,y-19,13,11,"#8a5f3c");px(c,9,y-16,13,1,"#6b4a32");px(c,9,y-12,13,1,"#6b4a32");px(c,8,y-20,15,2,"#5a3a24");px(c,14,y-22,3,2,"#5a3a24");
+  // çanak anten
+  px(c,30,y-4,1,4,"#9aa4b2");px(c,27,y-9,6,5,"#c9d1dc");px(c,28,y-8,4,3,"#e8edf2");px(c,32,y-10,1,2,"#9aa4b2");
+  // tabela
+  const cx=Math.round(W/2),yaz="YASKO APT.",gw=yaz.length*4+5,sx=cx-Math.round(gw/2),yan=acik&&k%31!==0;
+  px(c,sx+4,y-9,1,9,"#1b1230");px(c,sx+gw-5,y-9,1,9,"#1b1230");px(c,sx,y-22,gw,13,"#1b1230");px(c,sx+1,y-21,gw-2,11,yan?"#2a1d40":"#20172f");
+  for(let i=0;i<gw;i+=3)px(c,sx+i,y-23,1,1,yan&&(Math.floor(k/2)+i/3)%2?"#ffd34d":"#5a4a2a");
+  yaz.split("").forEach((h,i)=>(NEON[h]||NEON[" "]).forEach((sat,j)=>{for(let q=0;q<3;q++)if(sat[q]==="X")px(c,sx+3+i*4+q,y-18+j,1,1,yan?"#ffd34d":"#5a4a2a")}));
+  // baca ve duman
+  const bx=W-40;px(c,bx,y-14,7,14,"#9b4a3a");px(c,bx-1,y-15,9,2,"#6b3a2a");for(let j=0;j<3;j++)px(c,bx+(j%2?0:3),y-11+j*4,4,1,"#7a3a2a");
+  if(acik)for(let i=0;i<3;i++){const u=((z/90)+i*14)%42,a=Math.max(0,1-u/42);if(u<40){const d=Math.round(1+u/14);c.fillStyle="rgba(230,225,240,"+(a*.8).toFixed(2)+")";c.fillRect(bx+2+Math.round(Math.sin((u+i*5)/6)*2+u/10),y-17-Math.round(u*0.6),d+1,d)}}
+  // TV anteni ve kırmızı ışık
+  const ax=W-18;px(c,ax,y-26,1,26,"#9aa4b2");px(c,ax-4,y-22,9,1,"#9aa4b2");px(c,ax-3,y-18,7,1,"#9aa4b2");px(c,ax-2,y-14,5,1,"#9aa4b2");
+  px(c,ax,y-27,1,1,acik&&Math.floor(z/700)%2?"#ff3b3b":"#5a2a2a");
+  if(!acik){c.fillStyle="#0b071480";c.fillRect(0,y-30,W,H-y+30)}
+}
 function katCiz(tuval,kat,sira,k){
   const ekip=kat.ekip&&kat.ekip.length?kat.ekip:["genel"],g=tuval.parentNode.clientWidth||600,ust=tuval.id==="apIcTuval"?(g<500?2.5:4):(g<500?2:3);
   const o=Math.max(1.2,Math.min(ust,g/(24+28*ekip.length))),gw=Math.max(150,Math.round(g/o));
@@ -1196,7 +1225,7 @@ function apCiz(){
   }
   if(bina.dataset.imza!==katlar.map(x=>x.id).join()){
     bina.dataset.imza=katlar.map(x=>x.id).join();
-    const cati=document.createElement("div");cati.className="apCati";cati.textContent="YASKO APT.";
+    const cati=document.createElement("div");cati.className="apCati";cati.setAttribute("role","img");cati.setAttribute("aria-label","Yasko Apt.");const ct=document.createElement("canvas");ct.width=220;ct.height=44;cati.append(ct);
     const ogeler=[cati];
     for(const kat of katlar.slice().reverse()){
       const d=document.createElement("button");d.type="button";d.className="apKat";d.dataset.id=kat.id;
@@ -1213,6 +1242,7 @@ function apCiz(){
     d.setAttribute("aria-label",kat.ad+": "+(acik?(kat.su_an?kat.su_an.yazi:cv("boşta")):cv("uyuyor")));
     apBalon(d,kat,katCiz(d.querySelector("canvas"),kat,sira,apKare));
   });
+  {const ct=bina.querySelector(".apCati canvas");if(ct)catiCiz(ct,apKare,!apHata&&!!apVeri)}
   if(apAcikKat)apIcCiz();
 }
 function apIceGir(id){apAcikKat=id;$("#apBina").hidden=true;$("#apIc").hidden=false;apartman.scrollTop=0;apIcCiz();$("#apGeri").focus()}
@@ -1242,7 +1272,7 @@ async function apCek(){
 const apAdim=()=>Math.floor(Date.now()/200);
 function apKareCiz(){
   const katlar=apKatlar(),k=apAdim(),bina=$("#apBina");
-  if(!bina.hidden)katlar.forEach((kat,sira)=>{const t=bina.querySelector('[data-id="'+kat.id+'"] canvas');if(t)katCiz(t,kat,sira,k)});
+  if(!bina.hidden){const ct=bina.querySelector(".apCati canvas");if(ct)catiCiz(ct,k,!apHata&&!!apVeri);katlar.forEach((kat,sira)=>{const t=bina.querySelector('[data-id="'+kat.id+'"] canvas');if(t)katCiz(t,kat,sira,k)})}
   if(apAcikKat){const sira=katlar.findIndex(x=>x.id===apAcikKat);if(sira>=0)katCiz($("#apIcTuval"),katlar[sira],sira,k)}
 }
 let apRaf=null,apSonKare=0;
