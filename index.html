@@ -1238,10 +1238,24 @@ async function apCek(){
   catch{apHata=true}
   apCiz();
 }
+// Animasyon kare sayacı zamana bağlı (saniyede 5 adım); çizim ise saniyede ~30 kez, yalnızca tuvallere yapılır
+const apAdim=()=>Math.floor(Date.now()/200);
+function apKareCiz(){
+  const katlar=apKatlar(),k=apAdim(),bina=$("#apBina");
+  if(!bina.hidden)katlar.forEach((kat,sira)=>{const t=bina.querySelector('[data-id="'+kat.id+'"] canvas');if(t)katCiz(t,kat,sira,k)});
+  if(apAcikKat){const sira=katlar.findIndex(x=>x.id===apAcikKat);if(sira>=0)katCiz($("#apIcTuval"),katlar[sira],sira,k)}
+}
+let apRaf=null,apSonKare=0;
+function apAkis(t){
+  if(!apartman.open||apAz.matches){apRaf=null;return}
+  if(t-apSonKare>=33){apSonKare=t;apKareCiz()}
+  apRaf=requestAnimationFrame(apAkis);
+}
 function apDongu(){
   if(!apartman.open){apZaman=null;return}
   if(Date.now()-apSonCek>5000)apCek();
-  apKare++;apCiz();apZaman=setTimeout(apDongu,apAz.matches?5000:450);
+  apKare=apAz.matches?apKare+1:apAdim();apCiz();apZaman=setTimeout(apDongu,apAz.matches?5000:450);
+  if(!apRaf&&!apAz.matches)apRaf=requestAnimationFrame(apAkis);
 }
 $("#apartmanAc").addEventListener("click",()=>{apartman.showModal();apCik();apCiz();if(!apZaman)apDongu()});
 $("#apartmanKapat").addEventListener("click",()=>apartman.close());
