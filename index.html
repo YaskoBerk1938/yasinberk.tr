@@ -925,10 +925,11 @@ function px(c,x,y,w,h,r){c.fillStyle=r;c.fillRect(x,y,w,h)}
 const TENLER=["#f1c27d","#ffdbac","#e0ac69","#c68642","#8d5524"],PANTOLON=["#2a2140","#1f3a5f","#3b2a1a","#22303a"];
 const ROL_SIRA=["fikir","arastirma","yazi","ses","tasarim","kurgu","kontrol","yukleme","bekleme","genel","yonetici","santral","teknisyen","postaci","kapici","fotografci","gemini","chatgpt","claude"];
 // Yapay zekâ işçileri: robot gövde, göğüste ve ekranda kendi simgesi (sade piksel çizim)
-const AI_SIMGE={gemini:["...X...","...X...","..XXX..","XXXXXXX","..XXX..","...X...","...X..."],
-  chatgpt:["..XXX..",".X.X.X.","X.XXX.X","XXX.XXX","X.XXX.X",".X.X.X.","..XXX.."],
-  claude:["X..X..X",".X.X.X.","..XXX..","XXXXXXX","..XXX..",".X.X.X.","X..X..X"]};
-function desen(c,x,y,d,renk,adim){d.forEach((sat,j)=>{for(let i=0;i<sat.length;i++)if(sat[i]==="X")px(c,x+i*adim,y+j*adim,adim,adim,renk)})}
+const AI_SIMGE={
+  gemini:{zemin:"#ffffff",renk:(i,j)=>["#4285f4","#5b7ff0","#7a78e0","#9b72cb","#b86ba6","#d96570"][Math.min(5,Math.floor((i+j)/5))],d:["...............","...............",".......X.......","......XXX......","......XXX......",".....XXXXX.....","...XXXXXXXXX...","..XXXXXXXXXXX..","...XXXXXXXXX...",".....XXXXX.....","......XXX......","......XXX......",".......X.......","...............","..............."]},
+  chatgpt:{zemin:"#10a37f",renk:()=>"#ffffff",d:["......XXX......","....XXXXXXX....","..XXX.X...XXX..",".XX..XX....XXX.",".X...XXXXXXXXX.",".XX.XXX.XX...X.",".XXXXX...XX..X.",".X.XXX...XXX.X.",".X..XX...XXXXX.",".X...XX.XXX.XX.",".XXXXXXXXX...X.",".XXX....XX..XX.","..XXX...X.XXX..","....XXXXXXX....","......XXX......"]},
+  claude:{zemin:"#f5f0e8",renk:(i,j)=>(Math.abs(i-7)+Math.abs(j-7))<3?"#c15f3c":"#d97757",d:["...............","...............",".....X.....X...",".....X..X.X....","...X..XX.X.....","....XXXXXX.X...",".XXX.XXXXXX....","...XXXXXXXXX...","....XXXXXX.XXX.","...X.XXXXXX....",".....X.XX..X...","....X.X..X.....","...X.....X.....","...............","..............."]}};
+function desen(c,x,y,d,renk){d.forEach((sat,j)=>{for(let i=0;i<sat.length;i++)if(sat[i]==="X")px(c,x+i,y+j,1,1,renk(i,j))})}
 function karakter(c,x,y,rol,sira,hal,k){
   // x,y: ayakların sol alt köşesi; 8x13 piksel. Her iş ayrı biri: ten, saç, kıyafet ve aksesuar role göre
   const n=Math.max(0,ROL_SIRA.indexOf(rol))+sira,t=y-13,sac=SACLAR[n%SACLAR.length],robot=!!AI_SIMGE[rol],ten=robot?"#c9d1dc":TENLER[(n*3)%TENLER.length],gom=ROL_RENK[rol]||"#c9c2d9",zip=hal==="calis"&&k%2,h=t+zip;
@@ -980,10 +981,11 @@ function esya(c,x,y,rol,aktif,k){
     case "tasarim":px(c,x+3,y-20,9,12,"#e8e0f5");px(c,x+2,y-8,1,8,"#6b4a32");px(c,x+12,y-8,1,8,"#6b4a32");
       px(c,x+5,y-17,5,6,"#ff5fd2");px(c,x+4,y-17,1,2,"#ff5fd2");px(c,x+10,y-17,1,2,"#ff5fd2");if(aktif)px(c,x+5+(a%5),y-14,1,1,"#fff");break;
     case "bekleme":px(c,x,y-6,15,6,"#5b3f8a");px(c,x,y-9,3,9,"#5b3f8a");px(c,x+12,y-9,3,9,"#5b3f8a");px(c,x+6,y-22,5,5,"#e8e0f5");px(c,x+8,y-21,1,2,"#1b1230");px(c,x+8,y-20,2,1,"#1b1230");break;
-    case "gemini":case "chatgpt":case "claude":{const g=ROL_RENK[rol];
-      px(c,x-1,y-7,16,2,"#5a4632");px(c,x,y-5,2,5,"#5a4632");px(c,x+12,y-5,2,5,"#5a4632");
-      px(c,x,y-20,14,12,"#1b1230");px(c,x+1,y-19,12,10,aktif&&a%2?"#2a2140":"#f4f1fa");px(c,x+6,y-8,2,1,"#1b1230");
-      desen(c,x+3,y-18,AI_SIMGE[rol],g,1);if(aktif)px(c,x+1,y-10,2+(a%5)*2,1,g);break}
+    case "gemini":case "chatgpt":case "claude":{const S=AI_SIMGE[rol],g=ROL_RENK[rol];
+      px(c,x-3,y-7,19,2,"#5a4632");px(c,x-2,y-5,2,5,"#5a4632");px(c,x+12,y-5,2,5,"#5a4632");
+      px(c,x-3,y-27,19,19,"#1b1230");px(c,x-2,y-26,17,17,S.zemin);px(c,x+5,y-8,3,1,"#1b1230");
+      desen(c,x-1,y-25,S.d,S.renk);
+      if(aktif){px(c,x-2,y-10,17,1,"#00000022");px(c,x-2,y-10,1+(a%8)*2,1,rol==="chatgpt"?"#ffffff":g)}break}
     case "santral":px(c,x,y-16,14,16,"#5a4632");px(c,x+1,y-15,12,8,"#2a2140");
       for(let i=0;i<4;i++)for(let j=0;j<2;j++)px(c,x+2+i*3,y-14+j*4,1,1,aktif&&(a+i+j)%3===0?"#ffd34d":"#8a7a9a");
       px(c,x+3,y-10,1,4,"#ff5f5f");px(c,x+7,y-6,1,3,"#3fa7ff");px(c,x+10,y-10,1,5,"#2fdc83");px(c,x+1,y-6,12,1,"#3a2a1a");break;
