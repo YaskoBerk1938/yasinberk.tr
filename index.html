@@ -518,6 +518,7 @@ const SOZLUK={
 "açık":["open", "atvērts"],
 "şimdi":["just now", "tikko"],
 "{n} dk önce":["{n} min ago", "pirms {n} min"],
+"{n} kişi izliyor":["{n} watching", "skatās {n}"],
 "Araştırmacı":["Researcher", "Pētnieks"],
 "Fikirci":["Idea maker", "Ideju radītājs"],
 "Yazar":["Writer", "Rakstnieks"],
@@ -1093,8 +1094,14 @@ function saatCiz(c,W){
 // Giriş katı: cam kapı, neon tabela, avize, kanepe, posta kutuları, asansör ve arada gelen bir ziyaretçi
 const NEON={P:["XX.","X.X","XX.","X..","X.."],T:["XXX",".X.",".X.",".X.",".X."],".":["...","...","...","...",".X."]," ":["...","...","...","...","..."],Y:["X.X","X.X",".X.",".X.",".X."],A:[".X.","X.X","XXX","X.X","X.X"],S:[".XX","X..",".X.","..X","XX."],K:["X.X","XX.","X..","XX.","X.X"],O:[".X.","X.X","X.X","X.X",".X."]};
 function lobiZiyaretci(W,y,hareket){
+  // apartmanı şu an kaç kişi izliyorsa (en az 1, en çok 6) o kadar müşteri aralıklı gelir; kapı ve asansör en açık olana göre
+  const n=Math.max(1,Math.min(6,(apVeri&&apVeri.izleyen)|0)),ex=W-30,D=ex+4-2,P=1500+D*60+2600,s={kisi:[],kapi:0,asansor:0};
+  for(let i=0;i<n;i++){const z=lobiTek(W,y,hareket,Date.now()+Math.round(i*P/n),i);if(z.vx!==null)s.kisi.push(z);s.kapi=Math.max(s.kapi,z.kapi);s.asansor=Math.max(s.asansor,z.asansor)}
+  return s;
+}
+function lobiTek(W,y,hareket,an,i){
   // ziyaretçi kapıdan girer, halıda yürür, asansöre biner; süre hesaba göre, sayfa açılınca kaldığı yerden sürer
-  const ex=W-30,D=ex+4-2,P=1500+D*60+2600,t=Date.now()%P,tur=Math.floor(Date.now()/P);
+  const ex=W-30,D=ex+4-2,P=1500+D*60+2600,t=an%P,tur=Math.floor(an/P)*7+3+i*13;
   if(!hareket)return {vx:null,kapi:0,asansor:0,tur};
   let vx=null,kapi=0,asansor=0;
   if(t<1500){kapi=t>700?Math.min(4,Math.floor((t-700)/150)):0}
@@ -1200,7 +1207,7 @@ function katCiz(tuval,kat,sira,k){
     else{esya(c,x,y,rol,(aktif||(acik&&(rol==="santral"||rol==="teknisyen"||rol==="postaci")))&&!apAz.matches,k);karakter(c,x+16,y,rol,i+sira,hal,apAz.matches?1:k)}
     konum.push({rol,orta:(x+(rol==="yonetici"?8:20))/W*100});
   });
-  if(lobi){if(z.vx!==null)karakter(c,z.vx,y,"genel",z.tur*7+3,"calis",Math.floor(Date.now()/220))}else ortamArka(c,W,y,sira,acik,apAz.matches?0:k);
+  if(lobi){z.kisi.forEach(m=>karakter(c,m.vx,y,"genel",m.tur,"calis",Math.floor(Date.now()/220)))}else ortamArka(c,W,y,sira,acik,apAz.matches?0:k);
   if(!acik){c.fillStyle="#0b0714b0";c.fillRect(0,0,W,H)}
   return konum;
 }
@@ -1212,7 +1219,7 @@ function apBalon(kap,kat,konum){
   const b=document.createElement("span");b.className="apBalon";b.textContent=kat.su_an.yazi;b.style.left=Math.min(78,Math.max(22,k.orta))+"%";kap.append(b);
 }
 function apKatlar(){
-  return [{id:"giris",ad:cv("Giriş · Yasko Panel"),calisiyor:!apHata&&!!apVeri,ekip:["yonetici"],su_an:null}].concat(apVeri?apVeri.katlar:[]);
+  return [{id:"giris",ad:cv("Giriş · Yasko Panel")+(apVeri&&apVeri.izleyen>0?" · "+cv("{n} kişi izliyor").replace("{n}",apVeri.izleyen):""),calisiyor:!apHata&&!!apVeri,ekip:["yonetici"],su_an:null}].concat(apVeri?apVeri.katlar:[]);
 }
 function apCiz(){
   const bina=$("#apBina"),katlar=apKatlar();
