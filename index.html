@@ -519,6 +519,13 @@ const SOZLUK={
 "şimdi":["just now", "tikko"],
 "{n} dk önce":["{n} min ago", "pirms {n} min"],
 "{n} kişi izliyor":["{n} watching", "skatās {n}"],
+"cihaz":["devices", "ierīces"],
+"Cihazlar":["Devices", "Ierīces"],
+"Bilgisayarlar":["Computers", "Datori"],
+"Sunucu dolabı":["Server rack", "Serveru skapis"],
+"Her insan, VPN'e eklenmiş bir cihaz":["Each person is a device added to the VPN", "Katrs cilvēks ir VPN pievienota ierīce"],
+"Her bilgisayar bir VPN bağlantısı":["Each computer is a VPN connection", "Katrs dators ir VPN savienojums"],
+"Raftaki her sunucu bir proxy":["Each server on the rack is a proxy", "Katrs serveris plauktā ir starpniekserveris"],
 "Araştırmacı":["Researcher", "Pētnieks"],
 "Fikirci":["Idea maker", "Ideju radītājs"],
 "Yazar":["Writer", "Rakstnieks"],
@@ -1186,13 +1193,59 @@ function catiCiz(tuval,k,acik){
   px(c,ax,y-27,1,1,acik&&Math.floor(z/700)%2?"#ff3b3b":"#5a2a2a");
   if(!acik){c.fillStyle="#0b071480";c.fillRect(0,y-30,W,H-y+30)}
 }
+// VPN katı: her cihaz bir insan, her VPN bir bilgisayar, her proxy dolapta bir sunucu; kullanılan çıkış yeşil yanar
+const VPN_EN={kisi:8,pc:6,proxy:16};
+function vpnCiz(c,W,y,v,k,acik,gece){
+  const H=y+10,z=apAz.matches?0:Date.now(),yesil="#2fdc83";
+  px(c,0,0,W,y,"#1d2447");px(c,0,0,W,3,"#00000033");for(let i=0;i<W;i+=16)px(c,i,3,1,y-3,"#ffffff08");
+  px(c,4,8,14,16,"#2a1d40");px(c,5,9,12,14,gece?"#1a2350":"#8fd3ff");if(gece)px(c,13,11,2,2,"#ffe9a8");else px(c,7,18,6,2,"#ffffffaa");px(c,10,9,1,14,"#2a1d40");px(c,5,15,12,1,"#2a1d40");
+  // duvardaki modem: ev interneti kullanılıyorsa dalga yayar
+  const ev=acik&&v.secili==="ev",mx=6,my=y-14;px(c,mx,my,11,4,"#e8edf2");px(c,mx+1,my-5,1,5,"#c9d1dc");px(c,mx+9,my-5,1,5,"#c9d1dc");px(c,mx+2,my+1,1,1,ev?yesil:"#5b6b80");px(c,mx+4,my+1,1,1,acik&&k%3?"#3fa7ff":"#5b6b80");
+  if(ev){const d=k%4;if(d>0)px(c,mx+4,my-3,3,1,yesil);if(d>1){px(c,mx+3,my-5,5,1,yesil)}if(d>2)px(c,mx+2,my-7,7,1,yesil)}
+  // dünya haritası panosu ve saat
+  const hx=Math.round(W/2)-17;px(c,hx,6,34,17,"#1b1230");px(c,hx+1,7,32,15,"#173a5e");
+  [[4,9,6,4],[6,13,3,5],[13,9,5,3],[14,12,5,6],[19,8,10,5],[23,13,4,2],[26,16,4,3]].forEach(a=>px(c,hx+a[0],a[1],a[2],a[3],"#3f8f6a"));
+  if(acik)[[7,11],[15,10],[24,10],[28,17]].forEach((a,i)=>{if((k+i*2)%8<5)px(c,hx+a[0],a[1],1,1,"#ffd34d")});
+  saatCiz(c,W);
+  // zemin
+  px(c,0,y,W,H-y,"#39406b");for(let i=0;i<W;i+=14)px(c,i,y+1,1,H-y-1,"#2b3157");px(c,0,y,W,1,"#6a74ad");
+  // proxy dolapları: rafta her proxy bir sunucu
+  const np=Math.min(v.proxy,VPN_EN.proxy),dolap=np>8?2:1;let x=24;
+  for(let d=0;d<dolap;d++,x+=21){
+    px(c,x,y-37,19,37,"#0f1226");px(c,x+1,y-36,17,34,"#1b2040");px(c,x+1,y-1,3,1,"#0a0c1a");px(c,x+15,y-1,3,1,"#0a0c1a");
+    for(let i=0;i<8;i++){const n=d*8+i,yy=y-6-i*4;px(c,x+2,yy,15,3,n<np?"#4b567f":"#161a35");if(n>=np)continue;
+      const sec=acik&&v.secili==="proxy"&&v.no===n,yan=acik&&(k+n*3)%5!==0;px(c,x+2,yy,15,1,sec?yesil:"#6a76a6");px(c,x+3,yy+1,1,1,yan?yesil:"#26402f");px(c,x+5,yy+1,1,1,acik&&(k+n)%4<2?"#ffb347":"#4a3a22");px(c,x+9,yy+1,7,1,"#2b3157")}
+    if(np){px(c,x+7,y-42,5,5,"#3fa7ff");px(c,x+9,y-42,1,5,"#8fd3ff");px(c,x+7,y-40,5,1,"#8fd3ff")}
+  }
+  // VPN bilgisayarları: ekranda dünya ve kilit
+  const nv=Math.min(v.vpn,VPN_EN.pc),yer=(W-x-4)/Math.max(1,nv),adim=Math.min(30,yer);
+  if(nv)px(c,x-3,y-1,Math.round((nv-1)*adim)+14,1,"#0f1226");
+  for(let i=0;i<nv;i++){
+    const m=Math.round(x+i*adim),sec=acik&&v.secili==="vpn"&&v.no===i;
+    px(c,m,y-8,18,2,"#8a5f3c");px(c,m+1,y-6,2,6,"#6b4a32");px(c,m+15,y-6,2,6,"#6b4a32");
+    px(c,m+2,y-21,14,11,"#0f1226");px(c,m+3,y-20,12,9,!acik?"#1b2040":sec?"#1f9e5d":"#1f4f8a");px(c,m+8,y-10,2,2,"#0f1226");
+    if(acik){px(c,m+4,y-18,5,5,sec?"#8df3bd":"#8fd3ff");px(c,m+4+(k+i)%5,y-18,1,5,sec?yesil:"#3fa7ff");px(c,m+11,y-17,3,3,"#ffd34d");px(c,m+11,y-19,1,2,"#ffd34d");px(c,m+13,y-19,1,2,"#ffd34d")}
+    px(c,m+4,y-9,8,1,"#c9d1dc");
+    if(sec){px(c,m+7,y-26,4,1,yesil);px(c,m+8,y-25,2,1,yesil)}
+  }
+  // cihazlar: elinde telefonla dolaşan insanlar
+  const nk=Math.min(v.cihaz,VPN_EN.kisi),yol=W-34;
+  for(let i=0;i<nk;i++){
+    const t=(z/(85+i%3*18)+i*yol*2/nk+30)%(2*yol),kx=acik&&z?Math.round(t<yol?t:2*yol-t)+20:Math.round(24+(i+.5)*yol/nk),yy=y+i%2;
+    karakter(c,kx,yy,"genel",i*5+2,acik?"calis":"uyku",Math.floor(z/220)+i);
+    px(c,kx+8,yy-8,3,5,"#0f1226");px(c,kx+9,yy-7,1,3,acik?(z&&Math.floor(z/500+i)%2?yesil:"#8fd3ff"):"#333");
+  }
+  if(!acik){c.fillStyle="#0b0714b0";c.fillRect(0,0,W,H)}
+}
+const vpnOzet=v=>[["cihaz",v.cihaz],["VPN",v.vpn],["proxy",v.proxy]].map(a=>a[1]+" "+cv(a[0])).join(" · ");
 function katCiz(tuval,kat,sira,k){
-  const ekip=kat.ekip&&kat.ekip.length?kat.ekip:["genel"],g=tuval.parentNode.clientWidth||600,ust=tuval.id==="apIcTuval"?(g<500?2.5:4):(g<500?2:3);
+  const ekip=kat.vpn?Array(5):kat.ekip&&kat.ekip.length?kat.ekip:["genel"],g=tuval.parentNode.clientWidth||600,ust=tuval.id==="apIcTuval"?(g<500?2.5:4):(g<500?2:3);
   const o=Math.max(1.2,Math.min(ust,g/(24+28*ekip.length))),gw=Math.max(150,Math.round(g/o));
   if(tuval.width!==gw||tuval.height!==64){tuval.width=gw;tuval.height=64}
   const c=tuval.getContext("2d"),W=tuval.width,H=tuval.height,y=H-10,acik=kat.calisiyor&&!apHata;
   const saat=Number(new Intl.DateTimeFormat("en",{timeZone:"Europe/Istanbul",hour:"numeric",hourCycle:"h23"}).format(new Date())),gece=saat<7||saat>=20;
   const lobi=kat.id==="giris",hareket=acik&&!apAz.matches,z=lobi?lobiZiyaretci(W,y,hareket):null;
+  if(kat.vpn){vpnCiz(c,W,y,kat.vpn,k,acik,gece);return []}
   if(lobi)lobiArka(c,W,y,Math.round(22+Math.max(0,(W-24-26)/2)),acik,gece,apAz.matches?0:k,z);else{
   px(c,0,0,W,H,DUVAR[sira%DUVAR.length]);px(c,0,0,W,3,"#00000033");
   px(c,4,8,14,16,"#2a1d40");px(c,5,9,12,14,gece?"#1a2350":"#8fd3ff");if(gece)px(c,13,11,2,2,"#ffe9a8");else px(c,7,18,6,2,"#ffffffaa");px(c,10,9,1,14,"#2a1d40");px(c,5,15,12,1,"#2a1d40");
@@ -1245,8 +1298,8 @@ function apCiz(){
   katlar.forEach((kat,sira)=>{
     const d=bina.querySelector('[data-id="'+kat.id+'"]');if(!d)return;
     const acik=kat.calisiyor&&!apHata;d.classList.toggle("kapali",!acik);
-    const ad=d.querySelector(".apAd"),i=document.createElement("i");i.textContent=" ● "+(!acik?cv("uyuyor"):kat.id==="giris"?cv("açık"):kat.su_an?cv("çalışıyor"):cv("boşta"));ad.replaceChildren(kat.ad,i);
-    d.setAttribute("aria-label",kat.ad+": "+(acik?(kat.su_an?kat.su_an.yazi:cv("boşta")):cv("uyuyor")));
+    const ad=d.querySelector(".apAd"),i=document.createElement("i");i.textContent=" ● "+(!acik?cv("uyuyor"):kat.id==="giris"||kat.vpn?cv("açık"):kat.su_an?cv("çalışıyor"):cv("boşta"));ad.replaceChildren(kat.ad+(kat.vpn?" · "+vpnOzet(kat.vpn):""),i);
+    d.setAttribute("aria-label",kat.ad+": "+(acik?(kat.vpn?vpnOzet(kat.vpn):kat.su_an?kat.su_an.yazi:cv("boşta")):cv("uyuyor")));
     apBalon(d,kat,katCiz(d.querySelector("canvas"),kat,sira,apKare));
   });
   {const ct=bina.querySelector(".apCati canvas");if(ct)catiCiz(ct,apKare,!apHata&&!!apVeri)}
@@ -1260,7 +1313,10 @@ function apIcCiz(){
   const kap=$("#apIcTuval").parentNode;apBalon(kap,kat,katCiz($("#apIcTuval"),kat,sira,apKare));
   const liste=$("#apIcListe"),satirlar=[];
   const son={};for(const o of kat.son||[])son[o.rol]=o;
-  for(const rol of kat.ekip||[]){
+  if(kat.vpn)for(const [ad,n,acik] of [["Cihazlar",kat.vpn.cihaz,"Her insan, VPN'e eklenmiş bir cihaz"],["Bilgisayarlar",kat.vpn.vpn,"Her bilgisayar bir VPN bağlantısı"],["Sunucu dolabı",kat.vpn.proxy,"Raftaki her sunucu bir proxy"]]){
+    const li=document.createElement("li"),b=document.createElement("b"),y=document.createElement("span");b.textContent=cv(ad)+": "+n;y.textContent=cv(acik);li.append(b,y);satirlar.push(li);
+  }
+  else for(const rol of kat.ekip||[]){
     const li=document.createElement("li"),b=document.createElement("b");b.textContent=cv(ROL_AD[rol]||ROL_AD.genel);
     const o=son[rol],y=document.createElement("span");y.textContent=!kat.calisiyor||apHata?cv("uyuyor"):o?o.yazi:cv("görevde");li.append(b,y);
     if(o&&kat.calisiyor&&!apHata){const sm=document.createElement("small");sm.textContent=apOnce(o.once);li.append(sm)}
