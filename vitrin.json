@@ -1,10 +1,25 @@
 {
- "guncelleme": "2026-12-26T11:45:46.585Z",
+ "guncelleme": "2026-12-27T11:53:10.185Z",
  "kanallar": [
   {
    "ad": "Yasko",
    "adres": "https://www.youtube.com/@YaskoBerk1938",
    "videolar": [
+    {
+     "id": "3YuhVg0nReg",
+     "baslik": "Nursema Direksiyonda Sustu, Ali Murat Telefonda Sözü Bitirdi 😶",
+     "tarih": "2026-12-27"
+    },
+    {
+     "id": "inaA-2J6lUY",
+     "baslik": "Osman'ın \"Meydan Okçu Görsün\" Sözü Rakibe Değil Seyircilere Söylenmiş 😳",
+     "tarih": "2026-12-27"
+    },
+    {
+     "id": "rg-gMKn0e2I",
+     "baslik": "Eleni Annesine Kına Yakarken Güldü, Sonra Hıçkırıklara Boğuldu 😢",
+     "tarih": "2026-12-27"
+    },
     {
      "id": "CyDd9hxXMA0",
      "baslik": "Cihan Öfkesiyle Değil Yarasıyla Bağırdı, Sadakat Gülümsedi 😶",
@@ -19,21 +34,6 @@
      "id": "Fn8KlRsPCNA",
      "baslik": "Berfin Alya'nın Üzerine Yürüdü, Alya Gözleri Dolu Kıpırdamadı 💔",
      "tarih": "2026-12-26"
-    },
-    {
-     "id": "LlZgnTB_TOo",
-     "baslik": "Levent Yatakta Anlattı, Cüneyd Elleri Arkada Başını Eğdi 😔",
-     "tarih": "2026-12-25"
-    },
-    {
-     "id": "q0D443wFbp4",
-     "baslik": "Osman Bey Kaçana Ceza Değil Ölçü Koydu, Kılıç Yüzündeydi ⚔️",
-     "tarih": "2026-12-25"
-    },
-    {
-     "id": "NKLBazJ0Dew",
-     "baslik": "Ferit Seyran'a Bağırırken Her Cümlede Gözlerini Kapattı, Seyran Geri Adım Atmadı 😶",
-     "tarih": "2026-12-25"
     }
    ]
   },
@@ -41,6 +41,21 @@
    "ad": "Yasko Roblox",
    "adres": "https://www.youtube.com/@YaskoBerkRoblox",
    "videolar": [
+    {
+     "id": "EOBIH1Z0Dyc",
+     "baslik": "Blox Fruits'te Perm Meyveler Pahalı Değil, Hepsi 72.380 Robux 💸",
+     "tarih": "2026-12-27"
+    },
+    {
+     "id": "U52yeYnUPIg",
+     "baslik": "Snow Biome'da Asıl Tehlike Buz Değil, Soğuk Barı ❄️",
+     "tarih": "2026-12-27"
+    },
+    {
+     "id": "7suDdrC6kQw",
+     "baslik": "Grow a Garden Hexed'de Normal Sulama Kutusu Çalışmıyor 🔒",
+     "tarih": "2026-12-27"
+    },
     {
      "id": "aaiz9q6ItHY",
      "baslik": "Forsaken'da Yeni Killer Stalker Gelmedi, Bakıyor 👁️",
@@ -55,21 +70,6 @@
      "id": "n01ZrgBzVu0",
      "baslik": "Wildfire Düşmana Değil, Yere Atılıyor: Ateş Birikintisi 🔥",
      "tarih": "2026-12-26"
-    },
-    {
-     "id": "I92wqewWfE4",
-     "baslik": "99 Nights'ta Deer Senden Kaçmıyor, Sana Doğru Koşuyor 🦌",
-     "tarih": "2026-12-25"
-    },
-    {
-     "id": "tyMUu_WZ2LM",
-     "baslik": "Tower of Hell'de Level Yazısı Süs Değil, Skill Tree Kapısı 🌳",
-     "tarih": "2026-12-25"
-    },
-    {
-     "id": "7rBOqgWeDaM",
-     "baslik": "Steal a Brainrot'ta Halıdan Geçen Secret Sıradan Değil, 850 Milyonluk 💰",
-     "tarih": "2026-12-25"
     }
    ]
   },
@@ -77,6 +77,26 @@
    "ad": "Yasko Roblox English",
    "adres": "https://www.youtube.com/@YaskoRobloxEnglish",
    "videolar": [
+    {
+     "id": "pYFHDqmX0dQ",
+     "baslik": "Normal Watering Can Doesn't Work in Grow a Garden Hexed 🔒",
+     "tarih": "2026-12-27"
+    },
+    {
+     "id": "1cAe5624ZZE",
+     "baslik": "Adding a spawn toggle and fallen counter with ForgeGUI",
+     "tarih": "2026-12-26"
+    },
+    {
+     "id": "h6j0PyANKWs",
+     "baslik": "The New Forsaken Killer Stalker Is Already Watching You 👁️",
+     "tarih": "2026-12-26"
+    },
+    {
+     "id": "T22E2uPJatM",
+     "baslik": "Dead Rails Zombies Sound Like Call of Duty 🎧",
+     "tarih": "2026-12-26"
+    },
     {
      "id": "Yfze5w98smE",
      "baslik": "Wildfire Hits the Ground, Not the Enemy: Fire Puddles 🔥",
@@ -86,26 +106,6 @@
      "id": "iw90a1K0gro",
      "baslik": "Spawning and toppling dominos in a ForgeGUI game test",
      "tarih": "2026-12-25"
-    },
-    {
-     "id": "5dZTN9SHHz4",
-     "baslik": "The Deer in 99 Nights Doesn't Run, It Chases You 🦌",
-     "tarih": "2026-12-25"
-    },
-    {
-     "id": "XVk8YL5ERHA",
-     "baslik": "Tower of Hell's Level Text Is Actually a Skill Tree Door 🌳",
-     "tarih": "2026-12-25"
-    },
-    {
-     "id": "m6bWKNaJWy8",
-     "baslik": "This Secret on Noobini's Red Carpet Is Worth 850 Million in Steal a Brainrot 💰",
-     "tarih": "2026-12-25"
-    },
-    {
-     "id": "75c0_BpUwBU",
-     "baslik": "ForgeGUI added a speed-based money system to my car",
-     "tarih": "2026-12-24"
     }
    ]
   }
