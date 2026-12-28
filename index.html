@@ -92,6 +92,7 @@ nav a:hover::after,nav a[aria-current]::after{transform:none}
 #yaz input:focus,#yaz textarea:focus{outline:none;border-color:var(--yesil)}
 #yazAc{margin-top:28px}#yazTs{margin-top:16px;min-height:65px}#yazSonuc{margin-top:12px;min-height:1.5em}#yazSonuc.hata{color:#ff9db0}
 .dugme.ikinci{background:transparent;color:inherit;border:2px solid currentColor;font:inherit;font-weight:700;cursor:pointer}
+.yasal{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px}.yasal a{color:inherit}
 .gizlilik{margin-top:28px;font-size:14px;color:var(--lila)}.gizlilik summary{cursor:pointer}.gizlilik p{margin-top:10px}
 .rkart img{width:56px;height:56px;border-radius:12px;background:#00000033}.rkart small{display:block;color:var(--lila)}
 
@@ -343,6 +344,7 @@ h1 span{display:inline-block;animation:gel 1.3s var(--yay) backwards;animation-d
       <h2>Tekrar eden işleri bilgisayara yaptırmayı seviyorum.</h2>
       <p>Projelerimin çoğu kendi ihtiyacımdan çıktı ve kendi bilgisayarımda çalışıyor.</p>
       <a class="dugme" style="margin-top:28px" href="https://github.com/YaskoBerk1938">GitHub profilim</a><button type="button" class="dugme ikinci" id="yazAc" aria-haspopup="dialog">Bana yaz</button>
+      <p class="tek yasal"><a href="gizlilik.html">Gizlilik</a><a href="privacy.html">YouTube aracı: gizlilik</a><a href="terms.html">YouTube aracı: şartlar</a></p>
       <h3 class="gunlukBaslik">Neler yaptım</h3>
       <ul class="gunluk">
         <li><time datetime="2026-12-20">20.12.2026</time><span>Yasko Panel'i herkese açık bir siteye dönüştürüyorum: bot mağazası, passkey ile giriş, tarayıcı bildirimleri.</span></li>
@@ -566,6 +568,8 @@ const SOZLUK={
 "Mesajın":["Your message", "Tava ziņa"],
 "Gönder":["Send", "Sūtīt"],
 "Gizlilik":["Privacy", "Privātums"],
+"YouTube aracı: gizlilik":["YouTube tool: privacy", "YouTube rīks: privātums"],
+"YouTube aracı: şartlar":["YouTube tool: terms", "YouTube rīks: noteikumi"],
 "Mail adresini kontrol et.":["Check your email address.", "Pārbaudi e-pasta adresi."],
 "Mesajın en az 10 karakter olmalı.":["Your message must be at least 10 characters.", "Ziņai jābūt vismaz 10 rakstzīmes garai."],
 "Robot doğrulamasını tamamla.":["Complete the robot check.", "Pabeidz robota pārbaudi."],
