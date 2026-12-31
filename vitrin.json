@@ -1,10 +1,15 @@
 {
- "guncelleme": "2026-12-30T12:56:25.157Z",
+ "guncelleme": "2026-12-31T13:14:29.733Z",
  "kanallar": [
   {
    "ad": "Yasko",
    "adres": "https://www.youtube.com/@YaskoBerk1938",
    "videolar": [
+    {
+     "id": "sNWgAiP2GBY",
+     "baslik": "Naz'ın Elleri Yanağına Değince Emir'in Gözleri Doldu, Saçına Öpücük Bıraktı 💔",
+     "tarih": "2026-12-31"
+    },
     {
      "id": "GmP7dgOt2ng",
      "baslik": "Osman'ın \"Geliyorum\" Sözü, Bahar'ın İlk Bölümdeki Mektubunun Cevabıydı 💔",
@@ -28,11 +33,6 @@
     {
      "id": "3YuhVg0nReg",
      "baslik": "Nursema Direksiyonda Sustu, Ali Murat Telefonda Sözü Bitirdi 😶",
-     "tarih": "2026-12-27"
-    },
-    {
-     "id": "inaA-2J6lUY",
-     "baslik": "Osman'ın \"Meydan Okçu Görsün\" Sözü Rakibe Değil Seyircilere Söylenmiş 😳",
      "tarih": "2026-12-27"
     }
    ]
@@ -78,6 +78,11 @@
    "adres": "https://www.youtube.com/@YaskoRobloxEnglish",
    "videolar": [
     {
+     "id": "asKOdd8cHwg",
+     "baslik": "Typing prompts to recolor and add glow in ForgeGUI",
+     "tarih": "2026-12-30"
+    },
+    {
      "id": "3yNchHpJ9O4",
      "baslik": "IK3As Built Piggy's First Maps, Not MiniToon 🐷",
      "tarih": "2026-12-29"
@@ -100,11 +105,6 @@
     {
      "id": "8OuNPcjLc9I",
      "baslik": "Making domino blocks spawn as you walk with ForgeGUI",
-     "tarih": "2026-12-27"
-    },
-    {
-     "id": "3B-oAxGXLMk",
-     "baslik": "Blox Fruits Perm Fruits: The Whole Shop Costs 72,380 Robux 💸",
      "tarih": "2026-12-27"
     }
    ]
