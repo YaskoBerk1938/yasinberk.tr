@@ -1,10 +1,15 @@
 {
- "guncelleme": "2026-12-31T13:14:29.733Z",
+ "guncelleme": "2027-01-01T13:45:41.039Z",
  "kanallar": [
   {
    "ad": "Yasko",
    "adres": "https://www.youtube.com/@YaskoBerk1938",
    "videolar": [
+    {
+     "id": "57ceRS3onZA",
+     "baslik": "Zümrüt Hanım Teklifini Sundu, Güneş'in Taş Yüzü Gülümsemeye Döndü 😊",
+     "tarih": "2027-01-01"
+    },
     {
      "id": "sNWgAiP2GBY",
      "baslik": "Naz'ın Elleri Yanağına Değince Emir'in Gözleri Doldu, Saçına Öpücük Bıraktı 💔",
@@ -28,11 +33,6 @@
     {
      "id": "1PySy6AzwEU",
      "baslik": "Taşacak Bu Deniz: Kanalın En Çok İzlenen 10 Anı Tek Videoda",
-     "tarih": "2026-12-27"
-    },
-    {
-     "id": "3YuhVg0nReg",
-     "baslik": "Nursema Direksiyonda Sustu, Ali Murat Telefonda Sözü Bitirdi 😶",
      "tarih": "2026-12-27"
     }
    ]
@@ -78,6 +78,11 @@
    "adres": "https://www.youtube.com/@YaskoRobloxEnglish",
    "videolar": [
     {
+     "id": "KXTarqz7lU0",
+     "baslik": "Typing 'add cute dumplings' in ForgeGUI and adding a squish effect",
+     "tarih": "2026-12-31"
+    },
+    {
      "id": "asKOdd8cHwg",
      "baslik": "Typing prompts to recolor and add glow in ForgeGUI",
      "tarih": "2026-12-30"
@@ -101,11 +106,6 @@
      "id": "lZnx4Qel3D4",
      "baslik": "Night, Blood Moon & Meteor Are Now Permanent in Grow a Garden 🌑",
      "tarih": "2026-12-28"
-    },
-    {
-     "id": "8OuNPcjLc9I",
-     "baslik": "Making domino blocks spawn as you walk with ForgeGUI",
-     "tarih": "2026-12-27"
     }
    ]
   }
