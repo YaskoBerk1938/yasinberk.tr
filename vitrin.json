@@ -1,10 +1,15 @@
 {
- "guncelleme": "2027-01-01T13:45:41.039Z",
+ "guncelleme": "2027-01-02T12:22:27.322Z",
  "kanallar": [
   {
    "ad": "Yasko",
    "adres": "https://www.youtube.com/@YaskoBerk1938",
    "videolar": [
+    {
+     "id": "xNKIcUNuE-c",
+     "baslik": "Güneş'in Gülümsemesinin Sebebi Okul Değil, Kolundaki El 💛",
+     "tarih": "2027-01-02"
+    },
     {
      "id": "57ceRS3onZA",
      "baslik": "Zümrüt Hanım Teklifini Sundu, Güneş'in Taş Yüzü Gülümsemeye Döndü 😊",
@@ -29,11 +34,6 @@
      "id": "JYHorLEP7-U",
      "baslik": "Harry Elini Uzattı, Quirrell Sıkmadı: Sarığın Altında Voldemort Vardı 😨",
      "tarih": "2026-12-28"
-    },
-    {
-     "id": "1PySy6AzwEU",
-     "baslik": "Taşacak Bu Deniz: Kanalın En Çok İzlenen 10 Anı Tek Videoda",
-     "tarih": "2026-12-27"
     }
    ]
   },
@@ -78,6 +78,11 @@
    "adres": "https://www.youtube.com/@YaskoRobloxEnglish",
    "videolar": [
     {
+     "id": "-IPnigo3QFk",
+     "baslik": "Sketching meme faces into 3D Roblox assets with ForgeGUI",
+     "tarih": "2027-01-01"
+    },
+    {
      "id": "KXTarqz7lU0",
      "baslik": "Typing 'add cute dumplings' in ForgeGUI and adding a squish effect",
      "tarih": "2026-12-31"
@@ -101,11 +106,6 @@
      "id": "Ys3kPZJU9Vk",
      "baslik": "Piggy's Creator Finished the First Game in 4-5 Days 😳",
      "tarih": "2026-12-28"
-    },
-    {
-     "id": "lZnx4Qel3D4",
-     "baslik": "Night, Blood Moon & Meteor Are Now Permanent in Grow a Garden 🌑",
-     "tarih": "2026-12-28"
     }
    ]
   }
@@ -113,7 +113,7 @@
  "roblox": {
   "grup": {
    "ad": "Yasko Store",
-   "uye": 65,
+   "uye": 67,
    "simge": "https://tr.rbxcdn.com/180DAY-b0d98097252d1e8be4b3a850d31b0d3f/150/150/Image/Png/noFilter",
    "adres": "https://www.roblox.com/communities/35756205/Yasko-Store"
   },
